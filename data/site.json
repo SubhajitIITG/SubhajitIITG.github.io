@@ -30,7 +30,7 @@
     "mapCaption": "Where my work sits in energy, from low-energy experiments up to the scale of new physics. Choose a topic to see the papers about it.",
     "photoFull": "img/portrait-full.jpg"
   },
-  "theme": "slate",
+  "theme": "charcoal",
   "updated": "December 2026",
   "research": {
     "blurb": "Effective field theories, from the TeV scale down to precision experiments.",
@@ -351,7 +351,8 @@
         "photo": "img/sanjoy-biswas.jpg?v=2",
         "photoFull": "img/sanjoy-biswas-full.jpg?v=2"
       }
-    ]
+    ],
+    "supervisor": {}
   },
   "projects": {
     "blurb": "A tool I build for my own research, and earlier projects.",
@@ -416,7 +417,7 @@
   "analytics": {
     "goatcounter": ""
   },
-  "publishedAt": 1798199177513,
+  "publishedAt": 1798199545959,
   "highlights": {
     "blurb": "Key results from my papers, in pictures.",
     "items": [
