@@ -126,7 +126,7 @@
   }
   // photo slider used by the gallery and the group photos: one photo at a time, arrows, dots, swipe,
   // moves on every 5 s; pauses on hover or keyboard focus, and for 10 s after the visitor takes control
-  const slider = (box, items, cap, what) => {
+  const slider = (box, items, cap, what, opt = {}) => {
     const n = items.length, single = n < 2; lbGroup++;
     box.innerHTML = `<ul class="track">${items.map((g, i) => `<li aria-roledescription="slide" aria-label="${i + 1} of ${n}"><figure style="margin:0">${lbBtn(g.src, plain(g.caption) || what)}${cap(g) ? `<figcaption>${cap(g)}</figcaption>` : ""}</figure></li>`).join("")}</ul>`
       + (single ? "" : `<button type="button" class="nav prev" aria-label="Previous photo">‹</button><button type="button" class="nav next" aria-label="Next photo">›</button><div class="dots">${items.map((_, i) => `<button type="button" aria-label="Show photo ${i + 1}"></button>`).join("")}</div>`);
@@ -143,16 +143,19 @@
     box.addEventListener("mouseenter", () => { hover = true; }); box.addEventListener("mouseleave", () => { hover = false; });
     box.addEventListener("touchstart", hold, { passive: true });
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // the next photo is random (never the same one twice in a row) when opt.random is set
+    const next = () => { if (!opt.random) return at() + 1; let k; do { k = Math.floor(Math.random() * n); } while (k === at()); return k; };
+    if (opt.random) requestAnimationFrame(() => { track.style.scrollBehavior = "auto"; go(Math.floor(Math.random() * n)); track.style.scrollBehavior = ""; });
     setInterval(() => {
       const r = box.getBoundingClientRect();
       if (hover || document.hidden || Date.now() - held < 10000 || box.querySelector(":focus-visible") || r.bottom < 0 || r.top > innerHeight) return;
-      go(at() + 1);
-    }, 5000);
+      go(next());
+    }, opt.ms || 5000);
   };
   const G = (data.gallery || {}).items || [];
   if (G.length) {
     $("gallery").hidden = false; document.querySelector('a[href="#gallery"]').hidden = false;
-    slider($("gal-list"), G, (g) => (g.caption || "") + (g.place || g.date ? `<small>${[g.place, g.date].filter(Boolean).join(", ")}</small>` : ""), "Photo");
+    slider($("gal-list"), G, (g) => (g.caption || "") + (g.place || g.date ? `<small>${[g.place, g.date].filter(Boolean).join(", ")}</small>` : ""), "Photo", { random: true, ms: Math.max(2, Number((data.gallery || {}).delay) || 3) * 1000 });
   }
   // large view with previous / next
   const lb = $("lb"); let lbAt = 0;

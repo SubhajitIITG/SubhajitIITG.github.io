@@ -107,8 +107,9 @@
       { k: "blurb", label: "Short line under the heading" },
       { k: "items", label: "Contact details", type: "list", add: "Add a detail", item: [{ k: "label", label: "Label" }, { k: "value", label: "Shown text" }, { k: "url", label: "Link (mailto:… for email, optional)" }], summary: (x) => `${x.label}: ${x.value}` },
     ] },
-    { key: "gallery", title: "Gallery", hint: "All photos (group, conferences, visits) in one slider at the end of the page. They change every 5 seconds with the caption on the photo. Visitors can click to enlarge. Hidden while empty.", base: "gallery", fields: [
+    { key: "gallery", title: "Gallery", hint: "All photos (group, conferences, visits) in one slider at the end of the page. They change by themselves in random order, with the caption on the photo. Visitors can click to enlarge. Hidden while empty.", base: "gallery", fields: [
       { k: "blurb", label: "Short line under the heading" },
+      { k: "delay", label: "Each photo stays for (seconds)", type: "number", help: "Default 3. Photos are picked in random order." },
       { k: "items", label: "Photos", type: "list", add: "Add a photo", addTop: true, blank: () => ({ src: "", caption: "", place: "", date: "" }),
         item: [{ k: "src", label: "Photo", type: "image", max: 1800 }, { k: "caption", label: "Caption", help: "Shown on the photo. For example: Group photo, or the conference name" }, { row: [{ k: "place", label: "Place (optional)" }, { k: "date", label: "Date (optional)" }] }],
         summary: (x) => x.caption || "Photo" },
