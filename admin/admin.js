@@ -93,7 +93,7 @@
     ] },
     { key: "group", title: "Group", base: "group", fields: [
       { k: "blurb", label: "Short line under the heading" },
-      { k: "supervisor", label: "Supervisor", type: "object", item: [{ row: [{ k: "name", label: "Name" }, { k: "role", label: "Role" }] }, { k: "affiliation", label: "Affiliation" }, { row: [{ k: "inspire", label: "INSPIRE-HEP link", type: "url" }, { k: "scholar", label: "Google Scholar link", type: "url" }] }] },
+      { k: "supervisor", label: "Supervisor", type: "object", item: [{ k: "photo", label: "Photo", type: "image", max: 500, square: true, help: "Shown as a circle. Leave empty to show initials." }, { row: [{ k: "name", label: "Name" }, { k: "role", label: "Role" }] }, { k: "affiliation", label: "Affiliation" }, { row: [{ k: "inspire", label: "INSPIRE-HEP link", type: "url" }, { k: "scholar", label: "Google Scholar link", type: "url" }] }] },
       { k: "members", label: "Members", type: "list", add: "Add a member", item: [{ row: [{ k: "name", label: "Name" }, { k: "url", label: "Profile link (optional)", type: "url" }] }], summary: (x) => x.name },
     ] },
     { key: "projects", title: "Projects", base: "projects", fields: [

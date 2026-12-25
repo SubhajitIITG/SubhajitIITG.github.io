@@ -175,7 +175,7 @@
 
   // ---------- group ----------
   const S = data.group.supervisor;
-  $("sup").innerHTML = `<span class="av" aria-hidden="true">${ini(S.name)}</span><div><div class="role">${S.role}</div><div class="nm">${S.name}</div><div class="aff">${S.affiliation}</div><div>${S.inspire ? `<a href="${att(S.inspire)}">INSPIRE-HEP</a>` : ""}${S.scholar ? `<a href="${att(S.scholar)}">Google Scholar</a>` : ""}</div></div>`;
+  $("sup").innerHTML = `${S.photo ? `<img class="ph" src="${att(S.photo)}" alt="${att(S.name)}">` : `<span class="av" aria-hidden="true">${ini(S.name)}</span>`}<div><div class="role">${S.role}</div><div class="nm">${S.name}</div><div class="aff">${S.affiliation}</div><div>${S.inspire ? `<a href="${att(S.inspire)}">INSPIRE-HEP</a>` : ""}${S.scholar ? `<a href="${att(S.scholar)}">Google Scholar</a>` : ""}</div></div>`;
   $("members").innerHTML = data.group.members.map((m) => `<li><span class="av" aria-hidden="true">${ini(m.name)}</span>${m.url ? `<a href="${att(m.url)}">${m.name}<span class="sub">${/inspirehep/.test(m.url) ? "INSPIRE-HEP" : "Profile"}</span></a>` : `<span class="nm">${m.name}</span>`}</li>`).join("");
 
   // ---------- projects ----------
