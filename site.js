@@ -70,11 +70,37 @@
 
   // ---------- talks ----------
   const T = data.talks;
-  const photos = T.photos || [];
-  if (photos.length) { $("talk-photos").hidden = false; $("talk-photos").innerHTML = photos.map((ph) => `<li><figure><img src="${att(ph.src)}" alt="${att(ph.caption)}" loading="lazy"><figcaption>${ph.caption || ""}</figcaption></figure></li>`).join(""); }
   $("talk-list").innerHTML = T.items.map((t, i) => `<li${i === 0 ? ' class="now"' : ""}><div class="when">${t.date}</div><div class="what">${link(t.url, t.title)}</div><div class="where">${t.flag ? t.flag + " " : ""}${t.place}${t.kind ? ` <span class="pill k kind">${t.kind}</span>` : ""}</div></li>`).join("");
   $("schools-h").hidden = !T.schools.length;
   $("school-list").innerHTML = T.schools.map((t) => `<li><div class="when">${t.date}</div><div class="what">${link(t.url, t.title)}</div><div class="where">${t.place}</div></li>`).join("");
+
+  // ---------- photos: highlights, gallery, group (each hidden until it has something) ----------
+  const LB = [];  // every enlargeable picture, in page order
+  const lbBtn = (src, cap, cls) => { LB.push({ src, cap }); return `<button type="button" class="${cls || ""}" data-lb="${LB.length - 1}" aria-label="Enlarge: ${att(plain(cap))}"><img src="${att(src)}" alt="${att(plain(cap))}" loading="lazy"></button>`; };
+  const plain = (h) => String(h ?? "").replace(/<[^>]+>/g, "");
+  const H = (data.highlights || {}).items || [];
+  if (H.length) {
+    $("highlights").hidden = false; document.querySelector('a[href="#highlights"]').hidden = false;
+    $("hl-list").innerHTML = H.map((h) => {
+      const p = papers.find((x) => x.arxiv && x.arxiv === h.arxiv);
+      return `<li class="hl-card">${h.image ? lbBtn(h.image, h.title, "pic") : ""}<div class="tx"><h3>${h.title}</h3><p>${h.text}</p>
+        ${p ? `<a class="from" href="#publications" data-paper="${p.n}">From paper [${p.n}]: ${plain(p.title).slice(0, 70)}${plain(p.title).length > 70 ? "…" : ""}</a>` : ""}</div></li>`;
+    }).join("");
+  }
+  const G = (data.gallery || {}).items || [];
+  if (G.length) {
+    $("gallery").hidden = false; document.querySelector('a[href="#gallery"]').hidden = false;
+    $("gal-list").innerHTML = G.map((g) => `<li><figure>${lbBtn(g.src, g.caption)}<figcaption>${g.caption || ""}${g.place || g.date ? `<small>${[g.place, g.date].filter(Boolean).join(", ")}</small>` : ""}</figcaption></figure></li>`).join("");
+  }
+  const GP = (data.group || {}).photos || [];
+  if (GP.length) { $("group-photos").hidden = false; $("group-photos").innerHTML = GP.map((g) => `<li><figure>${lbBtn(g.src, g.caption)}${g.caption ? `<figcaption>${g.caption}</figcaption>` : ""}</figure></li>`).join(""); }
+  // large view with previous / next
+  const lb = $("lb"); let lbAt = 0;
+  const lbShow = (i) => { lbAt = (i + LB.length) % LB.length; $("lb-img").src = LB[lbAt].src; $("lb-img").alt = plain(LB[lbAt].cap); $("lb-cap").innerHTML = LB[lbAt].cap || ""; $("lb-prev").hidden = $("lb-next").hidden = LB.length < 2; };
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-lb]"); if (b) { lbShow(+b.dataset.lb); lb.showModal(); } });
+  $("lb-prev").onclick = () => lbShow(lbAt - 1); $("lb-next").onclick = () => lbShow(lbAt + 1); $("lb-close").onclick = () => lb.close();
+  lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+  lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") lbShow(lbAt - 1); if (e.key === "ArrowRight") lbShow(lbAt + 1); });
 
   // ---------- education ----------
   const ini = (nm) => nm.replace(/^(Dr|Prof)\.?\s+/, "").split(/[\s,]+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").slice(0, 2);
@@ -96,6 +122,12 @@
   // ---------- contact ----------
   $("contact-list").innerHTML = data.contact.items.map((c) => `<div class="cbox"><div class="lab">${c.label}</div>${c.url ? `<a href="${att(c.url)}">${c.value}</a>` : `<div class="v">${c.value}</div>`}</div>`).join("");
 
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-paper]"); if (!a) return;
+    const li = document.querySelector(`.paper[data-n="${a.dataset.paper}"]`); if (!li) return;
+    e.preventDefault(); li.scrollIntoView({ block: "center", behavior: "smooth" });
+    li.style.background = "var(--amber-soft)"; setTimeout(() => { li.style.background = ""; }, 2200);
+  });
   // ---------- energy-scale map ----------
   const LO = -0.5, HI = 4.5, MW = 80.4;
   const t = (E) => Math.min(1, Math.max(0, (Math.log10(E) - LO) / (HI - LO)));

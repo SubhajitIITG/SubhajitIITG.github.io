@@ -49,6 +49,15 @@
       { k: "intro", label: "Introduction", type: "textarea" },
       { k: "areas", label: "Research areas", type: "list", add: "Add an area", item: [{ k: "title", label: "Title" }, { k: "text", label: "Description", type: "textarea" }], summary: (x) => x.title },
     ] },
+    { key: "highlights", title: "Highlights", hint: "Plots from your papers with a short explanation. Shown after Research; hidden while empty.", base: "highlights", fields: [
+      { k: "blurb", label: "Short line under the heading" },
+      { k: "items", label: "Highlights", type: "list", add: "Add a highlight", addTop: true, blank: () => ({ title: "", image: "", text: "", arxiv: "" }),
+        item: [{ k: "image", label: "Plot or figure", type: "image", max: 1600, keepPng: true, help: "PNG keeps plots sharp. Export at a good resolution from your paper." },
+          { k: "title", label: "Title", help: "One line, for example: EDMs bound CP-violating top couplings" },
+          { k: "text", label: "Brief description", type: "textarea", help: "Two or three sentences in plain words." },
+          { k: "arxiv", label: "From which paper", type: "paper" }],
+        summary: (x) => x.title || "New highlight" },
+    ] },
     { key: "publications", title: "Publications", hint: "Newest paper first. Numbers are given automatically, so the newest paper has the highest number.", base: "publications", fields: [
       { k: "blurb", label: "Short line under the heading" },
       { k: "papers", label: "Papers", type: "list", add: "Add a paper", addTop: true, numbered: true, blank: () => ({ year: new Date().getFullYear(), title: "", authors: "", status: "preprint", note: "", journal: "", doi: "", arxiv: "", topics: [] }),
@@ -73,8 +82,13 @@
         item: [{ k: "title", label: "Title", type: "textarea" }, { row: [{ k: "date", label: "Date", help: "For example: 8–12 June 2026" }, { k: "kind", label: "Type", help: "Talk, Parallel talk, Poster, Seminar…" }] },
           { row: [{ k: "place", label: "Event and place" }, { k: "flag", label: "Country flag", help: "An emoji such as 🇮🇳 🇨🇭 🇫🇷" }] }, { k: "url", label: "Link to slides or the talk page", type: "url" }],
         summary: (x) => `${plain(x.title) || "New talk"} <span style="color:var(--muted)">${x.date}</span>` },
-      { k: "photos", label: "Photos", type: "list", add: "Add a photo", item: [{ k: "src", label: "Photo", type: "image", max: 1400 }, { k: "caption", label: "Caption" }], summary: (x) => x.caption || "Photo", help: "Shown as a row of pictures above your talks." },
       { k: "schools", label: "Schools and workshops", type: "list", add: "Add a school", addTop: true, item: [{ k: "title", label: "Title", type: "textarea" }, { row: [{ k: "date", label: "Date" }, { k: "place", label: "Place" }] }], summary: (x) => `${plain(x.title) || "New school"} <span style="color:var(--muted)">${x.date || ""}</span>` },
+    ] },
+    { key: "gallery", title: "Gallery", hint: "Photos from conferences, schools and visits. Visitors can click to enlarge. Hidden while empty.", base: "gallery", fields: [
+      { k: "blurb", label: "Short line under the heading" },
+      { k: "items", label: "Photos", type: "list", add: "Add a photo", addTop: true, blank: () => ({ src: "", caption: "", place: "", date: "" }),
+        item: [{ k: "src", label: "Photo", type: "image", max: 1800 }, { k: "caption", label: "Caption", help: "For example: Presenting at HEFT 2026" }, { row: [{ k: "place", label: "Place" }, { k: "date", label: "Date" }] }],
+        summary: (x) => x.caption || "Photo" },
     ] },
     { key: "education", title: "Education", base: "education", fields: [
       { k: "blurb", label: "Short line under the heading" },
@@ -83,6 +97,7 @@
     { key: "group", title: "Group", base: "group", fields: [
       { k: "blurb", label: "Short line under the heading" },
       { k: "supervisor", label: "Supervisor", type: "object", item: [{ row: [{ k: "name", label: "Name" }, { k: "role", label: "Role" }] }, { k: "affiliation", label: "Affiliation" }, { row: [{ k: "inspire", label: "INSPIRE-HEP link", type: "url" }, { k: "scholar", label: "Google Scholar link", type: "url" }] }] },
+      { k: "photos", label: "Group photos", type: "list", add: "Add a group photo", item: [{ k: "src", label: "Photo", type: "image", max: 1800 }, { k: "caption", label: "Caption" }], summary: (x) => x.caption || "Group photo" },
       { k: "members", label: "Members", type: "list", add: "Add a member", item: [{ row: [{ k: "name", label: "Name" }, { k: "url", label: "Profile link (optional)", type: "url" }] }], summary: (x) => x.name },
     ] },
     { key: "projects", title: "Projects", base: "projects", fields: [
@@ -101,7 +116,7 @@
   ];
 
   // ---------- image handling: resize in the browser, keep as a data URL until publishing ----------
-  function readImage(file, max, square) {
+  function readImage(file, max, square, keepPng) {
     return new Promise((res, rej) => {
       const fr = new FileReader();
       fr.onerror = rej;
@@ -114,7 +129,7 @@
           const k = Math.min(1, max / Math.max(sw, sh)), c = document.createElement("canvas");
           c.width = Math.round(sw * k); c.height = Math.round(sh * k);
           const g = c.getContext("2d");
-          const png = /png|svg/.test(file.type) && square;
+          const png = /png|svg/.test(file.type) && (square || keepPng);
           if (!png) { g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); }
           g.drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height);
           res(c.toDataURL(png ? "image/png" : "image/jpeg", 0.85));
@@ -167,7 +182,7 @@
       show();
       wrap.querySelector("input").onchange = async (e) => {
         const file = e.target.files[0]; if (!file) return;
-        try { obj[f.k] = await readImage(file, f.max || 1200, f.square); show(); changed(); say("Image added. It will be uploaded when you publish.", "ok"); }
+        try { obj[f.k] = await readImage(file, f.max || 1200, f.square, f.keepPng); show(); changed(); say("Image added. It will be uploaded when you publish.", "ok"); }
         catch (err) { say(err.message, "bad"); }
       };
       rm.onclick = () => { obj[f.k] = ""; show(); changed(); };
@@ -201,6 +216,11 @@
         fr.readAsDataURL(file);
       };
       link.oninput = () => { obj[f.k] = link.value.trim(); Object.keys(pendingFiles).forEach((k) => delete pendingFiles[k]); show(); changed(); };
+    } else if (type === "paper") {
+      const ps = (data.publications && data.publications.papers) || [];
+      wrap.innerHTML = `<label for="${id}">${f.label}</label><select id="${id}"><option value="">(none)</option>${ps.map((p, i) => `<option value="${esc(p.arxiv)}">[${ps.length - i}] ${esc(plain(p.title).slice(0, 80))}</option>`).join("")}</select>${help}`;
+      const sel = wrap.querySelector("select"); sel.value = obj[f.k] || "";
+      sel.onchange = () => { obj[f.k] = sel.value; changed(); };
     } else if (type === "font") {
       const opts = [["classic", "Newsreader and Instrument Sans", "Clear and modern (current)"], ["garamond", "EB Garamond and Source Sans", "Classic, bookish"], ["fraunces", "Fraunces and Figtree", "Warm, characterful"], ["cormorant", "Cormorant and Mulish", "Refined, high contrast"]];
       wrap.innerHTML = `<span class="lab">${f.label}</span><div class="themes">${opts.map(([v, l, d]) => `<label style="flex-direction:column;align-items:flex-start;gap:.1rem"><span><input type="radio" name="font" value="${v}"> ${l}</span><small style="margin:0">${d} · <a href="../?font=${v}" target="_blank" rel="noopener">preview</a></small></label>`).join("")}</div>`;

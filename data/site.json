@@ -264,8 +264,7 @@
         "title": "GIAN course: Standard Model Effective Field Theories and applications to Higgs, Neutrino and Dark Matter",
         "place": "IIT Guwahati"
       }
-    ],
-    "photos": []
+    ]
   },
   "education": {
     "blurb": "From Kolkata to Guwahati.",
@@ -338,7 +337,8 @@
         "name": "Snigdha Mahato",
         "url": ""
       }
-    ]
+    ],
+    "photos": []
   },
   "projects": {
     "blurb": "A tool I build for my own research, and earlier projects.",
@@ -403,5 +403,13 @@
   "analytics": {
     "goatcounter": ""
   },
-  "publishedAt": 1798193680859
+  "publishedAt": 1798193680859,
+  "highlights": {
+    "blurb": "Key results from my papers, in pictures.",
+    "items": []
+  },
+  "gallery": {
+    "blurb": "Conferences, schools and visits.",
+    "items": []
+  }
 }

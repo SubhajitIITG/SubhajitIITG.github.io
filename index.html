@@ -269,6 +269,36 @@ footer a { color: var(--night-sub); }
 .photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block; border: 1px solid var(--rule); }
 .photos figcaption { font-size: .85rem; color: var(--muted); margin-top: .35rem; }
 .draft-note { position: fixed; left: 1rem; bottom: 1rem; z-index: 20; background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); border-radius: 99px; padding: .4rem .9rem; font-size: .85rem; font-weight: 600; }
+
+/* research highlights */
+.hl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
+.hl-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.hl-card button.pic { all: unset; cursor: zoom-in; display: block; background: #fff; border-bottom: 1px solid var(--rule); }
+.hl-card button.pic:focus-visible { outline: 3px solid var(--glow); outline-offset: -3px; }
+.hl-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; padding: .6rem; }
+.hl-card .tx { padding: 1rem 1.2rem 1.2rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+.hl-card h3 { font: 400 1.3rem/1.25 var(--serif); margin: 0; color: var(--ink); }
+.hl-card p { margin: 0; color: var(--ink-2); font-size: .97rem; }
+.hl-card .from { margin-top: auto; padding-top: .4rem; font-size: .88rem; }
+/* gallery and group photos */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .9rem; margin: 0; padding: 0; list-style: none; }
+.gallery.small { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); margin-bottom: 1.4rem; }
+.gallery figure { margin: 0; }
+.gallery button { all: unset; cursor: zoom-in; display: block; width: 100%; border-radius: 14px; overflow: hidden; }
+.gallery button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .35s; }
+.gallery button:hover img { transform: scale(1.04); }
+.gallery figcaption { font-size: .9rem; color: var(--ink); margin-top: .45rem; line-height: 1.4; }
+.gallery figcaption small { display: block; color: var(--muted); font-size: .82rem; }
+/* large view */
+dialog.lb { border: 0; padding: 0; background: transparent; max-width: min(92vw, 70rem); max-height: 92vh; color: #fff; }
+dialog.lb::backdrop { background: rgba(10, 8, 8, .86); }
+dialog.lb img { display: block; max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: 10px; background: #fff; }
+dialog.lb .cap { text-align: center; margin-top: .7rem; font-size: .95rem; }
+dialog.lb .ctl { position: fixed; top: 50%; transform: translateY(-50%); width: 3rem; height: 3rem; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 1.4rem; cursor: pointer; }
+dialog.lb .ctl:hover { background: rgba(255,255,255,.28); }
+dialog.lb .prev { left: 1rem; } dialog.lb .next { right: 1rem; }
+dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 </style>
 </head>
 <body>
@@ -276,7 +306,7 @@ footer a { color: var(--night-sub); }
   <div class="wrap">
     <a class="me" href="#top" id="bar-name">Subhajit Kala</a>
     <nav aria-label="Sections">
-      <a href="#research">Research</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#education">Education</a><a href="#group">Group</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      <a href="#research">Research</a><a href="#highlights" data-opt hidden>Highlights</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#gallery" data-opt hidden>Gallery</a><a href="#education">Education</a><a href="#group">Group</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -304,6 +334,11 @@ footer a { color: var(--night-sub); }
     <div><p class="body-lg" id="research-intro"></p><ul class="areas" id="areas"></ul></div>
   </div></section>
 
+  <section id="highlights" aria-labelledby="h-hl" hidden><div class="sec">
+    <header><h2 id="h-hl">Highlights</h2><p data-blurb="highlights"></p></header>
+    <ul class="hl-grid" id="hl-list"></ul>
+  </div></section>
+
   <section id="publications" aria-labelledby="h-pubs"><div class="sec">
     <header><h2 id="h-pubs">Publications</h2><p data-blurb="publications"></p></header>
     <div class="papers-wrap" id="papers">
@@ -315,11 +350,15 @@ footer a { color: var(--night-sub); }
   <section id="talks" aria-labelledby="h-talks"><div class="sec">
     <header><h2 id="h-talks">Talks</h2><p data-blurb="talks"></p></header>
     <div>
-      <ul class="photos" id="talk-photos" hidden></ul>
       <ol class="tl" id="talk-list"></ol>
       <h3 id="schools-h">Schools and workshops</h3>
       <ol class="tl small-tl" id="school-list"></ol>
     </div>
+  </div></section>
+
+  <section id="gallery" aria-labelledby="h-gal" hidden><div class="sec">
+    <header><h2 id="h-gal">Gallery</h2><p data-blurb="gallery"></p></header>
+    <ul class="gallery" id="gal-list"></ul>
   </div></section>
 
   <section id="education" aria-labelledby="h-edu"><div class="sec">
@@ -329,7 +368,7 @@ footer a { color: var(--night-sub); }
 
   <section id="group" aria-labelledby="h-group"><div class="sec">
     <header><h2 id="h-group">Group</h2><p data-blurb="group"></p></header>
-    <div><div class="sup" id="sup"></div><ul class="group" id="members"></ul></div>
+    <div><div class="sup" id="sup"></div><ul class="gallery small" id="group-photos" hidden></ul><ul class="group" id="members"></ul></div>
   </div></section>
 
   <section id="projects" aria-labelledby="h-proj"><div class="sec">
@@ -351,6 +390,7 @@ footer a { color: var(--night-sub); }
 <nav class="themes" aria-label="Colour scheme preview" hidden>Colours
   <a href="?theme=wine" style="background:#4a1023" aria-label="Wine"></a><a href="?theme=olive" style="background:#2f3a1c" aria-label="Olive"></a><a href="?theme=navy" style="background:#0b1636" aria-label="Navy"></a><a href="?theme=teal" style="background:#0f3a3c" aria-label="Teal"></a><a href="?theme=charcoal" style="background:#262422" aria-label="Charcoal"></a><a href="?theme=slate" style="background:#2a3442" aria-label="Slate"></a>
 </nav>
+<dialog class="lb" id="lb" aria-label="Photo"><img id="lb-img" alt=""><div class="cap" id="lb-cap"></div><button class="ctl prev" id="lb-prev" aria-label="Previous">‹</button><button class="ctl next" id="lb-next" aria-label="Next">›</button><button class="ctl close" id="lb-close" aria-label="Close">×</button></dialog>
 <div class="draft-note" id="draft-note" hidden>Preview of unpublished changes</div>
 
 <script src="site.js"></script>
