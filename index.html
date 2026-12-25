@@ -151,6 +151,9 @@ ol.papers { list-style: none; padding: 0; margin: 0; }
 .edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
 .edu li { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 1.1rem 1.2rem 1.2rem; }
 .edu li:first-child { border-color: var(--accent); box-shadow: inset 0 3px var(--accent); }
+.edu .logo { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: #fff; border: 1px solid var(--rule); overflow: hidden; margin-bottom: .9rem; }
+.edu .logo img { width: 86%; height: 86%; object-fit: contain; }
+.edu .logo.mono { background: var(--accent-soft); color: var(--accent); font: 400 1.25rem var(--serif); }
 .edu .when { font-size: .85rem; color: var(--accent); font-weight: 600; }
 .edu .what { font: 400 1.4rem/1.2 var(--serif); margin: .3rem 0 .35rem; }
 .edu .where { color: var(--ink-2); font-size: .93rem; line-height: 1.45; }
@@ -307,10 +310,10 @@ footer a { color: var(--night-sub); }
   <section id="education" aria-labelledby="h-edu"><div class="sec">
     <header><h2 id="h-edu">Education</h2><p>From Kolkata to Guwahati.</p></header>
     <ol class="edu">
-      <li><div class="when">2023 – present</div><div class="what">PhD, Physics</div><div class="where">Indian Institute of Technology Guwahati</div></li>
-      <li><div class="when">Jul – Dec 2022</div><div class="what">Visiting student</div><div class="where">Ashoka University</div></li>
-      <li><div class="when">2020 – 2022</div><div class="what">MSc, Physics</div><div class="where">Ramakrishna Mission Vivekananda Educational and Research Institute</div></li>
-      <li><div class="when">2017 – 2020</div><div class="what">BSc, Physics</div><div class="where">Surendranath College, University of Calcutta</div></li>
+      <li><span class="logo"><img src="img/iitg.png" alt="IIT Guwahati logo" width="96" height="96"></span><div class="when">2023 – present</div><div class="what">PhD, Physics</div><div class="where">Indian Institute of Technology Guwahati</div></li>
+      <li><span class="logo"><img src="img/ashoka.png" alt="Ashoka University logo" width="96" height="96"></span><div class="when">Jul – Dec 2022</div><div class="what">Visiting student</div><div class="where">Ashoka University</div></li>
+      <li><span class="logo"><img src="img/rkmveri.png" alt="RKMVERI logo" width="96" height="96"></span><div class="when">2020 – 2022</div><div class="what">MSc, Physics</div><div class="where">Ramakrishna Mission Vivekananda Educational and Research Institute</div></li>
+      <li><span class="logo mono" aria-hidden="true">SC</span><div class="when">2017 – 2020</div><div class="what">BSc, Physics</div><div class="where">Surendranath College, University of Calcutta</div></li>
     </ol>
   </div></section>
 
