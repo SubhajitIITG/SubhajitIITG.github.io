@@ -423,7 +423,38 @@
   "publishedAt": 1798193680859,
   "highlights": {
     "blurb": "Key results from my papers, in pictures.",
-    "items": []
+    "items": [
+      {
+        "title": "Electric dipole moments test CP violation in the top quark",
+        "image": "img/highlights/edm-top.png",
+        "text": "Tiny electric dipole moments of the neutron, proton and electron bound CP-violating top-quark interactions in SMEFT, many far below collider reach. Hatched bars show how much a future proton EDM measurement could tighten these bounds.",
+        "arxiv": "2609.36019"
+      },
+      {
+        "title": "How far current data reach into dark matter interactions",
+        "image": "img/highlights/dmeft-scale.png",
+        "text": "For a Dirac fermion dark matter particle of 800 GeV, each bar shows the new-physics scale that today's data probe for one dark matter operator. Meson mixing reaches beyond 10 TeV, while electroweak precision data cover many others.",
+        "arxiv": "2609.11914"
+      },
+      {
+        "title": "What the FCC-ee could see in flavour-changing Z and photon couplings",
+        "image": "img/highlights/fccee-scale.png",
+        "text": "Lower limits on the new-physics scale for flavour-violating operators in the lepton, down-quark and up-quark sectors, comparing the four planned FCC-ee energy stages with today's best flavour bounds.",
+        "arxiv": "2608.27183"
+      },
+      {
+        "title": "Correlated dipole couplings in top-quark FCNCs",
+        "image": "img/highlights/top-fcnc.png",
+        "text": "A global fit finds strong correlations between the dipole couplings that drive rare top decays t → u γ and t → c γ (or Z). The narrow ellipses show which combinations of couplings the data actually pin down.",
+        "arxiv": "2602.10201"
+      },
+      {
+        "title": "Low-energy data constrain the anomalous Wtb vertex",
+        "image": "img/highlights/wtb.png",
+        "text": "Combining B-physics and electroweak precision observables gives joint constraints on the SMEFT couplings behind the Wtb vertex. Dark and light ellipses are the 1σ and 2σ allowed regions at the electroweak scale.",
+        "arxiv": "2505.07926"
+      }
+    ]
   },
   "gallery": {
     "blurb": "Conferences, schools and visits.",
