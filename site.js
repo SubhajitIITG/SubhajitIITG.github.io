@@ -77,7 +77,7 @@
   // ---------- photos: highlights, gallery, group (each hidden until it has something) ----------
   const LB = [];  // every enlargeable picture, in page order
   let lbGroup = 0;  // pictures that belong together (one highlight card, the gallery, the group photos)
-  const lbBtn = (src, cap, cls) => { LB.push({ src, cap, g: lbGroup }); return `<button type="button" class="${cls || ""}" data-lb="${LB.length - 1}" aria-label="Enlarge: ${att(plain(cap))}"><img src="${att(src)}" alt="${att(plain(cap))}" loading="lazy"></button>`; };
+  const lbBtn = (src, cap, cls, desc) => { LB.push({ src, cap, desc, g: lbGroup }); return `<button type="button" class="${cls || ""}" data-lb="${LB.length - 1}" aria-label="Enlarge: ${att(plain(cap))}"><img src="${att(src)}" alt="${att(plain(cap))}" loading="lazy"></button>`; };
   const plain = (h) => String(h ?? "").replace(/<[^>]+>/g, "");
   const H = (data.highlights || {}).items || [];
   if (H.length) {
@@ -89,9 +89,9 @@
       const p = papers.find((x) => x.arxiv && x.arxiv === h.arxiv);
       const S = (h.slides && h.slides.length ? h.slides : [{ image: h.image, title: h.title, text: h.text }]).filter((x) => x.image || x.title);
       const many = S.length > 1;
-      return `<li class="hl-card"><div class="hl-stage"><div class="hl-track">${S.map((x) => `<div class="hl-slide">${x.image ? lbBtn(x.image, x.title, "pic") : ""}</div>`).join("")}</div></div>
+      return `<li class="hl-card"><div class="hl-stage"><div class="hl-track">${S.map((x) => `<div class="hl-slide">${x.image ? lbBtn(x.image, x.title, "pic", x.text) : ""}</div>`).join("")}</div></div>
         <div class="tx"><div class="hl-caps" aria-live="polite">${S.map((x, i) => `<div class="cap"${i ? ' aria-hidden="true"' : ""}><h3>${x.title || ""}</h3><p>${x.text || ""}</p></div>`).join("")}</div>
-        ${many ? `<div class="dots" aria-hidden="true">${S.map(() => "<span></span>").join("")}</div>` : ""}
+        ${many ? `<div class="dots">${S.map((_, i) => `<button type="button" aria-label="Show plot ${i + 1}"></button>`).join("")}</div>` : ""}
         ${p ? `<a class="from" href="#publications" data-paper="${p.n}">From paper [${p.n}]: ${plain(p.title).slice(0, 70)}${plain(p.title).length > 70 ? "…" : ""}</a>` : ""}</div></li>`;
     }).join("");
     // everything here moves on its own (no manual sliding); it waits while the mouse is over the section
@@ -102,15 +102,16 @@
     const idle = (card) => (card ? hover !== card : !hover) && !document.hidden && onScreen() && !$("lb").open;
     // photos inside each card
     document.querySelectorAll(".hl-card").forEach((card, k) => {
-      const caps = [...card.querySelectorAll(".cap")], dots = [...card.querySelectorAll(".dots span")], track = card.querySelector(".hl-track");
-      let at = 0;
+      const caps = [...card.querySelectorAll(".cap")], dots = [...card.querySelectorAll(".dots button")], track = card.querySelector(".hl-track");
+      let at = 0, held = 0;
       const go = (i) => {
         at = (i + caps.length) % caps.length; track.style.transform = `translateX(-${at * 100}%)`;
         caps.forEach((c, j) => { c.classList.toggle("on", j === at); c.setAttribute("aria-hidden", j !== at); });
-        dots.forEach((d, j) => d.classList.toggle("on", j === at));
+        dots.forEach((d, j) => d.toggleAttribute("aria-current", j === at));
       };
       go(0);
-      if (caps.length > 1 && !still) setTimeout(() => setInterval(() => { if (idle(card)) go(at + 1); }, plotMs), (k % 3) * 1500);
+      dots.forEach((d, j) => d.onclick = () => { go(j); held = Date.now(); });  // after a click, wait a full interval before moving on
+      if (caps.length > 1 && !still) setTimeout(() => setInterval(() => { if (idle(card) && Date.now() - held >= plotMs) go(at + 1); }, plotMs), (k % 3) * 1500);
     });
     // the row of cards: newest first, moves one card along, then back to the start
     const row = $("hl-list"), n = H.length;
@@ -161,7 +162,7 @@
   const lb = $("lb"); let lbAt = 0;
   // previous / next stay inside the item that was opened
   const lbSet = () => LB.map((x, i) => i).filter((i) => LB[i].g === LB[lbAt].g);
-  const lbShow = (i) => { lbAt = i; $("lb-img").src = LB[i].src; $("lb-img").alt = plain(LB[i].cap); $("lb-cap").innerHTML = LB[i].cap || ""; $("lb-prev").hidden = $("lb-next").hidden = lbSet().length < 2; };
+  const lbShow = (i) => { lbAt = i; $("lb-img").src = LB[i].src; $("lb-img").alt = plain(LB[i].cap); $("lb-cap").innerHTML = LB[i].desc ? `<h3>${LB[i].cap || ""}</h3><p>${LB[i].desc}</p>` : (LB[i].cap || ""); lb.classList.toggle("rich", !!LB[i].desc); $("lb-prev").hidden = $("lb-next").hidden = lbSet().length < 2; };
   const lbStep = (d) => { const set = lbSet(), k = set.indexOf(lbAt); lbShow(set[(k + d + set.length) % set.length]); };
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-lb]"); if (b) { lbShow(+b.dataset.lb); lb.showModal(); } });
   $("lb-prev").onclick = () => lbStep(-1); $("lb-next").onclick = () => lbStep(1); $("lb-close").onclick = () => lb.close();

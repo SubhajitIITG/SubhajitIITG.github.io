@@ -277,15 +277,14 @@ footer a { color: var(--night-sub); }
 .hl-pages button[aria-current] { width: 1.6rem; background: var(--accent); }
 .hl-viewport { overflow: hidden; margin: 0 -.5rem; padding: .5rem; }
 .hl-grid { display: flex; gap: 1.2rem; margin: 0; padding: 0; list-style: none; transition: transform .9s cubic-bezier(.4,.1,.2,1); }
-.hl-grid > .hl-card { flex: 0 0 calc((100% - 3 * 1.2rem) / 4); min-width: 0; }
-@media (max-width: 1400px) { .hl-grid > .hl-card { flex-basis: calc((100% - 2 * 1.2rem) / 3); } }
+.hl-grid > .hl-card { flex: 0 0 calc((100% - 2 * 1.2rem) / 3); min-width: 0; }
 @media (max-width: 1000px) { .hl-grid > .hl-card { flex-basis: calc((100% - 1.2rem) / 2); } }
 @media (max-width: 640px) { .hl-grid > .hl-card { flex-basis: 100%; } }
 /* highlights use the full page width (up to 110rem) with the heading on top */
 #highlights .sec { grid-template-columns: minmax(0, 1fr); }
 #highlights .sec > header { position: static; }
 #highlights .sec > header p { max-width: none; }
-#highlights .sec > div { margin-inline: calc((100% - min(100vw - 2.4rem, 110rem)) / 2); }
+#highlights .sec > div { margin-inline: calc((100% - min(100vw - 2.4rem, 80rem)) / 2); }
 #highlights .hl-card h3 { font-size: 1.15rem; }
 #highlights .hl-card p { font-size: .92rem; }
 .hl-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
@@ -300,8 +299,9 @@ footer a { color: var(--night-sub); }
 .hl-caps .cap { grid-area: 1 / 1; display: flex; flex-direction: column; gap: .45rem; opacity: 0; visibility: hidden; transition: opacity .45s, visibility .45s; }
 .hl-caps .cap.on { opacity: 1; visibility: visible; }
 .hl-card .dots { display: flex; gap: .4rem; }
-.hl-card .dots span { width: .45rem; height: .45rem; border-radius: 99px; background: var(--rule); transition: width .3s, background-color .3s; }
-.hl-card .dots span.on { width: 1.3rem; background: var(--accent); }
+.hl-card .dots button { width: .55rem; height: .55rem; padding: 0; border: 0; border-radius: 99px; background: var(--rule); cursor: pointer; transition: width .3s, background-color .3s; }
+.hl-card .dots button:hover { background: var(--muted); }
+.hl-card .dots button[aria-current] { width: 1.4rem; background: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .hl-track, .hl-grid, .hl-caps .cap { transition: none; } }
 .hl-card h3 { font: 400 1.3rem/1.25 var(--serif); margin: 0; color: var(--ink); }
 .hl-card p { margin: 0; color: var(--ink-2); font-size: .97rem; }
@@ -321,6 +321,14 @@ dialog.lb { border: 0; padding: 0; background: transparent; max-width: min(92vw,
 dialog.lb::backdrop { background: rgba(10, 8, 8, .86); }
 dialog.lb img { display: block; max-width: 100%; max-height: 80vh; margin: 0 auto; border-radius: 10px; background: #fff; }
 dialog.lb .cap { text-align: center; margin-top: .7rem; font-size: .95rem; }
+/* highlight plots open with their title and explanation beside them (below on narrow screens) */
+dialog.lb.rich { max-width: min(96vw, 92rem); overflow: auto; }
+dialog.lb.rich[open] { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.6rem; align-items: center; }
+dialog.lb.rich img { max-height: 86vh; }
+dialog.lb.rich .cap { text-align: left; margin: 0; background: #1f2125; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 1.2rem 1.3rem; }
+dialog.lb.rich .cap h3 { font: 400 1.4rem/1.25 var(--serif); margin: 0 0 .6rem; color: #fff; }
+dialog.lb.rich .cap p { margin: 0; color: rgba(255,255,255,.85); font-size: 1rem; line-height: 1.6; }
+@media (max-width: 900px) { dialog.lb.rich[open] { grid-template-columns: minmax(0, 1fr); gap: 1rem; } dialog.lb.rich img { max-height: 55vh; } }
 dialog.lb .ctl { position: fixed; top: 50%; transform: translateY(-50%); width: 3rem; height: 3rem; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 1.4rem; cursor: pointer; }
 dialog.lb .ctl:hover { background: rgba(255,255,255,.28); }
 dialog.lb .prev { left: 1rem; } dialog.lb .next { right: 1rem; }
