@@ -87,12 +87,6 @@
         summary: (x) => `${plain(x.title) || "New talk"} <span style="color:var(--muted)">${x.date}</span>` },
       { k: "schools", label: "Schools and workshops", type: "list", add: "Add a school", addTop: true, item: [{ k: "title", label: "Title", type: "textarea" }, { row: [{ k: "date", label: "Date" }, { k: "place", label: "Place" }] }], summary: (x) => `${plain(x.title) || "New school"} <span style="color:var(--muted)">${x.date || ""}</span>` },
     ] },
-    { key: "gallery", title: "Gallery", hint: "Conference and visit photos. They slide one at a time, every 5 seconds, with the caption on the photo. Visitors can click to enlarge. Hidden while empty.", base: "gallery", fields: [
-      { k: "blurb", label: "Short line under the heading" },
-      { k: "items", label: "Photos", type: "list", add: "Add a photo", addTop: true, blank: () => ({ src: "", caption: "", place: "", date: "" }),
-        item: [{ k: "src", label: "Photo", type: "image", max: 1800 }, { k: "caption", label: "Conference name (caption)", help: "Shown on the photo. For example: XXVII DAE-BRNS HEP Symposium" }, { row: [{ k: "place", label: "Place (optional)" }, { k: "date", label: "Date (optional)" }] }],
-        summary: (x) => x.caption || "Photo" },
-    ] },
     { key: "education", title: "Education", base: "education", fields: [
       { k: "blurb", label: "Short line under the heading" },
       { k: "items", label: "Education", type: "list", add: "Add an entry", addTop: true, item: [{ row: [{ k: "degree", label: "Degree or role" }, { k: "when", label: "Years" }] }, { k: "place", label: "Institution" }, { k: "logo", label: "Logo", type: "image", max: 300, square: true }], summary: (x) => `${x.degree || "New entry"} <span style="color:var(--muted)">${x.when || ""}</span>` },
@@ -100,7 +94,6 @@
     { key: "group", title: "Group", base: "group", fields: [
       { k: "blurb", label: "Short line under the heading" },
       { k: "supervisor", label: "Supervisor", type: "object", item: [{ row: [{ k: "name", label: "Name" }, { k: "role", label: "Role" }] }, { k: "affiliation", label: "Affiliation" }, { row: [{ k: "inspire", label: "INSPIRE-HEP link", type: "url" }, { k: "scholar", label: "Google Scholar link", type: "url" }] }] },
-      { k: "photos", label: "Group photos", type: "list", add: "Add a group photo", item: [{ k: "src", label: "Photo", type: "image", max: 1800 }, { k: "caption", label: "Caption" }], summary: (x) => x.caption || "Group photo" },
       { k: "members", label: "Members", type: "list", add: "Add a member", item: [{ row: [{ k: "name", label: "Name" }, { k: "url", label: "Profile link (optional)", type: "url" }] }], summary: (x) => x.name },
     ] },
     { key: "projects", title: "Projects", base: "projects", fields: [
@@ -113,6 +106,12 @@
     { key: "contact", title: "Contact", base: "contact", fields: [
       { k: "blurb", label: "Short line under the heading" },
       { k: "items", label: "Contact details", type: "list", add: "Add a detail", item: [{ k: "label", label: "Label" }, { k: "value", label: "Shown text" }, { k: "url", label: "Link (mailto:… for email, optional)" }], summary: (x) => `${x.label}: ${x.value}` },
+    ] },
+    { key: "gallery", title: "Gallery", hint: "All photos (group, conferences, visits) in one slider at the end of the page. They change every 5 seconds with the caption on the photo. Visitors can click to enlarge. Hidden while empty.", base: "gallery", fields: [
+      { k: "blurb", label: "Short line under the heading" },
+      { k: "items", label: "Photos", type: "list", add: "Add a photo", addTop: true, blank: () => ({ src: "", caption: "", place: "", date: "" }),
+        item: [{ k: "src", label: "Photo", type: "image", max: 1800 }, { k: "caption", label: "Caption", help: "Shown on the photo. For example: Group photo, or the conference name" }, { row: [{ k: "place", label: "Place (optional)" }, { k: "date", label: "Date (optional)" }] }],
+        summary: (x) => x.caption || "Photo" },
     ] },
     { key: "appearance", title: "Colours and fonts", hint: "What every visitor sees. Choose, then press Publish.", base: null, fields: [{ k: "theme", label: "Colour scheme", type: "theme" }, { k: "font", label: "Typefaces", type: "font" }] },
     { key: "visitors", title: "Visitors", hint: "Count visits with GoatCounter: free, no cookies and no cookie banner needed.", base: "analytics", fields: [{ type: "visitors" }, { k: "goatcounter", label: "GoatCounter code", help: "The name you chose at goatcounter.com, for example subhajitkala" }] },

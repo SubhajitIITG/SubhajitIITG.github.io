@@ -96,7 +96,7 @@ section { padding: clamp(3rem, 6vw, 5rem) 0; border-top: 1px solid var(--rule); 
 section:first-of-type { border-top: 0; }
 .sec { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem 4rem; }
 .sec > header { position: sticky; top: 5.5rem; align-self: start; }
-@media (max-width: 960px) { .sec { grid-template-columns: 1fr; } .sec > header { position: static; } }
+@media (max-width: 960px) { .sec { grid-template-columns: minmax(0, 1fr); } .sec > header { position: static; } }
 h2 { font: 300 clamp(2.1rem, 4vw, 2.8rem)/1.05 var(--serif); letter-spacing: -.02em; margin: 0 0 .6rem; }
 .sec > header p { color: var(--muted); font-size: .95rem; margin: 0; max-width: 15rem; }
 h3 { font: 600 .95rem var(--sans); margin: 2.2rem 0 .8rem; color: var(--ink); }
@@ -271,13 +271,23 @@ footer a { color: var(--night-sub); }
 .draft-note { position: fixed; left: 1rem; bottom: 1rem; z-index: 20; background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); border-radius: 99px; padding: .4rem .9rem; font-size: .85rem; font-weight: 600; }
 
 /* research highlights */
+.sec > div { min-width: 0; }
 .hl-pages { display: flex; justify-content: center; gap: .5rem; margin-top: 1rem; }
 .hl-pages button { width: .6rem; height: .6rem; padding: 0; border: 0; border-radius: 99px; background: var(--rule); cursor: pointer; transition: width .25s, background-color .25s; }
 .hl-pages button[aria-current] { width: 1.6rem; background: var(--accent); }
 .hl-viewport { overflow: hidden; margin: 0 -.5rem; padding: .5rem; }
 .hl-grid { display: flex; gap: 1.2rem; margin: 0; padding: 0; list-style: none; transition: transform .9s cubic-bezier(.4,.1,.2,1); }
-.hl-grid > .hl-card { flex: 0 0 calc((100% - 1.2rem) / 2); min-width: 0; }
-@media (max-width: 760px) { .hl-grid > .hl-card { flex-basis: 100%; } }
+.hl-grid > .hl-card { flex: 0 0 calc((100% - 3 * 1.2rem) / 4); min-width: 0; }
+@media (max-width: 1400px) { .hl-grid > .hl-card { flex-basis: calc((100% - 2 * 1.2rem) / 3); } }
+@media (max-width: 1000px) { .hl-grid > .hl-card { flex-basis: calc((100% - 1.2rem) / 2); } }
+@media (max-width: 640px) { .hl-grid > .hl-card { flex-basis: 100%; } }
+/* highlights use the full page width (up to 110rem) with the heading on top */
+#highlights .sec { grid-template-columns: minmax(0, 1fr); }
+#highlights .sec > header { position: static; }
+#highlights .sec > header p { max-width: none; }
+#highlights .sec > div { margin-inline: calc((100% - min(100vw - 2.4rem, 110rem)) / 2); }
+#highlights .hl-card h3 { font-size: 1.15rem; }
+#highlights .hl-card p { font-size: .92rem; }
 .hl-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
 .hl-stage { position: relative; overflow: hidden; background: #fff; border-bottom: 1px solid var(--rule); }
 .hl-track { display: flex; transition: transform .6s cubic-bezier(.4,.1,.2,1); }
@@ -340,7 +350,7 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
   <div class="wrap">
     <a class="me" href="#top" id="bar-name">Subhajit Kala</a>
     <nav aria-label="Sections">
-      <a href="#research">Research</a><a href="#highlights" data-opt hidden>Highlights</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#gallery" data-opt hidden>Gallery</a><a href="#education">Education</a><a href="#group">Group</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      <a href="#research">Research</a><a href="#highlights" data-opt hidden>Highlights</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#education">Education</a><a href="#group">Group</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="#gallery" data-opt hidden>Gallery</a>
     </nav>
   </div>
 </header>
@@ -390,11 +400,6 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
     </div>
   </div></section>
 
-  <section id="gallery" aria-labelledby="h-gal" hidden><div class="sec">
-    <header><h2 id="h-gal">Gallery</h2><p data-blurb="gallery"></p></header>
-    <div class="slider wide" id="gal-list" aria-roledescription="carousel" aria-label="Conference photos"></div>
-  </div></section>
-
   <section id="education" aria-labelledby="h-edu"><div class="sec">
     <header><h2 id="h-edu">Education</h2><p data-blurb="education"></p></header>
     <ol class="edu" id="edu-list"></ol>
@@ -402,7 +407,7 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 
   <section id="group" aria-labelledby="h-group"><div class="sec">
     <header><h2 id="h-group">Group</h2><p data-blurb="group"></p></header>
-    <div><div class="sup" id="sup"></div><div class="slider" id="group-photos" hidden aria-roledescription="carousel" aria-label="Group photos"></div><ul class="group" id="members"></ul></div>
+    <div><div class="sup" id="sup"></div><ul class="group" id="members"></ul></div>
   </div></section>
 
   <section id="projects" aria-labelledby="h-proj"><div class="sec">
@@ -417,6 +422,11 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
   <section id="contact" aria-labelledby="h-contact"><div class="sec">
     <header><h2 id="h-contact">Contact</h2><p data-blurb="contact"></p></header>
     <div class="contact-grid" id="contact-list"></div>
+  </div></section>
+
+  <section id="gallery" aria-labelledby="h-gal" hidden><div class="sec">
+    <header><h2 id="h-gal">Gallery</h2><p data-blurb="gallery"></p></header>
+    <div class="slider wide" id="gal-list" aria-roledescription="carousel" aria-label="Photos"></div>
   </div></section>
 </main>
 <footer><div class="wrap"><span class="sig" id="sig">Subhajit Kala</span><span>Theoretical high-energy physics, IIT Guwahati. Updated <span id="updated"></span>. <a href="https://github.com/SubhajitIITG">GitHub</a></span></div></footer>

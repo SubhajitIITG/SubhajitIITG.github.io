@@ -337,24 +337,6 @@
         "name": "Snigdha Mahato",
         "url": ""
       }
-    ],
-    "photos": [
-      {
-        "src": "img/group/group-1.jpg",
-        "caption": ""
-      },
-      {
-        "src": "img/group/group-2.jpg",
-        "caption": ""
-      },
-      {
-        "src": "img/group/group-3.jpg",
-        "caption": ""
-      },
-      {
-        "src": "img/group/group-4.jpg",
-        "caption": ""
-      }
     ]
   },
   "projects": {
@@ -524,29 +506,53 @@
     "rowDelay": 12
   },
   "gallery": {
-    "blurb": "Conferences, schools and visits.",
+    "blurb": "Group photos, conferences and visits.",
     "items": [
       {
+        "src": "img/group/group-1.jpg",
+        "caption": "Group photo",
+        "place": "",
+        "date": ""
+      },
+      {
+        "src": "img/group/group-2.jpg",
+        "caption": "Group photo",
+        "place": "",
+        "date": ""
+      },
+      {
+        "src": "img/group/group-3.jpg",
+        "caption": "Group photo",
+        "place": "",
+        "date": ""
+      },
+      {
+        "src": "img/group/group-4.jpg",
+        "caption": "Group photo",
+        "place": "",
+        "date": ""
+      },
+      {
         "src": "img/gallery/conference-1.jpg",
-        "caption": "",
+        "caption": "Conference 1",
         "place": "",
         "date": ""
       },
       {
         "src": "img/gallery/conference-2.jpg",
-        "caption": "",
+        "caption": "Conference 2",
         "place": "",
         "date": ""
       },
       {
         "src": "img/gallery/conference-3.jpg",
-        "caption": "",
+        "caption": "Conference 3",
         "place": "",
         "date": ""
       },
       {
         "src": "img/gallery/conference-4.jpg",
-        "caption": "",
+        "caption": "Conference 4",
         "place": "",
         "date": ""
       }

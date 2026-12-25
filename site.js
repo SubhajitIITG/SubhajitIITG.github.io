@@ -152,10 +152,8 @@
   const G = (data.gallery || {}).items || [];
   if (G.length) {
     $("gallery").hidden = false; document.querySelector('a[href="#gallery"]').hidden = false;
-    slider($("gal-list"), G, (g) => (g.caption || "") + (g.place || g.date ? `<small>${[g.place, g.date].filter(Boolean).join(", ")}</small>` : ""), "Conference photo");
+    slider($("gal-list"), G, (g) => (g.caption || "") + (g.place || g.date ? `<small>${[g.place, g.date].filter(Boolean).join(", ")}</small>` : ""), "Photo");
   }
-  const GP = (data.group || {}).photos || [];
-  if (GP.length) slider($("group-photos"), GP, (g) => g.caption || "", "Group photo");
   // large view with previous / next
   const lb = $("lb"); let lbAt = 0;
   // previous / next stay inside the item that was opened
