@@ -534,27 +534,27 @@
       },
       {
         "src": "img/gallery/conference-1.jpg",
-        "caption": "Flavour Week",
+        "caption": "IITGN Flavour Physics Week",
         "place": "IIT Gandhinagar",
-        "date": ""
+        "date": "3–8 March 2025"
       },
       {
         "src": "img/gallery/conference-2.jpg",
         "caption": "SATPP 2026",
-        "place": "ICTS, Bengaluru",
-        "date": ""
+        "place": "ICTS-TIFR, Bengaluru",
+        "date": "19–30 January 2026"
       },
       {
         "src": "img/gallery/conference-3.jpg",
         "caption": "SATPP 2026",
-        "place": "ICTS, Bengaluru",
-        "date": ""
+        "place": "ICTS-TIFR, Bengaluru",
+        "date": "19–30 January 2026"
       },
       {
         "src": "img/gallery/conference-4.jpg",
-        "caption": "Scalar From All the Angles",
-        "place": "Cern, Geneva",
-        "date": ""
+        "caption": "Extended Scalar Sector From All Angles",
+        "place": "CERN, Geneva",
+        "date": "1–5 June 2026"
       }
     ]
   }
