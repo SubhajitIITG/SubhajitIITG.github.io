@@ -274,16 +274,16 @@
       <rect x="8" y="24" width="364" height="${yw - 27}" rx="12" style="fill:var(--band-2);stroke:var(--band-line)"/>
       <text x="364" y="54" text-anchor="end" class="t-band" style="font-size:22px">SMEFT</text>
       <text x="364" y="628" text-anchor="end" class="t-band" style="font-size:22px">Low-energy EFT</text>
-      <line x1="30" y1="70" x2="30" y2="596" style="stroke:var(--track)" stroke-width="2"/>
-      <line class="flow" x1="30" y1="70" x2="30" y2="596"/>
-      <path d="M30 610 l-7 -14 h14 z" fill="var(--glow)"/>
+      <line x1="21" y1="70" x2="21" y2="596" style="stroke:var(--track)" stroke-width="2"/>
+      <line class="flow" x1="21" y1="70" x2="21" y2="596"/>
+      <path d="M21 610 l-7 -14 h14 z" fill="var(--glow)"/>
       <line x1="40" y1="${yw}" x2="372" y2="${yw}" stroke="var(--glow-amber)" stroke-width="1.5" stroke-dasharray="5 5" opacity=".8"/>
-      <circle cx="30" cy="${yw}" r="7" fill="var(--night)" stroke="var(--glow-amber)" stroke-width="3"/>
+      <circle cx="21" cy="${yw}" r="7" fill="var(--night)" stroke="var(--glow-amber)" stroke-width="3"/>
       <text x="364" y="${yw - 9}" text-anchor="end" class="t-amb" style="font-size:12.5px">matching at the electroweak scale</text>
       <line class="axis" x1="${ax}" y1="636" x2="${ax}" y2="40" stroke-width="2"/>
       <path d="M${ax} 30 l-6 12 h12 z" fill="var(--night-sub)"/>
       <text x="24" y="656" class="t-sub" style="font-size:12px">RG running downwards, energy (log) upwards</text>`;
-    for (const [E, l] of ticks) s += `<line class="axis" x1="${ax - 5}" y1="${Y(E)}" x2="${ax + 5}" y2="${Y(E)}" stroke-width="2"/><text x="${ax - 9}" y="${Y(E) + 4}" text-anchor="end" class="t-sub" style="font-size:10.5px">${l}</text>`;
+    for (const [E, l] of ticks) s += `<line class="axis" x1="${ax - 5}" y1="${Y(E)}" x2="${ax + 5}" y2="${Y(E)}" stroke-width="2"/><text x="${ax - 9}" y="${Y(E) + 4}" text-anchor="end" class="t-sub" style="font-size:13px">${l}</text>`;
     ranges.forEach((tp, i) => {
       const a = Y(tp.energy), b = Y(tp.energyTo), bx = 354 - i * 18;
       s += `<g ${topicAttrs(tp)}><rect class="hl" x="${bx - 60}" y="${b - 28}" width="80" height="${a - b + 34}" rx="6" fill="transparent"/>
@@ -346,6 +346,17 @@
   const navLinks = [...document.querySelectorAll(".bar nav a")];
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) navLinks.forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-35% 0px -60% 0px" });
   document.querySelectorAll("main section").forEach((s) => io.observe(s));
+  // phones: keep the highlighted menu item in view, and fade the edge that has more items
+  const nav = document.querySelector(".bar nav");
+  if (nav) {
+    const edges = () => { nav.classList.toggle("more-l", nav.scrollLeft > 4); nav.classList.toggle("more-r", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4); };
+    nav.addEventListener("scroll", edges, { passive: true }); addEventListener("resize", edges); edges();
+    new MutationObserver(() => {
+      const a = nav.querySelector("a[aria-current]"); if (!a || nav.scrollWidth <= nav.clientWidth) return;
+      const r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
+      if (r.left < n.left + 24 || r.right > n.right - 24) nav.scrollTo({ left: nav.scrollLeft + r.left - n.left - (n.width - r.width) / 2, behavior: "smooth" });
+    }).observe(nav, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+  }
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 })().catch((err) => {
   // if anything fails part-way, say so instead of leaving a half-built page

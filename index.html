@@ -59,6 +59,14 @@ a:hover { text-decoration-thickness: 2px; }
 .bar nav a { color: var(--night-sub); text-decoration: none; font-size: .93rem; white-space: nowrap; padding: .25rem 0; }
 .bar nav a:hover, .bar nav a[aria-current] { color: var(--night-ink); box-shadow: inset 0 -2px var(--glow-amber); }
 @media (max-width: 700px) { .bar .me { display: none; } .bar nav { margin-left: 0; gap: 1.1rem; } }
+/* phones: a soft fade shows the menu continues sideways */
+.bar nav.more-r { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+.bar nav.more-l { -webkit-mask-image: linear-gradient(to left, #000 82%, transparent); mask-image: linear-gradient(to left, #000 82%, transparent); }
+.bar nav.more-l.more-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
+/* slider dots stay small to look at but get a finger-sized tap area */
+.hl-pages .pg, .hl-card .dots button, .slider .dots button { position: relative; }
+.hl-pages .pg::after, .hl-card .dots button::after, .slider .dots button::after { content: ""; position: absolute; inset: -14px -5px; }
+@media (max-width: 700px) { .slider .dots, .hl-card .dots { gap: .6rem; } .hl-pages { gap: .7rem; } }
 
 /* ---------- hero ---------- */
 .hero { position: relative; background: var(--night); color: var(--night-ink); overflow: hidden; padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
@@ -479,6 +487,6 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 <div class="draft-note" id="draft-note" hidden>Preview of unpublished changes</div>
 <div class="load-fail" id="load-fail" role="alert" hidden>Part of this page didn't load. <button type="button" onclick="location.replace(location.pathname + '?fresh=' + Date.now() + location.hash)">Reload the page</button></div>
 
-<script src="site.js?v=a970dc3727"></script>
+<script src="site.js?v=9971c40360"></script>
 </body>
 </html>
