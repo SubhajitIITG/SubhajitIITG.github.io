@@ -431,9 +431,9 @@
         "arxiv": "2609.36019"
       },
       {
-        "title": "How far current data reach into dark matter interactions",
-        "image": "img/highlights/dmeft-scale.png?v=2",
-        "text": "For a Dirac fermion dark matter particle of 800 GeV, each bar is the new-physics scale Λ that current data probe for one operator. Top: individual bounds, led by meson mixing at over 10 TeV. Bottom: bounds derived from products of couplings, where muon lepton-flavour violation reaches about 30 TeV.",
+        "title": "Which measurements probe which dark matter interactions",
+        "image": "img/highlights/dmeft-observables.png",
+        "text": "A map from the dark matter EFT operators to the observables that constrain them. Electroweak precision data, rare B decays, top FCNCs and meson mixing set individual bounds, while lepton-flavour-violating decays constrain products of couplings. Electric dipole moments and invisible decays are marked as an outlook.",
         "arxiv": "2609.11914"
       },
       {
