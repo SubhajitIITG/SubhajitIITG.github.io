@@ -6,6 +6,7 @@
   const $ = (id) => document.getElementById(id);
   let token = localStorage.getItem(TOKEN_KEY) || "";
   let data = null, loadedSha = null, dirty = false, current = "profile";
+  const pendingFiles = {}; // path -> base64, uploaded on publish (too large to keep in the draft)
 
   // ---------- helpers ----------
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -39,7 +40,7 @@
       { row: [{ k: "firstName", label: "First name" }, { k: "lastName", label: "Last name" }] },
       { k: "lead", label: "Introduction", type: "textarea", help: "Shown beside your name. Use <b>…</b> for bold." },
       { k: "photo", label: "Portrait photo", type: "image", max: 800, help: "Optional. A square, well-lit photo works best." },
-      { k: "cv", label: "CV link", type: "url" },
+      { k: "cv", label: "Curriculum vitae", type: "pdf", help: "Upload your latest CV as a PDF. It replaces the old one when you publish." },
       { k: "links", label: "Profile links", type: "list", add: "Add a link", item: [{ row: [{ k: "label", label: "Label" }, { k: "url", label: "Address", type: "url" }] }], summary: (x) => x.label },
       { k: "mapCaption", label: "Caption under the energy map", type: "textarea" },
     ] },
@@ -175,6 +176,31 @@
       wrap.innerHTML = `<span class="lab">${f.label}</span><div class="themes">${opts.map(([v, l, c]) => `<label><input type="radio" name="theme" value="${v}"><span class="sw" style="background:${c}"></span>${l}</label>`).join("")}</div>
         <small>Preview each one: ${opts.map(([v, l]) => `<a href="../?theme=${v}" target="_blank" rel="noopener">${l}</a>`).join(", ")}</small>`;
       wrap.querySelectorAll("input").forEach((r) => { r.checked = r.value === (obj.theme || "wine"); r.onchange = () => { obj.theme = r.value; changed(); }; });
+    } else if (type === "pdf") {
+      wrap.innerHTML = `<span class="lab">${f.label}</span><div class="img"><span class="cvstate"></span><label class="btn small primary" style="color:#fff">Upload new CV (PDF)<input type="file" accept="application/pdf,.pdf" hidden></label></div>${help}
+        <details style="margin-top:.5rem"><summary style="cursor:pointer;color:var(--muted);font-size:.85rem">Or use a link instead (Google Drive, etc.)</summary><input type="text" style="margin-top:.4rem" placeholder="https://…"></details>`;
+      const st = wrap.querySelector(".cvstate"), link = wrap.querySelector('input[type="text"]');
+      const show = () => {
+        const v = obj[f.k] || "", path = v.split("?")[0];
+        link.value = /^https?:/.test(v) ? v : "";
+        st.innerHTML = pendingFiles[path] ? `<b>New CV ready</b> (${Math.round(pendingFiles[path].length * 0.75 / 1024)} KB). Press Publish to put it live.`
+          : v ? `Current CV: <a href="${esc(/^https?:/.test(v) ? v : "../" + v)}" target="_blank" rel="noopener">open</a>` : "No CV yet.";
+      };
+      show();
+      wrap.querySelector('input[type="file"]').onchange = (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        if (!/pdf$/i.test(file.type) && !/\.pdf$/i.test(file.name)) { say("Please choose a PDF file.", "bad"); return; }
+        if (file.size > 15 * 1024 * 1024) { say("That PDF is over 15 MB. Please export a smaller one.", "bad"); return; }
+        const fr = new FileReader();
+        fr.onload = () => {
+          const path = "files/Subhajit_Kala_CV.pdf";
+          pendingFiles[path] = String(fr.result).split(",")[1];
+          obj[f.k] = path + "?v=" + Date.now().toString(36);
+          show(); changed(); say("CV added. Press Publish to put it live.", "ok");
+        };
+        fr.readAsDataURL(file);
+      };
+      link.oninput = () => { obj[f.k] = link.value.trim(); Object.keys(pendingFiles).forEach((k) => delete pendingFiles[k]); show(); changed(); };
     } else if (type === "font") {
       const opts = [["classic", "Newsreader and Instrument Sans", "Clear and modern (current)"], ["garamond", "EB Garamond and Source Sans", "Classic, bookish"], ["fraunces", "Fraunces and Figtree", "Warm, characterful"], ["cormorant", "Cormorant and Mulish", "Refined, high contrast"]];
       wrap.innerHTML = `<span class="lab">${f.label}</span><div class="themes">${opts.map(([v, l, d]) => `<label style="flex-direction:column;align-items:flex-start;gap:.1rem"><span><input type="radio" name="font" value="${v}"> ${l}</span><small style="margin:0">${d} · <a href="../?font=${v}" target="_blank" rel="noopener">preview</a></small></label>`).join("")}</div>`;
@@ -279,7 +305,10 @@
       const base = localStorage.getItem(BASE_KEY);
       restoreNote = document.createElement("div"); restoreNote.className = "banner";
       restoreNote.innerHTML = `<span>You have unpublished changes saved on this device${base && base !== loadedSha ? ", made before the site was last published" : ""}.</span><button class="btn small" data-r="keep">Keep editing them</button><button class="btn small danger" data-r="drop">Discard them</button>`;
-      restoreNote.querySelector('[data-r="keep"]').onclick = () => { data = JSON.parse(draft); dirty = true; restoreNote = null; setState(); render(); };
+      restoreNote.querySelector('[data-r="keep"]').onclick = () => {
+        const pub = data.profile.cv; data = JSON.parse(draft); dirty = true; restoreNote = null;
+        if (data.profile.cv !== pub && /^files\//.test(data.profile.cv || "")) { data.profile.cv = pub; say("Your new CV wasn't published before the page closed. Please upload it again.", "bad", 9000); }
+        setState(); render(); };
       restoreNote.querySelector('[data-r="drop"]').onclick = () => { localStorage.removeItem(DRAFT_KEY); restoreNote = null; render(); };
     }
     const k = location.hash.slice(1); if (SECTIONS.some((s) => s.key === k)) current = k;
@@ -298,6 +327,11 @@
       if (cur.sha !== loadedSha && !confirm("The website was changed somewhere else since you opened this page. Publish anyway and replace those changes?")) throw new Error("Publishing cancelled.");
       const out = JSON.parse(JSON.stringify(data)), tree = [], stamp = Date.now();
       // upload new images
+      for (const [path, content] of Object.entries(pendingFiles)) {
+        btn.textContent = "Uploading CV…";
+        const blob = await gh(`/repos/${REPO}/git/blobs`, { method: "POST", body: JSON.stringify({ content, encoding: "base64" }) });
+        tree.push({ path, mode: "100644", type: "blob", sha: blob.sha });
+      }
       const jobs = [];
       const walk = (o) => { for (const k in o) { const v = o[k]; if (typeof v === "string" && v.startsWith("data:image/")) jobs.push([o, k, v]); else if (v && typeof v === "object") walk(v); } };
       walk(out);
@@ -323,7 +357,7 @@
       const t = await gh(`/repos/${REPO}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: head.tree.sha, tree }) });
       const c = await gh(`/repos/${REPO}/git/commits`, { method: "POST", body: JSON.stringify({ message: "Update website from the admin panel", tree: t.sha, parents: [ref.object.sha] }) });
       await gh(`/repos/${REPO}/git/refs/heads/${BRANCH}`, { method: "PATCH", body: JSON.stringify({ sha: c.sha }) });
-      data = out; dirty = false; localStorage.removeItem(DRAFT_KEY);
+      data = out; dirty = false; localStorage.removeItem(DRAFT_KEY); Object.keys(pendingFiles).forEach((k) => delete pendingFiles[k]);
       const now = await gh(`/repos/${REPO}/contents/data/site.json?ref=${c.sha}`); loadedSha = now.sha;
       setState(); render();
       say("Published. The live site updates in about a minute…", "ok", 0);
@@ -358,7 +392,10 @@
   $("logout").onclick = () => { if (dirty && !confirm("You have unpublished changes. They stay saved on this device. Sign out?")) return; localStorage.removeItem(TOKEN_KEY); location.reload(); };
   $("publish").onclick = publish;
   $("preview").onclick = () => { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); window.open("../?draft=1", "_blank"); };
-  window.addEventListener("beforeunload", (e) => { if (dirty) { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } });
+  window.addEventListener("beforeunload", (e) => {
+    if (dirty) localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+    if (Object.keys(pendingFiles).length) { e.preventDefault(); e.returnValue = ""; } // the new CV is only kept until you publish
+  });
 
   if (token) signIn(token); else $("login").hidden = false;
 })();

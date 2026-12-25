@@ -38,7 +38,7 @@
   $("bar-name").textContent = $("sig").textContent = fullName;
   $("lead").innerHTML = P.lead;
   if (P.photo) { const im = $("portrait"); im.src = P.photo; im.alt = fullName; im.hidden = false; }
-  $("links").innerHTML = (P.cv ? `<li><a class="cv" href="${att(P.cv)}">Curriculum vitae</a></li>` : "") +
+  $("links").innerHTML = (P.cv ? `<li><a class="cv" href="${att(P.cv)}" target="_blank" rel="noopener">Curriculum vitae</a></li>` : "") +
     P.links.map((l) => `<li><a href="${att(l.url)}">${l.label}</a></li>`).join("");
   $("map-caption").innerHTML = P.mapCaption || "";
   $("updated").textContent = data.updated || "";
