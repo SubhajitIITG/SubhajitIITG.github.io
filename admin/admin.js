@@ -1,3 +1,16 @@
+const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/";
+const KX_SRI = { css: "sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+", js: "sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg", auto: "sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" };
+let kxLoad;
+// LaTeX between $…$ (or $$…$$ on its own line); KaTeX is fetched only when some text uses it
+function loadKatex() {
+  if (kxLoad) return kxLoad;
+  const add = (tag, attrs) => new Promise((ok, no) => { const e = Object.assign(document.createElement(tag), attrs, { crossOrigin: "anonymous", onload: ok, onerror: no }); document.head.append(e); });
+  kxLoad = add("link", { rel: "stylesheet", href: KATEX + "katex.min.css", integrity: KX_SRI.css })
+    .then(() => add("script", { src: KATEX + "katex.min.js", integrity: KX_SRI.js }))
+    .then(() => add("script", { src: KATEX + "contrib/auto-render.min.js", integrity: KX_SRI.auto }));
+  return kxLoad;
+}
+
 // Website admin: edit data/site.json and publish it to GitHub in one commit.
 (() => {
   const REPO = "SubhajitIITG/SubhajitIITG.github.io", BRANCH = "main", API = "https://api.github.com";
@@ -94,7 +107,7 @@
       { k: "papers", label: "Papers", type: "list", add: "Add a paper", addTop: true, numbered: true, blank: () => ({ year: new Date().getFullYear(), title: "", authors: "", status: "preprint", note: "", journal: "", doi: "", arxiv: "", topics: [] }),
         item: [
           { type: "fill" },
-          { k: "title", label: "Title", type: "textarea", help: "Use <i>…</i> for italics." },
+          { k: "title", label: "Title", type: "textarea", help: "For maths write LaTeX between dollar signs, for example $Z/\\gamma$ or $Wtb$." },
           { k: "authors", label: "Authors", help: "Your name is made bold automatically." },
           { row: [{ k: "year", label: "Year", type: "number" }, { k: "status", label: "Status", type: "select", options: STATUS }, { k: "note", label: "Status label", help: "For example: Accepted in PRD" }] },
           { row: [{ k: "journal", label: "Journal reference", help: "For example: <i>JHEP</i> 11 (2026) 106" }, { k: "doi", label: "DOI", help: "Makes the journal reference a link" }] },
@@ -196,9 +209,11 @@
       const inp = wrap.querySelector("input"); inp.value = obj[f.k] ?? "";
       inp.oninput = () => { if (type === "number") { if (inp.value === "") delete obj[f.k]; else obj[f.k] = +inp.value; } else obj[f.k] = inp.value; changed(); refreshSummary(wrap); };
     } else if (type === "textarea") {
-      wrap.innerHTML = `<label for="${id}">${f.label}</label><textarea id="${id}" rows="3"></textarea>${help}`;
-      const ta = wrap.querySelector("textarea"); ta.value = obj[f.k] ?? "";
-      ta.oninput = () => { obj[f.k] = ta.value; changed(); refreshSummary(wrap); };
+      wrap.innerHTML = `<label for="${id}">${f.label}</label><textarea id="${id}" rows="3"></textarea>${help}<div class="tex-prev" hidden></div>`;
+      const ta = wrap.querySelector("textarea"), pv = wrap.querySelector(".tex-prev"); ta.value = obj[f.k] ?? "";
+      const preview = () => { const on = /\$[^$\n]+\$/.test(ta.value); pv.hidden = !on; if (!on) return; pv.innerHTML = `<span>Preview</span> ${ta.value}`; loadKatex().then(() => window.renderMathInElement(pv, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false })).catch(() => {}); };
+      ta.oninput = () => { obj[f.k] = ta.value; changed(); refreshSummary(wrap); clearTimeout(ta._t); ta._t = setTimeout(preview, 250); };
+      preview();
     } else if (type === "lines") {
       wrap.innerHTML = `<label for="${id}">${f.label}</label><textarea id="${id}" rows="4"></textarea>${help}`;
       const ta = wrap.querySelector("textarea"); ta.value = (obj[f.k] || []).join("\n");

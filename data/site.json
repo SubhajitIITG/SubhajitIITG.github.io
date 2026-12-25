@@ -42,7 +42,7 @@
       },
       {
         "title": "Top-quark physics",
-        "text": "Anomalous <i>Wtb</i> couplings, top FCNCs and CP violation in top interactions."
+        "text": "Anomalous $Wtb$ couplings, top FCNCs and CP violation in top interactions."
       },
       {
         "title": "Electric dipole moments",
@@ -129,7 +129,7 @@
       },
       {
         "year": 2026,
-        "title": "Exploring <i>Z</i>/<i>γ</i>-mediated heavy FCNCs at the FCC-ee",
+        "title": "Exploring $Z/\\gamma$-mediated heavy FCNCs at the FCC-ee",
         "authors": "A. Sarkar, S. Kala, A. Subba, Y. Shi",
         "status": "accepted",
         "note": "Accepted in PRD",
@@ -155,7 +155,7 @@
       },
       {
         "year": 2025,
-        "title": "Constraining anomalous <i>Wtb</i> and related SMEFT couplings using low-energy and electroweak precision observables",
+        "title": "Constraining anomalous $Wtb$ and related SMEFT couplings using low-energy and electroweak precision observables",
         "authors": "S. Kala, L. Kolay, L. Mukherjee, S. Nandi",
         "status": "published",
         "note": "",
@@ -237,7 +237,7 @@
       },
       {
         "date": "3–8 March 2025",
-        "title": "Constraining Effective <i>Wtb</i> Couplings and SMEFT Correspondence",
+        "title": "Constraining Effective $Wtb$ Couplings and SMEFT Correspondence",
         "url": "",
         "flag": "🇮🇳",
         "place": "IITGN Flavour Physics Week: Exploring Quark and Lepton Frontiers, IIT Gandhinagar",
@@ -356,7 +356,7 @@
       },
       {
         "when": "July 2022",
-        "title": "Renormalisation of <i>φ</i><sup>4</sup> field theory at one loop and vacuum stability",
+        "title": "Renormalisation of $\\phi^4$ field theory at one loop and vacuum stability",
         "where": "With Dr Sanjoy Biswas, RKMVERI"
       }
     ]
@@ -419,12 +419,12 @@
           {
             "image": "img/highlights/dmeft-rge-anatomy.png",
             "title": "Anatomy of an RGE: the Higgs current operator",
-            "text": "The running of the dark matter Higgs-current coupling C<sub>χDH</sub> has four parts: gauge mixing, where every χ–fermion current feeds it; Yukawa mixing, dominated by the top quark; its own running; and a dipole × Higgs-portal term with χ in the loop."
+            "text": "The running of the dark matter Higgs-current coupling $C_{\\chi DH}$ has four parts: gauge mixing, where every χ–fermion current feeds it; Yukawa mixing, dominated by the top quark; its own running; and a dipole × Higgs-portal term with χ in the loop."
           },
           {
             "image": "img/highlights/dmeft-rg-estimate.png",
             "title": "How big is the mixing? A numerical estimate",
-            "text": "Running from Λ = 10 TeV down to m<sub>χ</sub> ≈ M<sub>W</sub> at one loop: gauge-only mixing is at the per-mille level, but for third-generation quarks the top Yukawa drives C<sub>χq,33</sub> and C<sub>χu,33</sub> into C<sub>χDH</sub> at about 12%."
+            "text": "Running from Λ = 10 TeV down to $m_\\chi$ ≈ $M_W$ at one loop: gauge-only mixing is at the per-mille level, but for third-generation quarks the top Yukawa drives $C_{\\chi q,33}$ and $C_{\\chi u,33}$ into $C_{\\chi DH}$ at about 12%."
           },
           {
             "image": "img/highlights/dmeft-individual.png",

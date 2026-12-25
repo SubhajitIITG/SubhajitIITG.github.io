@@ -1,3 +1,19 @@
+const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/";
+const KX_SRI = { css: "sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+", js: "sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg", auto: "sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" };
+let kxLoad;
+// LaTeX between $…$ (or $$…$$ on its own line); KaTeX is fetched only when some text uses it
+function loadKatex() {
+  if (kxLoad) return kxLoad;
+  const add = (tag, attrs) => new Promise((ok, no) => { const e = Object.assign(document.createElement(tag), attrs, { crossOrigin: "anonymous", onload: ok, onerror: no }); document.head.append(e); });
+  kxLoad = add("link", { rel: "stylesheet", href: KATEX + "katex.min.css", integrity: KX_SRI.css })
+    .then(() => add("script", { src: KATEX + "katex.min.js", integrity: KX_SRI.js }))
+    .then(() => add("script", { src: KATEX + "contrib/auto-render.min.js", integrity: KX_SRI.auto }));
+  return kxLoad;
+}
+const KX_OPTS = { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }], ignoredClasses: ["map", "no-tex"], throwOnError: false };
+const hasTex = (s) => /\$[^$\n]+\$|\\\(/.test(s || "");
+function typeset(el) { if (!el || !hasTex(el.textContent)) return; loadKatex().then(() => window.renderMathInElement(el, KX_OPTS)).catch(() => {}); }
+
 // Builds the whole page from data/site.json (edited in /admin/).
 (async () => {
   const qs = new URLSearchParams(location.search);
@@ -78,8 +94,13 @@
   // ---------- photos: highlights, gallery, group (each hidden until it has something) ----------
   const LB = [];  // every enlargeable picture, in page order
   let lbGroup = 0;  // pictures that belong together (one highlight card, the gallery, the group photos)
-  const lbBtn = (src, cap, cls, desc) => { LB.push({ src, cap, desc, g: lbGroup }); return `<button type="button" class="${cls || ""}" data-lb="${LB.length - 1}" aria-label="Enlarge: ${att(plain(cap))}"><img src="${att(src)}" alt="${att(plain(cap))}" loading="lazy"></button>`; };
+  const lbBtn = (src, cap, cls, desc) => { LB.push({ src, cap, desc, g: lbGroup }); return `<button type="button" class="${cls || ""}" data-lb="${LB.length - 1}" aria-label="Enlarge: ${att(words(cap))}"><img src="${att(src)}" alt="${att(words(cap))}" loading="lazy"></button>`; };
   const plain = (h) => String(h ?? "").replace(/<[^>]+>/g, "");
+  // shorten without cutting a $…$ formula in half
+  const short = (h, n) => { const t = plain(h); if (t.length <= n) return t; let c = t.slice(0, n); if ((c.match(/\$/g) || []).length % 2) c = c.slice(0, c.lastIndexOf("$")); return c.trimEnd() + "…"; };
+  // words for alt text and tooltips: $Z/\gamma$ becomes Z/γ
+  const GK = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", theta: "θ", lambda: "λ", mu: "μ", nu: "ν", pi: "π", sigma: "σ", tau: "τ", phi: "φ", chi: "χ", psi: "ψ", omega: "ω", Lambda: "Λ", Gamma: "Γ", Delta: "Δ", ell: "ℓ" };
+  const words = (h) => plain(h).replace(/\$([^$]*)\$/g, (m, x) => x.replace(/\\([A-Za-z]+)\s?/g, (m2, w) => GK[w] || w).replace(/[{}^_]/g, ""));
   const H = (data.highlights || {}).items || [];
   if (H.length) {
     $("highlights").hidden = false; document.querySelector('a[href="#highlights"]').hidden = false;
@@ -94,7 +115,7 @@
       return `<li class="hl-card"><div class="hl-stage"><div class="hl-track">${S.map((x) => `<div class="hl-slide">${x.image ? lbBtn(x.image, x.title, "pic", x.text) : ""}</div>`).join("")}</div>${many ? `<button type="button" class="nav prev" aria-label="Previous plot">‹</button><button type="button" class="nav next" aria-label="Next plot">›</button>` : ""}</div>
         <div class="tx"><div class="hl-caps" aria-live="polite">${S.map((x, i) => `<div class="cap"${i ? ' aria-hidden="true"' : ""}><h3>${x.title || ""}</h3><p>${x.text || ""}</p></div>`).join("")}</div>
         ${many ? `<div class="dots">${S.map((_, i) => `<button type="button" aria-label="Show plot ${i + 1}"></button>`).join("")}</div>` : ""}
-        ${p ? `<a class="from" href="#publications" data-paper="${p.n}">From paper [${p.n}]: ${plain(p.title).slice(0, 70)}${plain(p.title).length > 70 ? "…" : ""}</a>` : ""}</div></li>`;
+        ${p ? `<a class="from" href="#publications" data-paper="${p.n}">From paper [${p.n}]: ${short(p.title, 70)}</a>` : ""}</div></li>`;
     }).join("");
     // everything here moves on its own (no manual sliding); it waits while the mouse is over the section
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches, sec = $("highlights");
@@ -170,7 +191,7 @@
   const lb = $("lb"); let lbAt = 0;
   // previous / next stay inside the item that was opened
   const lbSet = () => LB.map((x, i) => i).filter((i) => LB[i].g === LB[lbAt].g);
-  const lbShow = (i) => { lbAt = i; $("lb-img").src = LB[i].src; $("lb-img").alt = plain(LB[i].cap); $("lb-cap").innerHTML = LB[i].desc ? `<h3>${LB[i].cap || ""}</h3><p>${LB[i].desc}</p>` : (LB[i].cap || ""); lb.classList.toggle("rich", !!LB[i].desc); $("lb-prev").hidden = $("lb-next").hidden = lbSet().length < 2; };
+  const lbShow = (i) => { lbAt = i; $("lb-img").src = LB[i].src; $("lb-img").alt = words(LB[i].cap); $("lb-cap").innerHTML = LB[i].desc ? `<h3>${LB[i].cap || ""}</h3><p>${LB[i].desc}</p>` : (LB[i].cap || ""); lb.classList.toggle("rich", !!LB[i].desc); $("lb-prev").hidden = $("lb-next").hidden = lbSet().length < 2; };
   const lbStep = (d) => { const set = lbSet(), k = set.indexOf(lbAt); lbShow(set[(k + d + set.length) % set.length]); };
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-lb]"); if (b) { lbShow(+b.dataset.lb); lb.showModal(); } });
   $("lb-prev").onclick = () => lbStep(-1); $("lb-next").onclick = () => lbStep(1); $("lb-close").onclick = () => lb.close();
@@ -357,6 +378,9 @@
       if (r.left < n.left + 24 || r.right > n.right - 24) nav.scrollTo({ left: nav.scrollLeft + r.left - n.left - (n.width - r.width) / 2, behavior: "smooth" });
     }).observe(nav, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
   }
+  // maths: typeset the page now, and anything that changes later (sliders, enlarged view)
+  typeset(document.body);
+  new MutationObserver((ms) => { const els = new Set(); ms.forEach((m) => { const t = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (t && !t.closest(".katex")) els.add(t); }); els.forEach(typeset); }).observe(document.body, { subtree: true, childList: true, characterData: true });
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 })().catch((err) => {
   // if anything fails part-way, say so instead of leaving a half-built page
