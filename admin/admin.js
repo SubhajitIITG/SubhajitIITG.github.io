@@ -40,6 +40,7 @@
       { row: [{ k: "firstName", label: "First name" }, { k: "lastName", label: "Last name" }] },
       { k: "lead", label: "Introduction", type: "textarea", help: "Shown beside your name. Use <b>…</b> for bold." },
       { k: "photo", label: "Portrait photo", type: "image", max: 800, help: "Optional. A square, well-lit photo works best." },
+      { k: "photoFull", label: "Full photo (opens when visitors click the round photo)", type: "image", max: 1600, help: "Optional. If empty, the round photo itself is shown larger." },
       { k: "cv", label: "Curriculum vitae", type: "pdf", help: "Upload your latest CV as a PDF. It replaces the old one when you publish." },
       { k: "links", label: "Profile links", type: "list", add: "Add a link", item: [{ row: [{ k: "label", label: "Label" }, { k: "url", label: "Address", type: "url" }] }], summary: (x) => x.label },
       { k: "mapCaption", label: "Caption under the energy map", type: "textarea" },
@@ -93,7 +94,7 @@
     ] },
     { key: "group", title: "Group", base: "group", fields: [
       { k: "blurb", label: "Short line under the heading" },
-      { k: "supervisor", label: "Supervisor", type: "object", item: [{ k: "photo", label: "Photo", type: "image", max: 500, square: true, help: "Shown as a circle. Leave empty to show initials." }, { row: [{ k: "name", label: "Name" }, { k: "role", label: "Role" }] }, { k: "affiliation", label: "Affiliation" }, { row: [{ k: "inspire", label: "INSPIRE-HEP link", type: "url" }, { k: "scholar", label: "Google Scholar link", type: "url" }] }] },
+      { k: "supervisor", label: "Supervisor", type: "object", item: [{ k: "photo", label: "Photo", type: "image", max: 500, square: true, help: "Shown as a circle. Leave empty to show initials." }, { k: "photoFull", label: "Full photo (opens on click)", type: "image", max: 1600, help: "Optional." }, { row: [{ k: "name", label: "Name" }, { k: "role", label: "Role" }] }, { k: "affiliation", label: "Affiliation" }, { row: [{ k: "inspire", label: "INSPIRE-HEP link", type: "url" }, { k: "scholar", label: "Google Scholar link", type: "url" }] }] },
       { k: "members", label: "Members", type: "list", add: "Add a member", item: [{ row: [{ k: "name", label: "Name" }, { k: "url", label: "Profile link (optional)", type: "url" }] }], summary: (x) => x.name },
     ] },
     { key: "projects", title: "Projects", base: "projects", fields: [

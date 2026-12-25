@@ -27,7 +27,8 @@
         "url": "https://github.com/SubhajitIITG"
       }
     ],
-    "mapCaption": "Where my work sits in energy, from low-energy experiments up to the scale of new physics. Choose a topic to see the papers about it."
+    "mapCaption": "Where my work sits in energy, from low-energy experiments up to the scale of new physics. Choose a topic to see the papers about it.",
+    "photoFull": "img/portrait-full.jpg"
   },
   "theme": "slate",
   "updated": "December 2026",
@@ -303,7 +304,8 @@
       "affiliation": "Indian Institute of Technology Guwahati, Assam 781039",
       "inspire": "https://inspirehep.net/authors/1041328?ui-citation-summary=true",
       "scholar": "https://scholar.google.com/citations?user=wHjKirIAAAAJ&hl=en",
-      "photo": "img/supervisor.jpg"
+      "photo": "img/supervisor.jpg",
+      "photoFull": "img/supervisor-full.jpg"
     },
     "members": [
       {
