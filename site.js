@@ -93,7 +93,25 @@
     $("gal-list").innerHTML = G.map((g) => `<li><figure>${lbBtn(g.src, g.caption)}<figcaption>${g.caption || ""}${g.place || g.date ? `<small>${[g.place, g.date].filter(Boolean).join(", ")}</small>` : ""}</figcaption></figure></li>`).join("");
   }
   const GP = (data.group || {}).photos || [];
-  if (GP.length) { $("group-photos").hidden = false; $("group-photos").innerHTML = GP.map((g) => `<li><figure>${lbBtn(g.src, g.caption)}${g.caption ? `<figcaption>${g.caption}</figcaption>` : ""}</figure></li>`).join(""); }
+  if (GP.length) {
+    const box = $("group-photos"), track = $("gp-track"), dots = $("gp-dots");
+    box.hidden = false;
+    track.innerHTML = GP.map((g, i) => `<li aria-roledescription="slide" aria-label="${i + 1} of ${GP.length}"><figure style="margin:0">${lbBtn(g.src, g.caption || "Group photo")}${g.caption ? `<figcaption>${g.caption}</figcaption>` : ""}</figure></li>`).join("");
+    dots.innerHTML = GP.map((_, i) => `<button type="button" aria-label="Show photo ${i + 1}"></button>`).join("");
+    const single = GP.length < 2; $("gp-prev").hidden = $("gp-next").hidden = dots.hidden = single;
+    const at = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i) => track.scrollTo({ left: ((i + GP.length) % GP.length) * track.clientWidth });
+    const mark = () => dots.querySelectorAll("button").forEach((d, i) => d.toggleAttribute("aria-current", i === at()));
+    track.addEventListener("scroll", () => requestAnimationFrame(mark)); mark();
+    $("gp-prev").onclick = () => { go(at() - 1); hold(); }; $("gp-next").onclick = () => { go(at() + 1); hold(); };
+    dots.querySelectorAll("button").forEach((d, i) => d.onclick = () => { go(i); hold(); });
+    // gentle auto-advance; stops while hovered, focused or after the visitor takes control
+    let paused = single || matchMedia("(prefers-reduced-motion: reduce)").matches, held = false;
+    const hold = () => { held = true; };
+    box.addEventListener("mouseenter", () => { paused = true; }); box.addEventListener("mouseleave", () => { paused = single; });
+    box.addEventListener("focusin", () => { paused = true; }); box.addEventListener("touchstart", hold, { passive: true });
+    setInterval(() => { if (!paused && !held && !document.hidden && box.getBoundingClientRect().top < innerHeight) go(at() + 1); }, 5000);
+  }
   // large view with previous / next
   const lb = $("lb"); let lbAt = 0;
   const lbShow = (i) => { lbAt = (i + LB.length) % LB.length; $("lb-img").src = LB[lbAt].src; $("lb-img").alt = plain(LB[lbAt].cap); $("lb-cap").innerHTML = LB[lbAt].cap || ""; $("lb-prev").hidden = $("lb-next").hidden = LB.length < 2; };

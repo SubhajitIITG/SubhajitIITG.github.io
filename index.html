@@ -299,6 +299,21 @@ dialog.lb .ctl { position: fixed; top: 50%; transform: translateY(-50%); width: 
 dialog.lb .ctl:hover { background: rgba(255,255,255,.28); }
 dialog.lb .prev { left: 1rem; } dialog.lb .next { right: 1rem; }
 dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
+
+/* group photo slider */
+.slider { position: relative; margin: 0 0 1.6rem; max-width: 46rem; }
+.slider .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; margin: 0; padding: 0; list-style: none; border-radius: 18px; }
+.slider .track::-webkit-scrollbar { display: none; }
+.slider .track li { flex: 0 0 100%; scroll-snap-align: start; position: relative; }
+.slider .track button { all: unset; cursor: zoom-in; display: block; width: 100%; }
+.slider .track img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.slider .track figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem 1rem .8rem; color: #fff; font-size: .92rem; background: linear-gradient(transparent, rgba(0,0,0,.6)); }
+.slider .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 0; background: rgba(255,255,255,.88); color: var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px -6px rgba(0,0,0,.4); }
+.slider .nav:hover { background: #fff; }
+.slider .prev { left: .7rem; } .slider .next { right: .7rem; }
+.slider .dots { display: flex; justify-content: center; gap: .45rem; margin-top: .7rem; }
+.slider .dots button { width: .55rem; height: .55rem; padding: 0; border-radius: 99px; border: 0; background: var(--rule); cursor: pointer; transition: width .25s, background-color .25s; }
+.slider .dots button[aria-current] { width: 1.5rem; background: var(--accent); }
 </style>
 </head>
 <body>
@@ -368,7 +383,7 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 
   <section id="group" aria-labelledby="h-group"><div class="sec">
     <header><h2 id="h-group">Group</h2><p data-blurb="group"></p></header>
-    <div><div class="sup" id="sup"></div><ul class="gallery small" id="group-photos" hidden></ul><ul class="group" id="members"></ul></div>
+    <div><div class="sup" id="sup"></div><div class="slider" id="group-photos" hidden aria-roledescription="carousel" aria-label="Group photos"><ul class="track" id="gp-track"></ul><button type="button" class="nav prev" id="gp-prev" aria-label="Previous photo">‹</button><button type="button" class="nav next" id="gp-next" aria-label="Next photo">›</button><div class="dots" id="gp-dots"></div></div><ul class="group" id="members"></ul></div>
   </div></section>
 
   <section id="projects" aria-labelledby="h-proj"><div class="sec">
