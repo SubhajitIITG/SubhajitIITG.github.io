@@ -81,42 +81,41 @@
   const H = (data.highlights || {}).items || [];
   if (H.length) {
     $("highlights").hidden = false; document.querySelector('a[href="#highlights"]').hidden = false;
+    const HD = data.highlights || {};
+    const plotMs = Math.max(3, Number(HD.delay) || 10) * 1000, rowMs = Math.max(5, Number(HD.rowDelay) || 20) * 1000;
     $("hl-list").innerHTML = H.map((h) => {
       const p = papers.find((x) => x.arxiv && x.arxiv === h.arxiv);
       const S = (h.slides && h.slides.length ? h.slides : [{ image: h.image, title: h.title, text: h.text }]).filter((x) => x.image || x.title);
       const many = S.length > 1;
-      return `<li class="hl-card${many ? " multi" : ""}"><div class="hl-stage"><div class="hl-track">${S.map((x, i) => `<div class="hl-slide" aria-roledescription="slide" aria-label="${i + 1} of ${S.length}">${x.image ? lbBtn(x.image, x.title, "pic") : ""}</div>`).join("")}</div>
-        ${many ? `<button type="button" class="nav prev" aria-label="Previous plot">‹</button><button type="button" class="nav next" aria-label="Next plot">›</button>` : ""}</div>
+      return `<li class="hl-card"><div class="hl-stage"><div class="hl-track">${S.map((x) => `<div class="hl-slide">${x.image ? lbBtn(x.image, x.title, "pic") : ""}</div>`).join("")}</div></div>
         <div class="tx"><div class="hl-caps" aria-live="polite">${S.map((x, i) => `<div class="cap"${i ? ' aria-hidden="true"' : ""}><h3>${x.title || ""}</h3><p>${x.text || ""}</p></div>`).join("")}</div>
-        ${many ? `<div class="dots">${S.map((_, i) => `<button type="button" aria-label="Show plot ${i + 1}"></button>`).join("")}</div>` : ""}
+        ${many ? `<div class="dots" aria-hidden="true">${S.map(() => "<span></span>").join("")}</div>` : ""}
         ${p ? `<a class="from" href="#publications" data-paper="${p.n}">From paper [${p.n}]: ${plain(p.title).slice(0, 70)}${plain(p.title).length > 70 ? "…" : ""}</a>` : ""}</div></li>`;
     }).join("");
-    // each card with several plots slides on its own; captions change with the plot, the paper link stays
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // everything here moves on its own (no manual sliding); it waits while the mouse is over the section
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches, sec = $("highlights");
+    let hover = false; sec.addEventListener("mouseenter", () => hover = true); sec.addEventListener("mouseleave", () => hover = false);
+    const onScreen = () => { const r = sec.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+    const idle = () => !hover && !document.hidden && onScreen() && !$("lb").open;
+    // photos inside each card
     document.querySelectorAll(".hl-card").forEach((card, k) => {
-      const caps = [...card.querySelectorAll(".cap")], dots = [...card.querySelectorAll(".dots button")], track = card.querySelector(".hl-track");
-      let at = 0, hover = false, held = 0;
+      const caps = [...card.querySelectorAll(".cap")], dots = [...card.querySelectorAll(".dots span")], track = card.querySelector(".hl-track");
+      let at = 0;
       const go = (i) => {
         at = (i + caps.length) % caps.length; track.style.transform = `translateX(-${at * 100}%)`;
         caps.forEach((c, j) => { c.classList.toggle("on", j === at); c.setAttribute("aria-hidden", j !== at); });
-        dots.forEach((d, j) => d.toggleAttribute("aria-current", j === at));
+        dots.forEach((d, j) => d.classList.toggle("on", j === at));
       };
       go(0);
-      if (caps.length < 2) return;
-      const user = (i) => { go(i); held = Date.now(); };
-      card.querySelector(".prev").onclick = () => user(at - 1); card.querySelector(".next").onclick = () => user(at + 1);
-      dots.forEach((d, j) => d.onclick = () => user(j));
-      card.addEventListener("mouseenter", () => hover = true); card.addEventListener("mouseleave", () => hover = false);
-      let x0 = null; const st = card.querySelector(".hl-stage");
-      st.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-      st.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) user(at + (dx < 0 ? 1 : -1)); x0 = null; });
-      if (still) return;
-      setTimeout(() => setInterval(() => {
-        const r = card.getBoundingClientRect();
-        if (hover || document.hidden || Date.now() - held < 15000 || card.querySelector(":focus-visible") || r.bottom < 0 || r.top > innerHeight) return;
-        go(at + 1);
-      }, 7000), k * 1300);  // stagger so cards don't all change together
+      if (caps.length > 1 && !still) setTimeout(() => setInterval(() => { if (idle()) go(at + 1); }, plotMs), (k % 3) * 1500);
     });
+    // the row of cards: newest first, moves one card along, then back to the start
+    const row = $("hl-list"), n = H.length;
+    let first = 0;
+    const perView = () => Math.max(1, Math.round(row.clientWidth / row.children[0].getBoundingClientRect().width));
+    const place = () => { const c = row.children[first]; row.style.transform = c ? `translateX(-${c.offsetLeft - row.children[0].offsetLeft}px)` : ""; };
+    addEventListener("resize", () => { first = Math.min(first, Math.max(0, n - perView())); place(); });
+    if (!still) setInterval(() => { if (!idle() || n <= perView()) return; first = first + 1 > n - perView() ? 0 : first + 1; place(); }, rowMs);
   }
   // photo slider used by the gallery and the group photos: one photo at a time, arrows, dots, swipe,
   // moves on every 5 s; pauses on hover or keyboard focus, and for 10 s after the visitor takes control

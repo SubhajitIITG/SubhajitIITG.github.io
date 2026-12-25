@@ -49,14 +49,15 @@
       { k: "intro", label: "Introduction", type: "textarea" },
       { k: "areas", label: "Research areas", type: "list", add: "Add an area", item: [{ k: "title", label: "Title" }, { k: "text", label: "Description", type: "textarea" }], summary: (x) => x.title },
     ] },
-    { key: "highlights", title: "Highlights", hint: "One card per paper. Give a card several plots and they slide by themselves every 7 seconds, each with its own title and description. Shown after Research; hidden while empty.", base: "highlights", fields: [
+    { key: "highlights", title: "Highlights", hint: "One card per paper, shown in a single row that moves along by itself; the newest card comes first. Inside a card the plots change by themselves, each with its own title and explanation. Shown after Research; hidden while empty.", base: "highlights", fields: [
       { k: "blurb", label: "Short line under the heading" },
+      { row: [{ k: "delay", label: "Each plot stays for (seconds)", type: "number", help: "Default 10" }, { k: "rowDelay", label: "Row moves to the next card every (seconds)", type: "number", help: "Default 20" }] },
       { k: "items", label: "Highlights (one card per paper)", type: "list", add: "Add a paper card", addTop: true, blank: () => ({ arxiv: "", slides: [{ image: "", title: "", text: "" }] }),
         item: [{ k: "arxiv", label: "From which paper", type: "paper", help: "The link to this paper stays at the bottom of the card." },
           { k: "slides", label: "Plots", type: "list", add: "Add a plot", blank: () => ({ image: "", title: "", text: "" }),
             item: [{ k: "image", label: "Plot or figure", type: "image", max: 1800, keepPng: true, help: "PNG keeps plots sharp." },
               { k: "title", label: "Title for this plot", help: "One line, for example: EDMs bound CP-violating top couplings" },
-              { k: "text", label: "Description for this plot", type: "textarea", help: "Two or three sentences in plain words. It changes together with the plot." }],
+              { k: "text", label: "Why this plot matters", type: "textarea", help: "Two or three sentences in plain words. It changes together with the plot." }],
             summary: (x) => x.title || "New plot" }],
         summary: (x) => { const s = x.slides || []; return ((s[0] && s[0].title) || "New paper card") + (s.length > 1 ? ` <small>(${s.length} plots)</small>` : ""); } },
     ] },
