@@ -76,7 +76,8 @@
 
   // ---------- photos: highlights, gallery, group (each hidden until it has something) ----------
   const LB = [];  // every enlargeable picture, in page order
-  const lbBtn = (src, cap, cls) => { LB.push({ src, cap }); return `<button type="button" class="${cls || ""}" data-lb="${LB.length - 1}" aria-label="Enlarge: ${att(plain(cap))}"><img src="${att(src)}" alt="${att(plain(cap))}" loading="lazy"></button>`; };
+  let lbGroup = 0;  // pictures that belong together (one highlight card, the gallery, the group photos)
+  const lbBtn = (src, cap, cls) => { LB.push({ src, cap, g: lbGroup }); return `<button type="button" class="${cls || ""}" data-lb="${LB.length - 1}" aria-label="Enlarge: ${att(plain(cap))}"><img src="${att(src)}" alt="${att(plain(cap))}" loading="lazy"></button>`; };
   const plain = (h) => String(h ?? "").replace(/<[^>]+>/g, "");
   const H = (data.highlights || {}).items || [];
   if (H.length) {
@@ -84,6 +85,7 @@
     const HD = data.highlights || {};
     const plotMs = Math.max(3, Number(HD.delay) || 10) * 1000, rowMs = Math.max(5, Number(HD.rowDelay) || 20) * 1000;
     $("hl-list").innerHTML = H.map((h) => {
+      lbGroup++;
       const p = papers.find((x) => x.arxiv && x.arxiv === h.arxiv);
       const S = (h.slides && h.slides.length ? h.slides : [{ image: h.image, title: h.title, text: h.text }]).filter((x) => x.image || x.title);
       const many = S.length > 1;
@@ -120,7 +122,7 @@
   // photo slider used by the gallery and the group photos: one photo at a time, arrows, dots, swipe,
   // moves on every 5 s; pauses on hover or keyboard focus, and for 10 s after the visitor takes control
   const slider = (box, items, cap, what) => {
-    const n = items.length, single = n < 2;
+    const n = items.length, single = n < 2; lbGroup++;
     box.innerHTML = `<ul class="track">${items.map((g, i) => `<li aria-roledescription="slide" aria-label="${i + 1} of ${n}"><figure style="margin:0">${lbBtn(g.src, plain(g.caption) || what)}${cap(g) ? `<figcaption>${cap(g)}</figcaption>` : ""}</figure></li>`).join("")}</ul>`
       + (single ? "" : `<button type="button" class="nav prev" aria-label="Previous photo">‹</button><button type="button" class="nav next" aria-label="Next photo">›</button><div class="dots">${items.map((_, i) => `<button type="button" aria-label="Show photo ${i + 1}"></button>`).join("")}</div>`);
     box.hidden = false;
@@ -151,11 +153,14 @@
   if (GP.length) slider($("group-photos"), GP, (g) => g.caption || "", "Group photo");
   // large view with previous / next
   const lb = $("lb"); let lbAt = 0;
-  const lbShow = (i) => { lbAt = (i + LB.length) % LB.length; $("lb-img").src = LB[lbAt].src; $("lb-img").alt = plain(LB[lbAt].cap); $("lb-cap").innerHTML = LB[lbAt].cap || ""; $("lb-prev").hidden = $("lb-next").hidden = LB.length < 2; };
+  // previous / next stay inside the item that was opened
+  const lbSet = () => LB.map((x, i) => i).filter((i) => LB[i].g === LB[lbAt].g);
+  const lbShow = (i) => { lbAt = i; $("lb-img").src = LB[i].src; $("lb-img").alt = plain(LB[i].cap); $("lb-cap").innerHTML = LB[i].cap || ""; $("lb-prev").hidden = $("lb-next").hidden = lbSet().length < 2; };
+  const lbStep = (d) => { const set = lbSet(), k = set.indexOf(lbAt); lbShow(set[(k + d + set.length) % set.length]); };
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-lb]"); if (b) { lbShow(+b.dataset.lb); lb.showModal(); } });
-  $("lb-prev").onclick = () => lbShow(lbAt - 1); $("lb-next").onclick = () => lbShow(lbAt + 1); $("lb-close").onclick = () => lb.close();
+  $("lb-prev").onclick = () => lbStep(-1); $("lb-next").onclick = () => lbStep(1); $("lb-close").onclick = () => lb.close();
   lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
-  lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") lbShow(lbAt - 1); if (e.key === "ArrowRight") lbShow(lbAt + 1); });
+  lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") lbStep(-1); if (e.key === "ArrowRight") lbStep(1); });
 
   // ---------- education ----------
   const ini = (nm) => nm.replace(/^(Dr|Prof)\.?\s+/, "").split(/[\s,]+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").slice(0, 2);
