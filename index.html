@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subhajit Kala</title>
+<meta name="description" content="Subhajit Kala, PhD researcher in theoretical high-energy physics at IIT Guwahati: SMEFT, top-quark physics, electric dipole moments, flavour and dark matter EFTs.">
+<meta property="og:title" content="Subhajit Kala">
+<meta property="og:description" content="PhD researcher in theoretical high-energy physics at IIT Guwahati.">
+<meta name="theme-color" content="#0b1636">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --page: #f6f7fb; --surface: #ffffff; --ink: #14213d; --ink-2: #48526e; --muted: #6f7893; --rule: #dde2ee;
+  --accent: #2a49d6; --accent-soft: #e7ecfc; --amber: #a86d00; --amber-soft: #fff3d6;
+  --night: #0b1636; --night-2: #111f48; --night-ink: #eef2ff; --night-sub: #a3b2d8; --night-rule: #24346a;
+  --glow: #8fb0ff; --glow-amber: #ffcf70;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Instrument Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0e152a; --surface: #141d36; --ink: #e8edf8; --ink-2: #b6c0d6; --muted: #8e99b3; --rule: #263254;
+    --accent: #8fb0ff; --accent-soft: #1c2a52; --amber: #ffcf70; --amber-soft: #2e2817; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 76rem; margin: 0 auto; padding: 0 clamp(1.1rem, 3vw, 2.5rem); }
+
+/* ---------- top bar (on the night sky) ---------- */
+.bar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--night) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--night-rule); }
+.bar .wrap { display: flex; align-items: center; gap: 2rem; height: 3.6rem; }
+.bar .me { font: 400 1.25rem var(--serif); color: var(--night-ink); text-decoration: none; white-space: nowrap; }
+.bar nav { display: flex; gap: 1.4rem; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+.bar nav::-webkit-scrollbar { display: none; }
+.bar nav a { color: var(--night-sub); text-decoration: none; font-size: .93rem; white-space: nowrap; padding: .25rem 0; }
+.bar nav a:hover, .bar nav a[aria-current] { color: var(--night-ink); box-shadow: inset 0 -2px var(--glow-amber); }
+@media (max-width: 700px) { .bar .me { display: none; } .bar nav { margin-left: 0; gap: 1.1rem; } }
+
+/* ---------- hero ---------- */
+.hero { position: relative; background: var(--night); color: var(--night-ink); overflow: hidden; padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+.hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 70rem; height: 50rem; background: radial-gradient(closest-side, rgba(90,120,255,.22), transparent 70%); pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(163,178,216,.18) 1px, transparent 1.2px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%); mask-image: linear-gradient(to bottom, #000 0%, transparent 85%); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; }
+@media (max-width: 900px) { .hero-top { grid-template-columns: 1fr; } }
+.hero h1 { font: 300 clamp(3.4rem, 10vw, 7.4rem)/.92 var(--serif); letter-spacing: -.035em; margin: 0; }
+.hero h1 span { display: block; padding-left: clamp(1.5rem, 7vw, 6.5rem); font-style: italic; color: var(--glow); }
+.hero .lead { font: 300 clamp(1.15rem, 2.2vw, 1.4rem)/1.5 var(--serif); color: var(--night-sub); margin: 0 0 1.4rem; max-width: 30rem; }
+.hero .lead b { font-weight: 400; color: var(--night-ink); }
+.links { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; list-style: none; }
+.links a { display: inline-block; padding: .42rem .9rem; border: 1px solid var(--night-rule); border-radius: 99px; color: var(--night-ink); text-decoration: none; font-size: .9rem; background: rgba(255,255,255,.03); transition: border-color .15s, background-color .15s; }
+.links a:hover { border-color: var(--glow); background: rgba(143,176,255,.1); }
+.links a.cv { background: var(--night-ink); color: var(--night); border-color: var(--night-ink); font-weight: 600; }
+.links a.cv:hover { background: #fff; }
+
+/* the energy map */
+.map-fig { margin: clamp(2.5rem, 5vw, 4rem) 0 0; }
+.map { border: 1px solid var(--night-rule); border-radius: 22px; background: linear-gradient(180deg, rgba(17,31,72,.75), rgba(11,22,54,.6)); padding: clamp(.4rem, 1vw, .9rem); box-shadow: 0 30px 80px -40px rgba(0,0,0,.6), inset 0 1px rgba(255,255,255,.05); }
+.map svg { display: block; width: 100%; height: auto; overflow: visible; }
+.map text { font-family: var(--sans); }
+.map .t-band { font-family: var(--serif); font-size: 26px; font-weight: 300; fill: var(--night-ink); }
+.map .t-sub { font-size: 15px; fill: var(--night-sub); }
+.map .t-acc { font-size: 15px; fill: var(--glow); }
+.map .t-amb { font-size: 15px; fill: var(--glow-amber); }
+.map .axis { stroke: var(--night-sub); }
+.map .flow { stroke: var(--glow); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 22; animation: run 2.4s linear infinite; filter: url(#glow); }
+@keyframes run { to { stroke-dashoffset: 24; } }
+.map .topic { cursor: pointer; }
+.map .topic text { font-size: 18px; fill: var(--night-ink); transition: fill .15s; }
+.map .topic .dot { fill: var(--glow); stroke: var(--night); stroke-width: 3; transition: r .15s, fill .15s; }
+.map .topic .stem { stroke: var(--night-sub); stroke-dasharray: 3 4; stroke-width: 1.4; opacity: .7; }
+.map .topic .bracket { stroke: var(--night-ink); }
+.map .topic:hover .dot, .map .topic:focus-visible .dot { r: 10; }
+.map .topic:hover text, .map .topic:focus-visible text { fill: #fff; }
+.map .topic.on .dot { r: 10; fill: var(--glow-amber); }
+.map .topic.on text { fill: var(--glow-amber); }
+.map .topic.on .bracket { stroke: var(--glow-amber); }
+.map .topic:focus { outline: none; }
+.map .topic:focus-visible .hl { stroke: var(--glow); stroke-width: 1.5; }
+.map-fig figcaption { color: var(--night-sub); font-size: .93rem; margin-top: 1rem; max-width: 44rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .map .flow { animation: none; } * { transition: none !important; } }
+
+/* ---------- sections ---------- */
+section { padding: clamp(3rem, 6vw, 5rem) 0; border-top: 1px solid var(--rule); }
+section:first-of-type { border-top: 0; }
+.sec { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem 4rem; }
+.sec > header { position: sticky; top: 5.5rem; align-self: start; }
+@media (max-width: 960px) { .sec { grid-template-columns: 1fr; } .sec > header { position: static; } }
+h2 { font: 300 clamp(2.1rem, 4vw, 2.8rem)/1.05 var(--serif); letter-spacing: -.02em; margin: 0 0 .6rem; }
+.sec > header p { color: var(--muted); font-size: .95rem; margin: 0; max-width: 15rem; }
+h3 { font: 600 .95rem var(--sans); margin: 2.2rem 0 .8rem; color: var(--ink); }
+p { margin: 0 0 1rem; max-width: 42rem; }
+.body-lg { font: 400 1.3rem/1.55 var(--serif); color: var(--ink); max-width: 40rem; }
+
+/* research areas */
+.areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0 2rem; margin: 2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.areas li { padding: 1.1rem 0 1.2rem; border-bottom: 1px solid var(--rule); }
+.areas b { display: block; font: 500 1.15rem var(--serif); margin-bottom: .2rem; }
+.areas span { color: var(--ink-2); font-size: .95rem; }
+
+/* publications */
+.filter { display: none; align-items: center; gap: .9rem; flex-wrap: wrap; background: var(--amber-soft); border-left: 3px solid var(--amber); border-radius: 0 10px 10px 0; padding: .65rem 1rem; margin: 0 0 1.4rem; font-size: .95rem; }
+.filter.on { display: flex; }
+.filter button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.year { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 1.5rem; border-top: 1px solid var(--rule); padding-top: 1.2rem; margin-top: 1.2rem; }
+.year:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.year > .y { font: 300 2.6rem/1 var(--serif); color: var(--muted); letter-spacing: -.02em; padding-top: .55rem; }
+@media (max-width: 600px) { .year { grid-template-columns: 1fr; } .year > .y { font-size: 2rem; padding: 0 0 .4rem; } }
+ol.papers { list-style: none; padding: 0; margin: 0; }
+.paper { position: relative; padding: .9rem 1rem 1rem 3rem; margin: 0 -1rem; border-radius: 14px; transition: opacity .25s, background-color .25s; }
+.paper .n { position: absolute; left: .9rem; top: 1.05rem; width: 1.55rem; height: 1.55rem; border-radius: 50%; border: 1px solid var(--rule); display: grid; place-items: center; font: 500 .78rem var(--sans); color: var(--ink-2); background: var(--surface); }
+.paper .ti { font: 400 1.28rem/1.32 var(--serif); color: var(--ink); margin-bottom: .3rem; }
+.paper .au { color: var(--ink-2); font-size: .96rem; }
+.paper .au b { font-weight: 600; color: var(--ink); }
+.paper .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .9rem; margin-top: .55rem; font-size: .9rem; }
+.paper .jr { font-weight: 600; color: var(--ink); }
+.pill { display: inline-block; font-size: .78rem; font-weight: 500; padding: .12rem .6rem; border-radius: 99px; }
+.pill.pre { background: var(--accent-soft); color: var(--accent); }
+.pill.acc { background: var(--amber-soft); color: var(--amber); }
+.chips { display: inline-flex; flex-wrap: wrap; gap: .35rem; }
+.chip { font: 500 .78rem var(--sans); padding: .14rem .6rem; border-radius: 99px; border: 1px solid var(--rule); background: transparent; color: var(--ink-2); cursor: pointer; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip.on { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+.papers-wrap.filtered .paper { opacity: .3; }
+.papers-wrap.filtered .paper.hit { opacity: 1; background: var(--amber-soft); }
+
+/* timelines */
+.tl { list-style: none; margin: 0; padding: 0 0 0 1.6rem; position: relative; }
+.tl::before { content: ""; position: absolute; left: .35rem; top: .6rem; bottom: .6rem; width: 1px; background: var(--rule); }
+.tl li { position: relative; padding: 0 0 1.6rem; }
+.tl li:last-child { padding-bottom: 0; }
+.tl li::before { content: ""; position: absolute; left: -1.6rem; top: .45rem; width: .75rem; height: .75rem; border-radius: 50%; background: var(--page); border: 2px solid var(--accent); }
+.tl li.now::before { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+.tl .when { font-size: .85rem; font-weight: 600; color: var(--accent); }
+.tl .what { font: 400 1.22rem/1.35 var(--serif); margin: .1rem 0 .2rem; }
+.tl .what a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.tl .what a:hover { color: var(--accent); }
+.tl .where { color: var(--ink-2); font-size: .95rem; }
+.tl .kind { margin-left: .4rem; vertical-align: .08em; }
+.pill.k { border: 1px solid var(--rule); color: var(--ink-2); }
+.small-tl .what { font-size: 1.08rem; }
+
+/* education */
+.edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.edu li { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 1.1rem 1.2rem 1.2rem; }
+.edu li:first-child { border-color: var(--accent); box-shadow: inset 0 3px var(--accent); }
+.edu .when { font-size: .85rem; color: var(--accent); font-weight: 600; }
+.edu .what { font: 400 1.4rem/1.2 var(--serif); margin: .3rem 0 .35rem; }
+.edu .where { color: var(--ink-2); font-size: .93rem; line-height: 1.45; }
+
+/* group */
+.sup { display: flex; gap: 1.2rem; align-items: center; padding: 1.3rem 1.4rem; border-radius: 18px; background: var(--night); color: var(--night-ink); margin-bottom: 1.4rem; max-width: 42rem; }
+.sup .av { width: 4rem; height: 4rem; font-size: 1.35rem; background: var(--glow); color: var(--night); }
+.sup .role { color: var(--night-sub); font-size: .85rem; }
+.sup .nm { font: 400 1.5rem/1.2 var(--serif); }
+.sup .aff { color: var(--night-sub); font-size: .9rem; }
+.sup a { color: var(--glow); margin-right: .9rem; font-size: .9rem; }
+.av { flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; font: 400 1rem var(--serif); }
+.group { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .75rem; padding: 0; margin: 0; list-style: none; }
+.group li { display: flex; align-items: center; gap: .8rem; padding: .7rem .8rem; border-radius: 14px; border: 1px solid var(--rule); background: var(--surface); }
+.group .av { width: 2.4rem; height: 2.4rem; background: var(--accent-soft); color: var(--accent); }
+.group a, .group span.nm { color: var(--ink); text-decoration: none; font-weight: 500; }
+.group a:hover { color: var(--accent); }
+.group .sub { display: block; font-size: .8rem; color: var(--muted); font-weight: 400; }
+
+/* project */
+.proj { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: start; padding: clamp(1.3rem, 3vw, 2rem); border-radius: 22px; background: var(--night); color: var(--night-ink); position: relative; overflow: hidden; }
+.proj::after { content: ""; position: absolute; right: -6rem; top: -8rem; width: 22rem; height: 22rem; background: radial-gradient(closest-side, rgba(90,120,255,.35), transparent); pointer-events: none; }
+.proj h3 { font: 300 2rem/1.1 var(--serif); margin: 0 0 .5rem; color: var(--night-ink); }
+.proj p { color: var(--night-sub); }
+.proj ul { margin: 0 0 1.2rem; padding-left: 1.1rem; color: var(--night-ink); }
+.proj ul.links { padding: 0; margin: 0; }
+.proj li { margin: .3rem 0; }
+.proj .badge { position: relative; z-index: 1; font: 300 4.2rem/1 var(--serif); color: var(--glow); letter-spacing: -.04em; text-align: right; }
+.proj .badge small { display: block; font: 500 .82rem var(--sans); color: var(--night-sub); letter-spacing: 0; margin-top: .35rem; }
+@media (max-width: 640px) { .proj { grid-template-columns: 1fr; } .proj .badge { text-align: left; } }
+
+/* contact */
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.cbox { padding: 1.1rem 1.2rem; border: 1px solid var(--rule); border-radius: 16px; background: var(--surface); }
+.cbox .lab { font-size: .85rem; color: var(--muted); }
+.cbox a, .cbox div.v { font: 400 1.2rem/1.35 var(--serif); color: var(--ink); text-decoration: none; word-break: break-word; }
+.cbox a:hover { color: var(--accent); }
+footer { background: var(--night); color: var(--night-sub); padding: 2.6rem 0; font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; }
+footer .sig { font: 300 1.6rem var(--serif); color: var(--night-ink); }
+footer a { color: var(--night-sub); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="me" href="#top">Subhajit Kala</a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#education">Education</a><a href="#group">Group</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1>Subhajit <span>Kala</span></h1>
+      <div>
+        <p class="lead">PhD researcher in <b>theoretical high-energy physics</b> at IIT Guwahati, with Prof. Soumitra Nandi. I look for physics beyond the Standard Model through precision, using effective field theories.</p>
+        <ul class="links">
+          <li><a class="cv" href="https://drive.google.com/file/d/1nzfA2-oRN1DIj7pgWewVum_fR1QcdJ5J/view?usp=drive_link">Curriculum vitae</a></li>
+          <li><a href="https://inspirehep.net/authors/2704894?ui-citation-summary=true">INSPIRE-HEP</a></li>
+          <li><a href="https://scholar.google.com/citations?user=iNGt4c4AAAAJ&amp;hl=en">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0001-5915-0212">ORCID</a></li>
+          <li><a href="https://www.researchgate.net/profile/Subhajit-Kala-2">ResearchGate</a></li>
+          <li><a href="https://github.com/SubhajitIITG">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <figure class="map-fig">
+      <div class="map" id="map" role="group" aria-label="Research topics on an energy scale. Choose a topic to highlight its papers."></div>
+      <figcaption>Where my work sits in energy, from low-energy experiments up to the scale of new physics. Choose a topic to see the papers about it.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="research" aria-labelledby="h-research"><div class="sec">
+    <header><h2 id="h-research">Research</h2><p>Effective field theories, from the TeV scale down to precision experiments.</p></header>
+    <div>
+      <p class="body-lg">Heavy, unseen dynamics leave small but measurable footprints at the energies we can probe. I work out how those footprints run from one scale to another, and what precise data from low-energy experiments, the LHC and future colliders tell us about them.</p>
+      <ul class="areas">
+        <li><b>SMEFT and LEFT</b><span>Matching, renormalisation-group running, operator mixing and global fits of Wilson coefficients.</span></li>
+        <li><b>Top-quark physics</b><span>Anomalous <i>Wtb</i> couplings, top FCNCs and CP violation in top interactions.</span></li>
+        <li><b>Electric dipole moments</b><span>Precision probes of CP-violating new physics.</span></li>
+        <li><b>Dark matter EFTs</b><span>Anomalous dimensions, matching and phenomenology of fermionic dark matter.</span></li>
+        <li><b>Future colliders</b><span>Heavy-flavour FCNCs at the FCC-ee.</span></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section id="publications" aria-labelledby="h-pubs"><div class="sec">
+    <header><h2 id="h-pubs">Publications</h2><p>Full publication list can be found on <a href="https://inspirehep.net/authors/2704894?ui-citation-summary=true">INSPIRE-HEP</a>.</p></header>
+    <div class="papers-wrap" id="papers">
+      <div class="filter" id="filter" role="status"><span id="filter-text"></span><button type="button" id="filter-clear">Show all papers</button></div>
+      <div class="year"><div class="y">2026</div><ol class="papers">
+        <li class="paper" data-n="7"><span class="n">7</span>
+          <div class="ti">Electric Dipole Moments as Precision Probes of CP-Violating Top-Quark Interactions in SMEFT</div>
+          <div class="au"><b>S. Kala</b>, S. Nandi, S. Saha</div>
+          <div class="meta"><span class="pill pre">Preprint</span><a href="https://arxiv.org/abs/2609.36019">arXiv:2609.36019</a><a href="https://arxiv.org/pdf/2609.36019">PDF</a><span class="chips"></span></div></li>
+        <li class="paper" data-n="6"><span class="n">6</span>
+          <div class="ti">Anomalous Dimensions, Matching, and Phenomenology of Dirac Fermionic Dark Matter Effective Interactions</div>
+          <div class="au"><b>S. Kala</b>, L. Kolay, S. Nandi</div>
+          <div class="meta"><span class="pill pre">Preprint</span><a href="https://arxiv.org/abs/2609.11914">arXiv:2609.11914</a><a href="https://arxiv.org/pdf/2609.11914">PDF</a><span class="chips"></span></div></li>
+        <li class="paper" data-n="5"><span class="n">5</span>
+          <div class="ti">Exploring <i>Z</i>/<i>γ</i>-mediated heavy FCNCs at the FCC-ee</div>
+          <div class="au">A. Sarkar, <b>S. Kala</b>, A. Subba, Y. Shi</div>
+          <div class="meta"><span class="pill acc">Accepted in PRD</span><a href="https://arxiv.org/abs/2608.27183">arXiv:2608.27183</a><a href="https://arxiv.org/pdf/2608.27183">PDF</a><span class="chips"></span></div></li>
+        <li class="paper" data-n="4"><span class="n">4</span>
+          <div class="ti">A study on top quark FCNC interactions in SMEFT framework</div>
+          <div class="au"><b>S. Kala</b>, S. Nandi</div>
+          <div class="meta"><span class="jr"><i>JHEP</i> 11 (2026) 106</span><a href="https://arxiv.org/abs/2602.10201">arXiv:2602.10201</a><a href="https://arxiv.org/pdf/2602.10201">PDF</a><span class="chips"></span></div></li>
+      </ol></div>
+      <div class="year"><div class="y">2025</div><ol class="papers">
+        <li class="paper" data-n="3"><span class="n">3</span>
+          <div class="ti">Constraining anomalous <i>Wtb</i> and related SMEFT couplings using low-energy and electroweak precision observables</div>
+          <div class="au"><b>S. Kala</b>, L. Kolay, L. Mukherjee, S. Nandi</div>
+          <div class="meta"><span class="jr"><i>JHEP</i> 11 (2025) 071</span><a href="https://arxiv.org/abs/2505.07926">arXiv:2505.07926</a><a href="https://arxiv.org/pdf/2505.07926">PDF</a><span class="chips"></span></div></li>
+      </ol></div>
+      <div class="year"><div class="y">2024</div><ol class="papers">
+        <li class="paper" data-n="2"><span class="n">2</span>
+          <div class="ti">Quantum ballet by gravitational waves: Generating entanglement's dance of revival-collapse and memory within the quantum system</div>
+          <div class="au">P. Nandi, B. R. Majhi, N. Debnath, <b>S. Kala</b></div>
+          <div class="meta"><span class="jr"><i>Phys. Lett. B</i> 853 (2024) 138706</span><a href="https://arxiv.org/abs/2401.02778">arXiv:2401.02778</a><a href="https://arxiv.org/pdf/2401.02778">PDF</a></div></li>
+        <li class="paper" data-n="1"><span class="n">1</span>
+          <div class="ti">Magnetically induced Schrödinger cat states: The shadow of a quantum space</div>
+          <div class="au">P. Nandi, N. Debnath, <b>S. Kala</b>, A. S. Majumdar</div>
+          <div class="meta"><span class="jr"><i>Phys. Rev. A</i> 110 (2024) 032204</span><a href="https://arxiv.org/abs/2309.16895">arXiv:2309.16895</a><a href="https://arxiv.org/pdf/2309.16895">PDF</a></div></li>
+      </ol></div>
+    </div>
+  </div></section>
+
+  <section id="talks" aria-labelledby="h-talks"><div class="sec">
+    <header><h2 id="h-talks">Talks</h2><p>Conferences, seminars and posters, in India and Europe.</p></header>
+    <div>
+      <ol class="tl">
+        <li class="now"><div class="when">16–20 December 2026</div><div class="what"><a href="https://indico.global/event/18666/contributions/170791/">From Dark Sector to Precision Data: Running, mixing, and constraints on singlet Dirac fermionic interactions</a></div><div class="where">🇮🇳 XXVII DAE-BRNS HEP Symposium, IIT Hyderabad <span class="pill k kind">Parallel talk</span></div></li>
+        <li><div class="when">18–20 November 2026</div><div class="what"><a href="https://indico.global/event/18425/contributions/172117/">The Top Quark Under SMEFT Precision Lens</a></div><div class="where">🇮🇳 PANE 2026, University of Bodoland, Kokrajhar, Assam <span class="pill k kind">Parallel talk</span></div></li>
+        <li><div class="when">June 2026</div><div class="what"><a href="https://indico.in2p3.fr/event/40075/attachments/102057/158657/Top_SK_IP2I.pdf">Probing Top Quark Anomalous Effective Couplings Through Precision Studies in the SMEFT Framework</a></div><div class="where">🇫🇷 Research visit, IP2I, University of Lyon <span class="pill k kind">Colloquium seminar</span></div></li>
+        <li><div class="when">8–12 June 2026</div><div class="what"><a href="https://indico.cern.ch/event/1609241/contributions/7048033/">A Comprehensive Study of Top-Quark Effective Interactions in the SMEFT Framework</a></div><div class="where">🇪🇸 Higgs and Effective Field Theory (HEFT 2026), University of Valencia <span class="pill k kind">Talk</span></div></li>
+        <li><div class="when">1–5 June 2026</div><div class="what"><a href="https://indico.cern.ch/event/1619305/contributions/7039559/">Operator Mixing and Anomalous Dimensions in a Scalar-Extended Standard Model Effective Field Theory</a></div><div class="where">🇨🇭 Extended Scalar Sector From All Angles, CERN, Geneva <span class="pill k kind">Talk</span></div></li>
+        <li><div class="when">3–8 March 2025</div><div class="what">Constraining Effective <i>Wtb</i> Couplings and SMEFT Correspondence</div><div class="where">🇮🇳 IITGN Flavour Physics Week: Exploring Quark and Lepton Frontiers, IIT Gandhinagar <span class="pill k kind">Poster</span></div></li>
+      </ol>
+      <h3>Schools and workshops</h3>
+      <ol class="tl small-tl">
+        <li><div class="when">19–30 January 2026</div><div class="what">School for Advanced Topics in Particle Physics: QCD, Effective Field Theories and Nuclear Physics</div><div class="where">ICTS-TIFR, Bengaluru</div></li>
+        <li><div class="when">24–28 November 2025</div><div class="what">HSF-India Scientific Computing Workshop</div><div class="where">IIT Guwahati</div></li>
+        <li><div class="when">24–28 February 2025</div><div class="what">GIAN course: The Standard Model, From Symmetry Principles to Experimental Tests</div><div class="where">JNU, Delhi</div></li>
+        <li><div class="when">9–13 December 2024</div><div class="what">GIAN course: Standard Model Effective Field Theories and applications to Higgs, Neutrino and Dark Matter</div><div class="where">IIT Guwahati</div></li>
+      </ol>
+    </div>
+  </div></section>
+
+  <section id="education" aria-labelledby="h-edu"><div class="sec">
+    <header><h2 id="h-edu">Education</h2><p>From Kolkata to Guwahati.</p></header>
+    <ol class="edu">
+      <li><div class="when">2023 – present</div><div class="what">PhD, Physics</div><div class="where">Indian Institute of Technology Guwahati</div></li>
+      <li><div class="when">Jul – Dec 2022</div><div class="what">Visiting student</div><div class="where">Ashoka University</div></li>
+      <li><div class="when">2020 – 2022</div><div class="what">MSc, Physics</div><div class="where">Ramakrishna Mission Vivekananda Educational and Research Institute</div></li>
+      <li><div class="when">2017 – 2020</div><div class="what">BSc, Physics</div><div class="where">Surendranath College, University of Calcutta</div></li>
+    </ol>
+  </div></section>
+
+  <section id="group" aria-labelledby="h-group"><div class="sec">
+    <header><h2 id="h-group">Group</h2><p>High-energy physics theory at IIT Guwahati.</p></header>
+    <div>
+      <div class="sup"><span class="av" aria-hidden="true">SN</span><div>
+        <div class="role">PhD supervisor</div>
+        <div class="nm">Prof. Soumitra Nandi</div>
+        <div class="aff">Indian Institute of Technology Guwahati, Assam 781039</div>
+        <div><a href="https://inspirehep.net/authors/1041328?ui-citation-summary=true">INSPIRE-HEP</a><a href="https://scholar.google.com/citations?user=wHjKirIAAAAJ&amp;hl=en">Google Scholar</a></div>
+      </div></div>
+      <ul class="group" id="members"></ul>
+    </div>
+  </div></section>
+
+  <section id="projects" aria-labelledby="h-proj"><div class="sec">
+    <header><h2 id="h-proj">Projects</h2><p>A tool I build for my own research, and earlier projects.</p></header>
+    <div>
+      <div class="proj">
+        <div>
+          <h3>Flavor Radar</h3>
+          <p>A research dashboard for hep-ph, hep-ex and hep-lat that reads the arXiv every day so I don't miss a paper.</p>
+          <ul>
+            <li>Sorts each day's papers into flavour, EFT, collider, neutrino, dark matter and cosmology, and AI/ML, with abstracts, citations and collaboration tags.</li>
+            <li>Follows PRL, PRD, JHEP, EPJC and PLB, monthly hot topics, physics jobs and researchers worldwide.</li>
+            <li>Has an AI assistant and an Android app, and updates itself several times a day.</li>
+          </ul>
+          <ul class="links">
+            <li><a class="cv" href="https://subhajitiitg.github.io/arxiv_radar/">Open Flavor Radar</a></li>
+            <li><a href="https://github.com/SubhajitIITG/arxiv_radar">Source code</a></li>
+            <li><a href="https://github.com/SubhajitIITG/arxiv_radar/releases/tag/android-latest">Android app</a></li>
+          </ul>
+        </div>
+        <div class="badge">2000<small>archive goes back to</small></div>
+      </div>
+      <h3>Earlier research projects</h3>
+      <ol class="tl small-tl">
+        <li><div class="when">January 2023</div><div class="what">Study of selected observables at hadron colliders</div><div class="where">With Dr M. C. Kumar, IIT Guwahati</div></li>
+        <li><div class="when">July 2022</div><div class="what">Renormalisation of <i>φ</i><sup>4</sup> field theory at one loop and vacuum stability</div><div class="where">With Dr Sanjoy Biswas, RKMVERI</div></li>
+      </ol>
+    </div>
+  </div></section>
+
+  <section id="contact" aria-labelledby="h-contact"><div class="sec">
+    <header><h2 id="h-contact">Contact</h2><p>Open to research collaborations in all areas of high-energy physics, from theory to phenomenology.</p></header>
+    <div class="contact-grid">
+      <div class="cbox"><div class="lab">Institute email</div><a href="mailto:s.kala@iitg.ac.in">s.kala@iitg.ac.in</a></div>
+      <div class="cbox"><div class="lab">Personal email</div><a href="mailto:s.kala.physics@gmail.com">s.kala.physics@gmail.com</a></div>
+      <div class="cbox"><div class="lab">Address</div><div class="v">Department of Physics, IIT Guwahati, Assam 781039, India</div></div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap"><span class="sig">Subhajit Kala</span><span>Theoretical high-energy physics, IIT Guwahati. Updated December 2026. <a href="https://github.com/SubhajitIITG">GitHub</a></span></div></footer>
+
+<script>
+(() => {
+  // research topics at their natural energy (GeV); papers = numbers in the publication list
+  const TOPICS = [
+    { id: "edm", E: 1, label: "Electric dipole moments", chip: "EDMs", papers: [7] },
+    { id: "flav", E: 5, label: "Flavour observables", chip: "Flavour", papers: [3] },
+    { id: "ew", E: 91.2, label: "Electroweak precision", chip: "Electroweak", papers: [3] },
+    { id: "top", E: 172.6, label: "Top quark: Wtb, FCNCs", chip: "Top quark", papers: [7, 4, 3] },
+    { id: "fcc", range: [91.2, 365], label: "FCC-ee, Z pole to tt̄", chip: "FCC-ee", papers: [5] },
+    { id: "np", E: 8000, label: "New physics Λ, dark sector", chip: "Dark sector", papers: [6] },
+  ];
+  const MEMBERS = [
+    ["Dr Lopamudra Mukherjee", 1689369], ["Dr Ipsita Ray", 1808332], ["Dr Shantanu Sahoo", 1812038], ["Dr Lipika Kolay", 2772665],
+    ["Dr Sonali Patnaik", 1683397], ["Dr Utsab Dey", 2896573], ["Sonakshi Saha", 3209507], ["Snigdha Mahato", 0],
+  ];
+  const LO = -0.5, HI = 4.5, MW = 80.4;
+  const t = (E) => (Math.log10(E) - LO) / (HI - LO);
+  const refs = (p) => ` [${p.join(", ")}]`;
+  const box = document.getElementById("map");
+  const defs = `<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  const ticks = [[1, "1 GeV"], [10, "10 GeV"], [100, "100 GeV"], [1000, "1 TeV"], [10000, "10 TeV"]];
+  const topicAttrs = (tp) => `class="topic" data-id="${tp.id}" tabindex="0" role="button" aria-pressed="false" aria-label="${tp.label}, papers${refs(tp.papers)}"`;
+
+  function horizontal() {
+    const X = (E) => 80 + t(E) * 1040, xw = X(MW), ax = 280;
+    const levels = { edm: 196, flav: 240, ew: 170, top: 240, np: 196 };
+    let s = `<svg viewBox="0 0 1200 390" xmlns="http://www.w3.org/2000/svg">${defs}
+      <rect x="40" y="60" width="${xw - 44}" height="268" rx="14" fill="rgba(143,176,255,.05)" stroke="rgba(163,178,216,.18)"/>
+      <rect x="${xw + 4}" y="60" width="${1156 - xw}" height="268" rx="14" fill="rgba(143,176,255,.09)" stroke="rgba(163,178,216,.18)"/>
+      <text x="62" y="96" class="t-band">Low-energy EFT</text>
+      <text x="${xw + 26}" y="96" class="t-band">SMEFT</text>
+      <text x="1136" y="96" text-anchor="end" class="t-sub">heavy states integrated out</text>
+      <line x1="1120" y1="124" x2="98" y2="124" stroke="rgba(143,176,255,.35)" stroke-width="2"/>
+      <line class="flow" x1="1120" y1="124" x2="98" y2="124"/>
+      <path d="M84 124 l16 -8 v16 z" fill="var(--glow)"/>
+      <text x="${(xw + 1120) / 2}" y="150" text-anchor="middle" class="t-acc">renormalisation-group running</text>
+      <text x="${(98 + xw) / 2}" y="150" text-anchor="middle" class="t-acc">running in LEFT</text>
+      <line x1="${xw}" y1="44" x2="${xw}" y2="270" stroke="var(--glow-amber)" stroke-width="1.5" stroke-dasharray="5 6" opacity=".8"/>
+      <circle cx="${xw}" cy="124" r="9" fill="var(--night)" stroke="var(--glow-amber)" stroke-width="3" filter="url(#glow)"/>
+      <text x="${xw}" y="34" text-anchor="middle" class="t-amb">matching at the electroweak scale</text>
+      <line class="axis" x1="56" y1="${ax}" x2="1150" y2="${ax}" stroke-width="2"/>
+      <path d="M1160 ${ax} l-14 -7 v14 z" fill="var(--night-sub)"/>
+      <text x="1150" y="366" text-anchor="end" class="t-sub">energy scale (log)</text>`;
+    for (const [E, l] of ticks) s += `<line class="axis" x1="${X(E)}" y1="${ax - 6}" x2="${X(E)}" y2="${ax + 6}" stroke-width="2"/><text x="${X(E)}" y="${ax + 28}" text-anchor="middle" class="t-sub">${l}</text>`;
+    for (const tp of TOPICS) {
+      const w = (tp.label + refs(tp.papers)).length * 9.6;
+      if (tp.range) {
+        const a = X(tp.range[0]), b = X(tp.range[1]);
+        s += `<g ${topicAttrs(tp)}><rect class="hl" x="${(a + b) / 2 - w / 2 - 10}" y="326" width="${w + 20}" height="48" rx="8" fill="transparent"/>
+          <path class="bracket" d="M${a} 332 v10 H${b} v-10" fill="none" stroke-width="2"/>
+          <text x="${(a + b) / 2}" y="366" text-anchor="middle">${tp.label}${refs(tp.papers)}</text></g>`;
+        continue;
+      }
+      const x = X(tp.E), y = levels[tp.id], end = tp.id === "np";
+      s += `<g ${topicAttrs(tp)}><rect class="hl" x="${end ? x - 18 - w : x - 6}" y="${y - 16}" width="${w + 24}" height="30" rx="8" fill="transparent"/>
+        <rect x="${x - 14}" y="${ax - 14}" width="28" height="28" fill="transparent"/>
+        <line class="stem" x1="${x}" y1="${y + 8}" x2="${x}" y2="${ax}"/>
+        <circle class="dot" cx="${x}" cy="${ax}" r="7" filter="url(#glow)"/>
+        <text x="${end ? x - 10 : x + 10}" y="${y + 5}" text-anchor="${end ? "end" : "start"}">${tp.label}${refs(tp.papers)}</text></g>`;
+    }
+    return s + "</svg>";
+  }
+
+  // phones: energy runs up the screen
+  function vertical() {
+    const Y = (E) => 620 - t(E) * 540, yw = Y(MW), ax = 88;
+    let s = `<svg viewBox="0 0 380 670" xmlns="http://www.w3.org/2000/svg">${defs}
+      <rect x="8" y="${yw + 3}" width="364" height="${640 - yw}" rx="12" fill="rgba(143,176,255,.05)" stroke="rgba(163,178,216,.18)"/>
+      <rect x="8" y="24" width="364" height="${yw - 27}" rx="12" fill="rgba(143,176,255,.09)" stroke="rgba(163,178,216,.18)"/>
+      <text x="364" y="54" text-anchor="end" class="t-band" style="font-size:22px">SMEFT</text>
+      <text x="364" y="628" text-anchor="end" class="t-band" style="font-size:22px">Low-energy EFT</text>
+      <line x1="30" y1="70" x2="30" y2="596" stroke="rgba(143,176,255,.35)" stroke-width="2"/>
+      <line class="flow" x1="30" y1="70" x2="30" y2="596"/>
+      <path d="M30 610 l-7 -14 h14 z" fill="var(--glow)"/>
+      <line x1="40" y1="${yw}" x2="372" y2="${yw}" stroke="var(--glow-amber)" stroke-width="1.5" stroke-dasharray="5 5" opacity=".8"/>
+      <circle cx="30" cy="${yw}" r="7" fill="var(--night)" stroke="var(--glow-amber)" stroke-width="3"/>
+      <text x="364" y="${yw - 9}" text-anchor="end" class="t-amb" style="font-size:12.5px">matching at the electroweak scale</text>
+      <line class="axis" x1="${ax}" y1="636" x2="${ax}" y2="40" stroke-width="2"/>
+      <path d="M${ax} 30 l-6 12 h12 z" fill="var(--night-sub)"/>
+      <text x="24" y="656" class="t-sub" style="font-size:12px">RG running downwards, energy (log) upwards</text>`;
+    for (const [E, l] of ticks) s += `<line class="axis" x1="${ax - 5}" y1="${Y(E)}" x2="${ax + 5}" y2="${Y(E)}" stroke-width="2"/><text x="${ax - 9}" y="${Y(E) + 4}" text-anchor="end" class="t-sub" style="font-size:10.5px">${l}</text>`;
+    const off = { edm: 0, flav: 0, ew: 20, top: -14, np: 0 };
+    for (const tp of TOPICS) {
+      if (tp.range) {
+        const a = Y(tp.range[0]), b = Y(tp.range[1]), bx = 354;
+        s += `<g ${topicAttrs(tp)}><rect class="hl" x="${bx - 60}" y="${b - 28}" width="80" height="${a - b + 34}" rx="6" fill="transparent"/>
+          <path class="bracket" d="M${bx} ${a} h10 V${b} h-10" fill="none" stroke-width="2"/>
+          <text x="${bx + 14}" y="${b - 10}" text-anchor="end" style="font-size:14px">FCC-ee${refs(tp.papers)}</text></g>`;
+        continue;
+      }
+      const y = Y(tp.E), ly = y + off[tp.id];
+      s += `<g ${topicAttrs(tp)}><rect class="hl" x="${ax - 12}" y="${ly - 14}" width="${(tp.label + refs(tp.papers)).length * 8 + 36}" height="26" rx="6" fill="transparent"/>
+        <line class="stem" x1="${ax}" y1="${y}" x2="${ax + 14}" y2="${ly - 1}"/>
+        <circle class="dot" cx="${ax}" cy="${y}" r="7" filter="url(#glow)"/>
+        <text x="${ax + 20}" y="${ly + 5}" style="font-size:15px">${tp.label}${refs(tp.papers)}</text></g>`;
+    }
+    return s + "</svg>";
+  }
+
+  // topic chips on each paper, from the map's topics
+  document.querySelectorAll(".paper").forEach((li) => {
+    const n = +li.dataset.n, c = li.querySelector(".chips"); if (!c) return;
+    c.innerHTML = TOPICS.filter((tp) => tp.papers.includes(n)).map((tp) => `<button type="button" class="chip" data-id="${tp.id}" aria-pressed="false">${tp.chip}</button>`).join("");
+  });
+  // group members with initials
+  const ini = (nm) => nm.replace(/^Dr\s+/, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2);
+  document.getElementById("members").innerHTML = MEMBERS.map(([nm, id]) =>
+    `<li><span class="av" aria-hidden="true">${ini(nm)}</span>${id ? `<a href="https://inspirehep.net/authors/${id}">${nm}<span class="sub">INSPIRE-HEP</span></a>` : `<span class="nm">${nm}</span>`}</li>`).join("");
+
+  const wrap = document.getElementById("papers"), filter = document.getElementById("filter");
+  let active = null;
+  function select(id, scroll) {
+    active = active === id ? null : id;
+    const tp = TOPICS.find((x) => x.id === active);
+    document.querySelectorAll(".topic, .chip").forEach((g) => { const on = g.dataset.id === active; g.classList.toggle("on", on); g.setAttribute("aria-pressed", on); });
+    wrap.classList.toggle("filtered", !!tp);
+    wrap.querySelectorAll(".paper").forEach((li) => li.classList.toggle("hit", !!tp && tp.papers.includes(+li.dataset.n)));
+    filter.classList.toggle("on", !!tp);
+    document.getElementById("filter-text").textContent = tp ? `Showing ${tp.papers.length === 1 ? "the paper" : "papers"} on ${tp.label.replace(/:.*/, "").replace(/, Z pole.*/, "").toLowerCase().replace("fcc-ee", "the FCC-ee").replace(" λ", " Λ")}.` : "";
+    if (tp && scroll) filter.scrollIntoView({ block: "start" });
+  }
+  function wire(el, scroll) {
+    el.addEventListener("click", () => select(el.dataset.id, scroll));
+    if (el.tagName !== "BUTTON") el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(el.dataset.id, scroll); } });
+  }
+  let narrow = box.clientWidth < 640;
+  function draw() {
+    box.innerHTML = narrow ? vertical() : horizontal();
+    box.querySelectorAll(".topic").forEach((g) => { wire(g, true); const on = g.dataset.id === active; g.classList.toggle("on", on); g.setAttribute("aria-pressed", on); });
+  }
+  document.querySelectorAll(".chip").forEach((c) => wire(c, false));
+  document.getElementById("filter-clear").onclick = () => { if (active) select(active, false); };
+  new ResizeObserver(() => { const n = box.clientWidth < 640; if (n !== narrow) { narrow = n; draw(); } }).observe(box);
+  draw();
+
+  // mark the section in view in the top bar
+  const links = [...document.querySelectorAll(".bar nav a")];
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-35% 0px -60% 0px" });
+  document.querySelectorAll("main section").forEach((s) => io.observe(s));
+})();
+</script>
+</body>
+</html>
