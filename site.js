@@ -187,7 +187,8 @@
   const zoomable = (full, cap) => { lbGroup++; LB.push({ src: full, cap, g: lbGroup }); return LB.length - 1; };
   if (P.photo) { const im = $("portrait"); im.dataset.lb = zoomable(P.photoFull || P.photo, fullName); im.tabIndex = 0; im.setAttribute("role", "button"); im.setAttribute("aria-label", "Show full photo"); im.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); im.click(); } }); }
   $("sup").innerHTML = SUPS.map((S) => `<div class="sup">${S.photo ? `<button type="button" class="phb" data-lb="${zoomable(S.photoFull || S.photo, S.name)}" aria-label="Show full photo of ${att(S.name)}"><img class="ph" src="${att(S.photo)}" alt="${att(S.name)}" style="object-position:${att(S.photoPos || "center")}"></button>` : `<span class="av" aria-hidden="true">${ini(S.name)}</span>`}<div><div class="role">${S.role || ""}</div><div class="nm">${S.name}</div><div class="aff">${S.affiliation || ""}</div><div>${S.inspire ? `<a href="${att(S.inspire)}">INSPIRE-HEP</a>` : ""}${S.scholar ? `<a href="${att(S.scholar)}">Google Scholar</a>` : ""}</div></div></div>`).join("");
-  $("members").innerHTML = data.group.members.map((m) => `<li><span class="av" aria-hidden="true">${ini(m.name)}</span>${m.url ? `<a href="${att(m.url)}">${m.name}<span class="sub">${/inspirehep/.test(m.url) ? "INSPIRE-HEP" : "Profile"}</span></a>` : `<span class="nm">${m.name}</span>`}</li>`).join("");
+  const MEM = data.group.members || []; $("members").hidden = !MEM.length;
+  $("members").innerHTML = MEM.map((m) => `<li><span class="av" aria-hidden="true">${ini(m.name)}</span>${m.url ? `<a href="${att(m.url)}">${m.name}<span class="sub">${/inspirehep/.test(m.url) ? "INSPIRE-HEP" : "Profile"}</span></a>` : `<span class="nm">${m.name}</span>`}</li>`).join("");
 
   // ---------- projects ----------
   const F = data.projects.featured;

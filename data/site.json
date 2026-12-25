@@ -297,41 +297,8 @@
     ]
   },
   "group": {
-    "blurb": "High-energy physics theory at IIT Guwahati.",
-    "members": [
-      {
-        "name": "Dr Lopamudra Mukherjee",
-        "url": "https://inspirehep.net/authors/1689369"
-      },
-      {
-        "name": "Dr Ipsita Ray",
-        "url": "https://inspirehep.net/authors/1808332"
-      },
-      {
-        "name": "Dr Shantanu Sahoo",
-        "url": "https://inspirehep.net/authors/1812038"
-      },
-      {
-        "name": "Dr Lipika Kolay",
-        "url": "https://inspirehep.net/authors/2772665"
-      },
-      {
-        "name": "Dr Sonali Patnaik",
-        "url": "https://inspirehep.net/authors/1683397"
-      },
-      {
-        "name": "Dr Utsab Dey",
-        "url": "https://inspirehep.net/authors/2896573"
-      },
-      {
-        "name": "Sonakshi Saha",
-        "url": "https://inspirehep.net/authors/3209507"
-      },
-      {
-        "name": "Snigdha Mahato",
-        "url": ""
-      }
-    ],
+    "blurb": "The people who guided my research.",
+    "members": [],
     "supervisors": [
       {
         "name": "Prof. Soumitra Nandi",

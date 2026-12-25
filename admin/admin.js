@@ -56,7 +56,7 @@
 
   // ---------- form schema ----------
   const POS = [["center", "Middle"], ["top", "Top"], ["bottom", "Bottom"], ["left", "Left side"], ["right", "Right side"], ["left top", "Top left"], ["right top", "Top right"], ["left bottom", "Bottom left"], ["right bottom", "Bottom right"]];
-  const PAGE = [["research", "Research"], ["highlights", "Highlights"], ["publications", "Publications"], ["talks", "Talks"], ["education", "Education"], ["group", "Group"], ["projects", "Projects"], ["contact", "Contact"], ["gallery", "Gallery"]];
+  const PAGE = [["research", "Research"], ["highlights", "Highlights"], ["publications", "Publications"], ["talks", "Talks"], ["education", "Education"], ["group", "Supervisors"], ["projects", "Projects"], ["contact", "Contact"], ["gallery", "Gallery"]];
   const STATUS = [["preprint", "Preprint"], ["accepted", "Accepted"], ["published", "Published in a journal"], ["conference", "Conference proceedings"]];
   const SECTIONS = [
     { key: "profile", title: "Profile", hint: "Your name, introduction, photo and the links at the top of the page.", base: "profile", fields: [
@@ -119,7 +119,7 @@
       { k: "blurb", label: "Short line under the heading" },
       { k: "items", label: "Education", type: "list", add: "Add an entry", addTop: true, item: [{ row: [{ k: "degree", label: "Degree or role" }, { k: "when", label: "Years" }] }, { k: "place", label: "Institution" }, { k: "logo", label: "Logo", type: "image", max: 300, square: true }], thumb: (x) => x.logo, summary: (x) => `${x.degree || "New entry"} <span style="color:var(--muted)">${x.when || ""}</span>` },
     ] },
-    { key: "group", title: "Group", base: "group", fields: [
+    { key: "group", title: "Supervisors", hint: "Your PhD, MSc and later postdoc supervisors, each with their own card.", base: "group", fields: [
       { k: "blurb", label: "Short line under the heading" },
       { k: "supervisors", label: "Supervisors", type: "list", add: "Add a supervisor", help: "PhD, MSc, postdoc… each gets its own card, in this order.", blank: () => ({ name: "", role: "Postdoc supervisor", affiliation: "", inspire: "", scholar: "", photo: "" }),
         item: [{ row: [{ k: "name", label: "Name", help: "For example: Prof. Soumitra Nandi" }, { k: "role", label: "Role", help: "PhD supervisor, MSc supervisor, Postdoc supervisor…" }] }, { k: "affiliation", label: "Affiliation" },
@@ -127,7 +127,7 @@
           { k: "photo", label: "Photo (shown in a circle)", type: "image", max: 900, round: true, pos: "photoPos", help: "Leave empty to show initials." }, { k: "photoPos", label: "Which part of the photo shows in the circle", type: "select", options: POS },
           { k: "photoFull", label: "Full photo (opens on click)", type: "image", max: 1600, help: "Optional. If empty, the circle photo opens larger." }],
         thumb: (x) => x.photo, summary: (x) => `${esc(x.name) || "New supervisor"} <span style="color:var(--muted)">${esc(x.role || "")}</span>` },
-      { k: "members", label: "Members", type: "list", add: "Add a member", item: [{ row: [{ k: "name", label: "Name" }, { k: "url", label: "Profile link (optional)", type: "url" }] }], summary: (x) => x.name },
+      { k: "members", label: "Group members (optional)", help: "Shown under the supervisor cards. Leave empty to hide.", type: "list", add: "Add a member", item: [{ row: [{ k: "name", label: "Name" }, { k: "url", label: "Profile link (optional)", type: "url" }] }], summary: (x) => x.name },
     ] },
     { key: "projects", title: "Projects", base: "projects", fields: [
       { k: "blurb", label: "Short line under the heading" },
@@ -154,7 +154,7 @@
   ];
   // how many entries each section holds, shown in the side menu
   const COUNT = { research: (d) => d.research?.areas?.length, highlights: (d) => d.highlights?.items?.length, publications: (d) => d.publications?.papers?.length, topics: (d) => d.topics?.length,
-    talks: (d) => d.talks?.items?.length, education: (d) => d.education?.items?.length, group: (d) => (d.group?.supervisors?.length || 0) + (d.group?.members?.length || 0), projects: (d) => d.projects?.earlier?.length, contact: (d) => d.contact?.items?.length, gallery: (d) => d.gallery?.items?.length };
+    talks: (d) => d.talks?.items?.length, education: (d) => d.education?.items?.length, group: (d) => d.group?.supervisors?.length, projects: (d) => d.projects?.earlier?.length, contact: (d) => d.contact?.items?.length, gallery: (d) => d.gallery?.items?.length };
   const ANCHOR = { profile: "top", topics: "top", research: "research", highlights: "highlights", publications: "publications", talks: "talks", education: "education", group: "group", projects: "projects", contact: "contact", gallery: "gallery" };
 
   // ---------- image handling: resize in the browser, keep as a data URL until publishing ----------
