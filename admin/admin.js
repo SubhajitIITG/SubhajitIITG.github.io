@@ -51,7 +51,7 @@
     ] },
     { key: "highlights", title: "Highlights", hint: "One card per paper, shown in a single row that moves along by itself; the newest card comes first. Inside a card the plots change by themselves, each with its own title and explanation. Shown after Research; hidden while empty.", base: "highlights", fields: [
       { k: "blurb", label: "Short line under the heading" },
-      { row: [{ k: "delay", label: "Each plot stays for (seconds)", type: "number", help: "Default 10" }, { k: "rowDelay", label: "Row moves to the next card every (seconds)", type: "number", help: "Default 20" }] },
+      { row: [{ k: "delay", label: "Each plot stays for (seconds)", type: "number", help: "Default 10" }, { k: "rowDelay", label: "Row moves to the next card every (seconds)", type: "number", help: "Default 12" }] },
       { k: "items", label: "Highlights (one card per paper)", type: "list", add: "Add a paper card", addTop: true, blank: () => ({ arxiv: "", slides: [{ image: "", title: "", text: "" }] }),
         item: [{ k: "arxiv", label: "From which paper", type: "paper", help: "The link to this paper stays at the bottom of the card." },
           { k: "slides", label: "Plots", type: "list", add: "Add a plot", blank: () => ({ image: "", title: "", text: "" }),

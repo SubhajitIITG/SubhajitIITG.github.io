@@ -83,7 +83,7 @@
   if (H.length) {
     $("highlights").hidden = false; document.querySelector('a[href="#highlights"]').hidden = false;
     const HD = data.highlights || {};
-    const plotMs = Math.max(3, Number(HD.delay) || 10) * 1000, rowMs = Math.max(5, Number(HD.rowDelay) || 20) * 1000;
+    const plotMs = Math.max(3, Number(HD.delay) || 10) * 1000, rowMs = Math.max(5, Number(HD.rowDelay) || 12) * 1000;
     $("hl-list").innerHTML = H.map((h) => {
       lbGroup++;
       const p = papers.find((x) => x.arxiv && x.arxiv === h.arxiv);
@@ -96,9 +96,10 @@
     }).join("");
     // everything here moves on its own (no manual sliding); it waits while the mouse is over the section
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches, sec = $("highlights");
-    let hover = false; sec.addEventListener("mouseenter", () => hover = true); sec.addEventListener("mouseleave", () => hover = false);
+    // pause only while the mouse is on a card (to read it), not anywhere over the section
+    let hover = null; document.querySelectorAll(".hl-card").forEach((c) => { c.addEventListener("mouseenter", () => hover = c); c.addEventListener("mouseleave", () => { if (hover === c) hover = null; }); });
     const onScreen = () => { const r = sec.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
-    const idle = () => !hover && !document.hidden && onScreen() && !$("lb").open;
+    const idle = (card) => (card ? hover !== card : !hover) && !document.hidden && onScreen() && !$("lb").open;
     // photos inside each card
     document.querySelectorAll(".hl-card").forEach((card, k) => {
       const caps = [...card.querySelectorAll(".cap")], dots = [...card.querySelectorAll(".dots span")], track = card.querySelector(".hl-track");
@@ -109,15 +110,19 @@
         dots.forEach((d, j) => d.classList.toggle("on", j === at));
       };
       go(0);
-      if (caps.length > 1 && !still) setTimeout(() => setInterval(() => { if (idle()) go(at + 1); }, plotMs), (k % 3) * 1500);
+      if (caps.length > 1 && !still) setTimeout(() => setInterval(() => { if (idle(card)) go(at + 1); }, plotMs), (k % 3) * 1500);
     });
     // the row of cards: newest first, moves one card along, then back to the start
     const row = $("hl-list"), n = H.length;
     let first = 0;
     const perView = () => Math.max(1, Math.round(row.clientWidth / row.children[0].getBoundingClientRect().width));
-    const place = () => { const c = row.children[first]; row.style.transform = c ? `translateX(-${c.offsetLeft - row.children[0].offsetLeft}px)` : ""; };
+    const pages = $("hl-pages");
+    const marks = () => { const m = Math.max(1, n - perView() + 1); if (pages.children.length !== m) { pages.innerHTML = Array.from({ length: m }, (_, i) => `<button type="button" aria-label="Show highlight ${i + 1}"></button>`).join(""); [...pages.children].forEach((d, i) => d.onclick = () => { first = i; place(); held = Date.now(); }); } pages.hidden = m < 2; [...pages.children].forEach((d, i) => d.toggleAttribute("aria-current", i === first)); };
+    let held = 0;
+    const place = () => { marks(); const c = row.children[first]; row.style.transform = c ? `translateX(-${c.offsetLeft - row.children[0].offsetLeft}px)` : ""; };
     addEventListener("resize", () => { first = Math.min(first, Math.max(0, n - perView())); place(); });
-    if (!still) setInterval(() => { if (!idle() || n <= perView()) return; first = first + 1 > n - perView() ? 0 : first + 1; place(); }, rowMs);
+    place();
+    if (!still) setInterval(() => { if (!idle() || n <= perView() || Date.now() - held < rowMs) return; first = first + 1 > n - perView() ? 0 : first + 1; place(); }, rowMs);
   }
   // photo slider used by the gallery and the group photos: one photo at a time, arrows, dots, swipe,
   // moves on every 5 s; pauses on hover or keyboard focus, and for 10 s after the visitor takes control

@@ -271,6 +271,9 @@ footer a { color: var(--night-sub); }
 .draft-note { position: fixed; left: 1rem; bottom: 1rem; z-index: 20; background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); border-radius: 99px; padding: .4rem .9rem; font-size: .85rem; font-weight: 600; }
 
 /* research highlights */
+.hl-pages { display: flex; justify-content: center; gap: .5rem; margin-top: 1rem; }
+.hl-pages button { width: .6rem; height: .6rem; padding: 0; border: 0; border-radius: 99px; background: var(--rule); cursor: pointer; transition: width .25s, background-color .25s; }
+.hl-pages button[aria-current] { width: 1.6rem; background: var(--accent); }
 .hl-viewport { overflow: hidden; margin: 0 -.5rem; padding: .5rem; }
 .hl-grid { display: flex; gap: 1.2rem; margin: 0; padding: 0; list-style: none; transition: transform .9s cubic-bezier(.4,.1,.2,1); }
 .hl-grid > .hl-card { flex: 0 0 calc((100% - 1.2rem) / 2); min-width: 0; }
@@ -367,7 +370,7 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 
   <section id="highlights" aria-labelledby="h-hl" hidden><div class="sec">
     <header><h2 id="h-hl">Highlights</h2><p data-blurb="highlights"></p></header>
-    <div class="hl-viewport"><ul class="hl-grid" id="hl-list"></ul></div>
+    <div><div class="hl-viewport"><ul class="hl-grid" id="hl-list"></ul></div><div class="hl-pages" id="hl-pages" hidden></div></div>
   </div></section>
 
   <section id="publications" aria-labelledby="h-pubs"><div class="sec">

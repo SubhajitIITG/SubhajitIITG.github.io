@@ -428,14 +428,19 @@
         "arxiv": "2609.36019",
         "slides": [
           {
-            "image": "img/highlights/edm-top.png",
+            "image": "img/highlights/edm-top.png?v=2",
             "title": "Electric dipole moments test CP violation in the top quark",
-            "text": "Tiny electric dipole moments of the neutron, proton and electron bound CP-violating top-quark interactions in SMEFT, many far below collider reach. Hatched bars show how much a future proton EDM measurement could tighten these bounds."
+            "text": "Bounds on the imaginary parts of top-quark couplings from the neutron EDM and the CP-violating pion–nucleon coupling. Hatched bars show how much a future proton EDM measurement could tighten them, often by orders of magnitude."
           },
           {
-            "image": "img/highlights/edm-electron.png",
+            "image": "img/highlights/edm-electron.png?v=2",
             "title": "The electron EDM and top-quark couplings",
-            "text": "Current (solid) and projected (hatched) bounds on the imaginary parts of top-quark couplings from the electron EDM, defined at Λ = 1 TeV. Leptonic and hadronic EDMs constrain different couplings, so the two complement each other."
+            "text": "Current (solid) and projected (hatched) bounds from the electron EDM. Leptonic and hadronic EDMs constrain different couplings, so the two complement each other."
+          },
+          {
+            "image": "img/highlights/edm-flowchart.png?v=2",
+            "title": "From the new-physics scale to measured EDMs",
+            "text": "The chain behind the analysis: SMEFT couplings run from the new-physics scale to the electroweak scale, are matched onto the low-energy theory, run again, and are matched onto nucleon, nuclear, atomic and lepton EDMs."
           }
         ]
       },
@@ -463,14 +468,24 @@
         "arxiv": "2608.27183",
         "slides": [
           {
-            "image": "img/highlights/fccee-scale.png",
+            "image": "img/highlights/fccee-scale.png?v=2",
             "title": "What the FCC-ee could see in flavour-changing Z and photon couplings",
-            "text": "Lower limits on the new-physics scale for flavour-violating operators in the lepton, down-quark and up-quark sectors, comparing the four planned FCC-ee energy stages with today's best flavour bounds."
+            "text": "Lower limits on the new-physics scale for flavour-violating operators at the four FCC-ee stages. For Higgs-current operators the Z-pole run probes Λ ∼ 15 TeV in τμ/τe and ∼ 10 TeV in bs/bd transitions; loop-suppressed dipole operators reach Λ ∼ 0.2–1 TeV."
           },
           {
-            "image": "img/highlights/fccee-sensitivity.png",
+            "image": "img/highlights/fccee-sensitivity.png?v=2",
             "title": "Projected FCC-ee sensitivity to flavour-violating couplings",
-            "text": "Projected 95% CL sensitivities on flavour-violating SMEFT couplings at the four FCC-ee energy stages, compared with today's strongest flavour constraints, for 3→1 (top) and 3→2 (bottom) generation transitions."
+            "text": "Projected 95% CL sensitivities on flavour-violating SMEFT couplings in the lepton, down-quark and up-quark sectors, comparing the four FCC-ee energy stages with today's strongest flavour bounds, for 3→1 (top) and 3→2 (bottom) transitions."
+          },
+          {
+            "image": "img/highlights/fccee-contours.png?v=2",
+            "title": "Sensitivity contours for τμ and τe production",
+            "text": "Projected 95% CL contours for pairs of couplings from e⁺e⁻ → τμ/τe at each FCC-ee stage, together with the one-dimensional χ² profiles; the dashed line marks the 95% CL threshold."
+          },
+          {
+            "image": "img/highlights/fccee-systematics.png?v=2",
+            "title": "How robust are the projections?",
+            "text": "The same sensitivities with background systematic uncertainties of 0.1%, 0.5% and 1% added (lighter shades). At the Z pole, where backgrounds are largest, even 0.1% weakens the τμ/τe bounds by about a factor of 3; at the higher-energy stages the effect is much smaller."
           }
         ]
       },
@@ -506,7 +521,7 @@
       }
     ],
     "delay": 10,
-    "rowDelay": 20
+    "rowDelay": 12
   },
   "gallery": {
     "blurb": "Conferences, schools and visits.",
