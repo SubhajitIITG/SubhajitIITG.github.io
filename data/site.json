@@ -29,7 +29,7 @@
     ],
     "mapCaption": "Where my work sits in energy, from low-energy experiments up to the scale of new physics. Choose a topic to see the papers about it."
   },
-  "theme": "olive",
+  "theme": "slate",
   "updated": "December 2026",
   "research": {
     "blurb": "Effective field theories, from the TeV scale down to precision experiments.",
@@ -403,5 +403,5 @@
   "analytics": {
     "goatcounter": ""
   },
-  "publishedAt": 1798193281737
+  "publishedAt": 1798193680859
 }
