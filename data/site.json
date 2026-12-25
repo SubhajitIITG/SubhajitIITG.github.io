@@ -425,34 +425,84 @@
     "blurb": "Key results from my papers, in pictures.",
     "items": [
       {
-        "title": "Electric dipole moments test CP violation in the top quark",
-        "image": "img/highlights/edm-top.png",
-        "text": "Tiny electric dipole moments of the neutron, proton and electron bound CP-violating top-quark interactions in SMEFT, many far below collider reach. Hatched bars show how much a future proton EDM measurement could tighten these bounds.",
-        "arxiv": "2609.36019"
+        "arxiv": "2609.36019",
+        "slides": [
+          {
+            "image": "img/highlights/edm-top.png",
+            "title": "Electric dipole moments test CP violation in the top quark",
+            "text": "Tiny electric dipole moments of the neutron, proton and electron bound CP-violating top-quark interactions in SMEFT, many far below collider reach. Hatched bars show how much a future proton EDM measurement could tighten these bounds."
+          },
+          {
+            "image": "img/highlights/edm-electron.png",
+            "title": "The electron EDM and top-quark couplings",
+            "text": "Current (solid) and projected (hatched) bounds on the imaginary parts of top-quark couplings from the electron EDM, defined at Λ = 1 TeV. Leptonic and hadronic EDMs constrain different couplings, so the two complement each other."
+          }
+        ]
       },
       {
-        "title": "Which measurements probe which dark matter interactions",
-        "image": "img/highlights/dmeft-observables.png",
-        "text": "A map from the dark matter EFT operators to the observables that constrain them. Electroweak precision data, rare B decays, top FCNCs and meson mixing set individual bounds, while lepton-flavour-violating decays constrain products of couplings. Electric dipole moments and invisible decays are marked as an outlook.",
-        "arxiv": "2609.11914"
+        "arxiv": "2609.11914",
+        "slides": [
+          {
+            "image": "img/highlights/dmeft-observables.png",
+            "title": "Which measurements probe which dark matter interactions",
+            "text": "A map from the dark matter EFT operators to the observables that constrain them. Electroweak precision data, rare B decays, top FCNCs and meson mixing set individual bounds, while lepton-flavour-violating decays constrain products of couplings. Electric dipole moments and invisible decays are marked as an outlook."
+          },
+          {
+            "image": "img/highlights/dmeft-individual.png",
+            "title": "Individual bounds on dark matter couplings",
+            "text": "For an 800 GeV Dirac fermion, the new-physics scale Λ probed for each coupling on its own. Meson mixing reaches beyond 10 TeV; most lepton and quark currents are bounded by electroweak precision data."
+          },
+          {
+            "image": "img/highlights/dmeft-derived.png",
+            "title": "Bounds derived from products of couplings",
+            "text": "Flavour-violating processes constrain products of dark matter couplings. Muon lepton-flavour violation reaches about 30 TeV, and τ hadronic decays and Higgs LFV probe a few TeV."
+          }
+        ]
       },
       {
-        "title": "What the FCC-ee could see in flavour-changing Z and photon couplings",
-        "image": "img/highlights/fccee-scale.png",
-        "text": "Lower limits on the new-physics scale for flavour-violating operators in the lepton, down-quark and up-quark sectors, comparing the four planned FCC-ee energy stages with today's best flavour bounds.",
-        "arxiv": "2608.27183"
+        "arxiv": "2608.27183",
+        "slides": [
+          {
+            "image": "img/highlights/fccee-scale.png",
+            "title": "What the FCC-ee could see in flavour-changing Z and photon couplings",
+            "text": "Lower limits on the new-physics scale for flavour-violating operators in the lepton, down-quark and up-quark sectors, comparing the four planned FCC-ee energy stages with today's best flavour bounds."
+          },
+          {
+            "image": "img/highlights/fccee-sensitivity.png",
+            "title": "Projected FCC-ee sensitivity to flavour-violating couplings",
+            "text": "Projected 95% CL sensitivities on flavour-violating SMEFT couplings at the four FCC-ee energy stages, compared with today's strongest flavour constraints, for 3→1 (top) and 3→2 (bottom) generation transitions."
+          }
+        ]
       },
       {
-        "title": "Top-quark FCNCs: new physics pushed beyond 30 TeV",
-        "image": "img/highlights/top-fcnc-scale.png",
-        "text": "The new-physics scale Λ = 1/√|C| reached at 95% CL for each top-quark coupling. For the FCNC current operators, the global fit (blue) reaches 30–45 TeV, against about 2 TeV from LHC direct searches alone (hatched).",
-        "arxiv": "2602.10201"
+        "arxiv": "2602.10201",
+        "slides": [
+          {
+            "image": "img/highlights/top-fcnc-scale.png",
+            "title": "Top-quark FCNCs: new physics pushed beyond 30 TeV",
+            "text": "The new-physics scale Λ = 1/√|C| reached at 95% CL for each top-quark coupling. For the FCNC current operators, the global fit (blue) reaches 30–45 TeV, against about 2 TeV from LHC direct searches alone (hatched)."
+          },
+          {
+            "image": "img/highlights/top-fcnc-corr.png",
+            "title": "Correlated dipole couplings in top-quark FCNCs",
+            "text": "The global fit finds strong correlations between the dipole couplings behind rare top decays t → uγ and t → cγ (or Z). The narrow ellipses show which combinations the data pin down."
+          }
+        ]
       },
       {
-        "title": "Global fit vs LHC: bounds on the Wtb couplings",
-        "image": "img/highlights/wtb-bounds.png",
-        "text": "95% CL ranges of the SMEFT couplings from our global fit (blue, black line = best fit) compared with LHC direct searches alone (hatched). For the charged-current Wtb couplings C_dW and C_Hud, low-energy and electroweak data are far tighter than the LHC alone.",
-        "arxiv": "2505.07926"
+        "arxiv": "2505.07926",
+        "slides": [
+          {
+            "image": "img/highlights/wtb-bounds.png",
+            "title": "Global fit vs LHC: bounds on the Wtb couplings",
+            "text": "95% CL ranges of the SMEFT couplings from our global fit (blue, black line = best fit) compared with LHC direct searches alone (hatched). For the charged-current Wtb couplings C_dW and C_Hud, low-energy and electroweak data are far tighter than the LHC alone."
+          },
+          {
+            "image": "img/highlights/wtb-corr.png",
+            "title": "Correlations among the Wtb couplings",
+            "text": "Joint constraints on the SMEFT couplings behind the Wtb vertex from B-physics and electroweak precision data. Dark and light ellipses are the 1σ and 2σ regions at the electroweak scale."
+          }
+        ]
       }
     ]
   },

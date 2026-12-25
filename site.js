@@ -83,35 +83,73 @@
     $("highlights").hidden = false; document.querySelector('a[href="#highlights"]').hidden = false;
     $("hl-list").innerHTML = H.map((h) => {
       const p = papers.find((x) => x.arxiv && x.arxiv === h.arxiv);
-      return `<li class="hl-card">${h.image ? lbBtn(h.image, h.title, "pic") : ""}<div class="tx"><h3>${h.title}</h3><p>${h.text}</p>
+      const S = (h.slides && h.slides.length ? h.slides : [{ image: h.image, title: h.title, text: h.text }]).filter((x) => x.image || x.title);
+      const many = S.length > 1;
+      return `<li class="hl-card${many ? " multi" : ""}"><div class="hl-stage"><div class="hl-track">${S.map((x, i) => `<div class="hl-slide" aria-roledescription="slide" aria-label="${i + 1} of ${S.length}">${x.image ? lbBtn(x.image, x.title, "pic") : ""}</div>`).join("")}</div>
+        ${many ? `<button type="button" class="nav prev" aria-label="Previous plot">‹</button><button type="button" class="nav next" aria-label="Next plot">›</button>` : ""}</div>
+        <div class="tx"><div class="hl-caps" aria-live="polite">${S.map((x, i) => `<div class="cap"${i ? ' aria-hidden="true"' : ""}><h3>${x.title || ""}</h3><p>${x.text || ""}</p></div>`).join("")}</div>
+        ${many ? `<div class="dots">${S.map((_, i) => `<button type="button" aria-label="Show plot ${i + 1}"></button>`).join("")}</div>` : ""}
         ${p ? `<a class="from" href="#publications" data-paper="${p.n}">From paper [${p.n}]: ${plain(p.title).slice(0, 70)}${plain(p.title).length > 70 ? "…" : ""}</a>` : ""}</div></li>`;
     }).join("");
+    // each card with several plots slides on its own; captions change with the plot, the paper link stays
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll(".hl-card").forEach((card, k) => {
+      const caps = [...card.querySelectorAll(".cap")], dots = [...card.querySelectorAll(".dots button")], track = card.querySelector(".hl-track");
+      let at = 0, hover = false, held = 0;
+      const go = (i) => {
+        at = (i + caps.length) % caps.length; track.style.transform = `translateX(-${at * 100}%)`;
+        caps.forEach((c, j) => { c.classList.toggle("on", j === at); c.setAttribute("aria-hidden", j !== at); });
+        dots.forEach((d, j) => d.toggleAttribute("aria-current", j === at));
+      };
+      go(0);
+      if (caps.length < 2) return;
+      const user = (i) => { go(i); held = Date.now(); };
+      card.querySelector(".prev").onclick = () => user(at - 1); card.querySelector(".next").onclick = () => user(at + 1);
+      dots.forEach((d, j) => d.onclick = () => user(j));
+      card.addEventListener("mouseenter", () => hover = true); card.addEventListener("mouseleave", () => hover = false);
+      let x0 = null; const st = card.querySelector(".hl-stage");
+      st.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      st.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) user(at + (dx < 0 ? 1 : -1)); x0 = null; });
+      if (still) return;
+      setTimeout(() => setInterval(() => {
+        const r = card.getBoundingClientRect();
+        if (hover || document.hidden || Date.now() - held < 15000 || card.querySelector(":focus-visible") || r.bottom < 0 || r.top > innerHeight) return;
+        go(at + 1);
+      }, 7000), k * 1300);  // stagger so cards don't all change together
+    });
   }
+  // photo slider used by the gallery and the group photos: one photo at a time, arrows, dots, swipe,
+  // moves on every 5 s; pauses on hover or keyboard focus, and for 10 s after the visitor takes control
+  const slider = (box, items, cap, what) => {
+    const n = items.length, single = n < 2;
+    box.innerHTML = `<ul class="track">${items.map((g, i) => `<li aria-roledescription="slide" aria-label="${i + 1} of ${n}"><figure style="margin:0">${lbBtn(g.src, plain(g.caption) || what)}${cap(g) ? `<figcaption>${cap(g)}</figcaption>` : ""}</figure></li>`).join("")}</ul>`
+      + (single ? "" : `<button type="button" class="nav prev" aria-label="Previous photo">‹</button><button type="button" class="nav next" aria-label="Next photo">›</button><div class="dots">${items.map((_, i) => `<button type="button" aria-label="Show photo ${i + 1}"></button>`).join("")}</div>`);
+    box.hidden = false;
+    if (single) return;
+    const track = box.querySelector(".track"), dots = [...box.querySelectorAll(".dots button")];
+    const at = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i) => track.scrollTo({ left: ((i + n) % n) * track.clientWidth });
+    const mark = () => dots.forEach((d, i) => d.toggleAttribute("aria-current", i === at()));
+    track.addEventListener("scroll", () => requestAnimationFrame(mark)); mark();
+    let hover = false, held = 0; const hold = () => { held = Date.now(); };
+    box.querySelector(".prev").onclick = () => { go(at() - 1); hold(); }; box.querySelector(".next").onclick = () => { go(at() + 1); hold(); };
+    dots.forEach((d, i) => d.onclick = () => { go(i); hold(); });
+    box.addEventListener("mouseenter", () => { hover = true; }); box.addEventListener("mouseleave", () => { hover = false; });
+    box.addEventListener("touchstart", hold, { passive: true });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setInterval(() => {
+      const r = box.getBoundingClientRect();
+      if (hover || document.hidden || Date.now() - held < 10000 || box.querySelector(":focus-visible") || r.bottom < 0 || r.top > innerHeight) return;
+      go(at() + 1);
+    }, 5000);
+  };
   const G = (data.gallery || {}).items || [];
   if (G.length) {
     $("gallery").hidden = false; document.querySelector('a[href="#gallery"]').hidden = false;
-    $("gal-list").innerHTML = G.map((g) => `<li><figure>${lbBtn(g.src, g.caption)}<figcaption>${g.caption || ""}${g.place || g.date ? `<small>${[g.place, g.date].filter(Boolean).join(", ")}</small>` : ""}</figcaption></figure></li>`).join("");
+    slider($("gal-list"), G, (g) => (g.caption || "") + (g.place || g.date ? `<small>${[g.place, g.date].filter(Boolean).join(", ")}</small>` : ""), "Conference photo");
   }
   const GP = (data.group || {}).photos || [];
-  if (GP.length) {
-    const box = $("group-photos"), track = $("gp-track"), dots = $("gp-dots");
-    box.hidden = false;
-    track.innerHTML = GP.map((g, i) => `<li aria-roledescription="slide" aria-label="${i + 1} of ${GP.length}"><figure style="margin:0">${lbBtn(g.src, g.caption || "Group photo")}${g.caption ? `<figcaption>${g.caption}</figcaption>` : ""}</figure></li>`).join("");
-    dots.innerHTML = GP.map((_, i) => `<button type="button" aria-label="Show photo ${i + 1}"></button>`).join("");
-    const single = GP.length < 2; $("gp-prev").hidden = $("gp-next").hidden = dots.hidden = single;
-    const at = () => Math.round(track.scrollLeft / track.clientWidth);
-    const go = (i) => track.scrollTo({ left: ((i + GP.length) % GP.length) * track.clientWidth });
-    const mark = () => dots.querySelectorAll("button").forEach((d, i) => d.toggleAttribute("aria-current", i === at()));
-    track.addEventListener("scroll", () => requestAnimationFrame(mark)); mark();
-    $("gp-prev").onclick = () => { go(at() - 1); hold(); }; $("gp-next").onclick = () => { go(at() + 1); hold(); };
-    dots.querySelectorAll("button").forEach((d, i) => d.onclick = () => { go(i); hold(); });
-    // gentle auto-advance; stops while hovered, focused or after the visitor takes control
-    let paused = single || matchMedia("(prefers-reduced-motion: reduce)").matches, held = false;
-    const hold = () => { held = true; };
-    box.addEventListener("mouseenter", () => { paused = true; }); box.addEventListener("mouseleave", () => { paused = single; });
-    box.addEventListener("focusin", () => { paused = true; }); box.addEventListener("touchstart", hold, { passive: true });
-    setInterval(() => { if (!paused && !held && !document.hidden && box.getBoundingClientRect().top < innerHeight) go(at() + 1); }, 5000);
-  }
+  if (GP.length) slider($("group-photos"), GP, (g) => g.caption || "", "Group photo");
   // large view with previous / next
   const lb = $("lb"); let lbAt = 0;
   const lbShow = (i) => { lbAt = (i + LB.length) % LB.length; $("lb-img").src = LB[lbAt].src; $("lb-img").alt = plain(LB[lbAt].cap); $("lb-cap").innerHTML = LB[lbAt].cap || ""; $("lb-prev").hidden = $("lb-next").hidden = LB.length < 2; };

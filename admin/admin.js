@@ -49,14 +49,16 @@
       { k: "intro", label: "Introduction", type: "textarea" },
       { k: "areas", label: "Research areas", type: "list", add: "Add an area", item: [{ k: "title", label: "Title" }, { k: "text", label: "Description", type: "textarea" }], summary: (x) => x.title },
     ] },
-    { key: "highlights", title: "Highlights", hint: "Plots from your papers with a short explanation. Shown after Research; hidden while empty.", base: "highlights", fields: [
+    { key: "highlights", title: "Highlights", hint: "One card per paper. Give a card several plots and they slide by themselves every 7 seconds, each with its own title and description. Shown after Research; hidden while empty.", base: "highlights", fields: [
       { k: "blurb", label: "Short line under the heading" },
-      { k: "items", label: "Highlights", type: "list", add: "Add a highlight", addTop: true, blank: () => ({ title: "", image: "", text: "", arxiv: "" }),
-        item: [{ k: "image", label: "Plot or figure", type: "image", max: 1600, keepPng: true, help: "PNG keeps plots sharp. Export at a good resolution from your paper." },
-          { k: "title", label: "Title", help: "One line, for example: EDMs bound CP-violating top couplings" },
-          { k: "text", label: "Brief description", type: "textarea", help: "Two or three sentences in plain words." },
-          { k: "arxiv", label: "From which paper", type: "paper" }],
-        summary: (x) => x.title || "New highlight" },
+      { k: "items", label: "Highlights (one card per paper)", type: "list", add: "Add a paper card", addTop: true, blank: () => ({ arxiv: "", slides: [{ image: "", title: "", text: "" }] }),
+        item: [{ k: "arxiv", label: "From which paper", type: "paper", help: "The link to this paper stays at the bottom of the card." },
+          { k: "slides", label: "Plots", type: "list", add: "Add a plot", blank: () => ({ image: "", title: "", text: "" }),
+            item: [{ k: "image", label: "Plot or figure", type: "image", max: 1800, keepPng: true, help: "PNG keeps plots sharp." },
+              { k: "title", label: "Title for this plot", help: "One line, for example: EDMs bound CP-violating top couplings" },
+              { k: "text", label: "Description for this plot", type: "textarea", help: "Two or three sentences in plain words. It changes together with the plot." }],
+            summary: (x) => x.title || "New plot" }],
+        summary: (x) => { const s = x.slides || []; return ((s[0] && s[0].title) || "New paper card") + (s.length > 1 ? ` <small>(${s.length} plots)</small>` : ""); } },
     ] },
     { key: "publications", title: "Publications", hint: "Newest paper first. Numbers are given automatically, so the newest paper has the highest number.", base: "publications", fields: [
       { k: "blurb", label: "Short line under the heading" },
@@ -84,10 +86,10 @@
         summary: (x) => `${plain(x.title) || "New talk"} <span style="color:var(--muted)">${x.date}</span>` },
       { k: "schools", label: "Schools and workshops", type: "list", add: "Add a school", addTop: true, item: [{ k: "title", label: "Title", type: "textarea" }, { row: [{ k: "date", label: "Date" }, { k: "place", label: "Place" }] }], summary: (x) => `${plain(x.title) || "New school"} <span style="color:var(--muted)">${x.date || ""}</span>` },
     ] },
-    { key: "gallery", title: "Gallery", hint: "Photos from conferences, schools and visits. Visitors can click to enlarge. Hidden while empty.", base: "gallery", fields: [
+    { key: "gallery", title: "Gallery", hint: "Conference and visit photos. They slide one at a time, every 5 seconds, with the caption on the photo. Visitors can click to enlarge. Hidden while empty.", base: "gallery", fields: [
       { k: "blurb", label: "Short line under the heading" },
       { k: "items", label: "Photos", type: "list", add: "Add a photo", addTop: true, blank: () => ({ src: "", caption: "", place: "", date: "" }),
-        item: [{ k: "src", label: "Photo", type: "image", max: 1800 }, { k: "caption", label: "Caption", help: "For example: Presenting at HEFT 2026" }, { row: [{ k: "place", label: "Place" }, { k: "date", label: "Date" }] }],
+        item: [{ k: "src", label: "Photo", type: "image", max: 1800 }, { k: "caption", label: "Conference name (caption)", help: "Shown on the photo. For example: XXVII DAE-BRNS HEP Symposium" }, { row: [{ k: "place", label: "Place (optional)" }, { k: "date", label: "Date (optional)" }] }],
         summary: (x) => x.caption || "Photo" },
     ] },
     { key: "education", title: "Education", base: "education", fields: [
