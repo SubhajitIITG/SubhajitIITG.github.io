@@ -3,7 +3,7 @@
     "firstName": "Subhajit",
     "lastName": "Kala",
     "lead": "PhD researcher in <b>theoretical high-energy physics</b> at IIT Guwahati, with Prof. Soumitra Nandi. I look for physics beyond the Standard Model through precision, using effective field theories.",
-    "photo": "",
+    "photo": "img/portrait.jpg",
     "cv": "https://drive.google.com/file/d/1nzfA2-oRN1DIj7pgWewVum_fR1QcdJ5J/view?usp=drive_link",
     "links": [
       {
@@ -338,7 +338,24 @@
         "url": ""
       }
     ],
-    "photos": []
+    "photos": [
+      {
+        "src": "img/group/group-1.jpg",
+        "caption": ""
+      },
+      {
+        "src": "img/group/group-2.jpg",
+        "caption": ""
+      },
+      {
+        "src": "img/group/group-3.jpg",
+        "caption": ""
+      },
+      {
+        "src": "img/group/group-4.jpg",
+        "caption": ""
+      }
+    ]
   },
   "projects": {
     "blurb": "A tool I build for my own research, and earlier projects.",
@@ -410,6 +427,31 @@
   },
   "gallery": {
     "blurb": "Conferences, schools and visits.",
-    "items": []
+    "items": [
+      {
+        "src": "img/gallery/conference-1.jpg",
+        "caption": "",
+        "place": "",
+        "date": ""
+      },
+      {
+        "src": "img/gallery/conference-2.jpg",
+        "caption": "",
+        "place": "",
+        "date": ""
+      },
+      {
+        "src": "img/gallery/conference-3.jpg",
+        "caption": "",
+        "place": "",
+        "date": ""
+      },
+      {
+        "src": "img/gallery/conference-4.jpg",
+        "caption": "",
+        "place": "",
+        "date": ""
+      }
+    ]
   }
 }
