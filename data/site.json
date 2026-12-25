@@ -438,6 +438,16 @@
             "text": "A map from the dark matter EFT operators to the observables that constrain them. Electroweak precision data, rare B decays, top FCNCs and meson mixing set individual bounds, while lepton-flavour-violating decays constrain products of couplings. Electric dipole moments and invisible decays are marked as an outlook."
           },
           {
+            "image": "img/highlights/dmeft-rge-anatomy.png",
+            "title": "Anatomy of an RGE: the Higgs current operator",
+            "text": "The running of the dark matter Higgs-current coupling C<sub>χDH</sub> has four parts: gauge mixing, where every χ–fermion current feeds it; Yukawa mixing, dominated by the top quark; its own running; and a dipole × Higgs-portal term with χ in the loop."
+          },
+          {
+            "image": "img/highlights/dmeft-rg-estimate.png",
+            "title": "How big is the mixing? A numerical estimate",
+            "text": "Running from Λ = 10 TeV down to m<sub>χ</sub> ≈ M<sub>W</sub> at one loop: gauge-only mixing is at the per-mille level, but for third-generation quarks the top Yukawa drives C<sub>χq,33</sub> and C<sub>χu,33</sub> into C<sub>χDH</sub> at about 12%."
+          },
+          {
             "image": "img/highlights/dmeft-individual.png",
             "title": "Individual bounds on dark matter couplings",
             "text": "For an 800 GeV Dirac fermion, the new-physics scale Λ probed for each coupling on its own. Meson mixing reaches beyond 10 TeV; most lepton and quark currents are bounded by electroweak precision data."
