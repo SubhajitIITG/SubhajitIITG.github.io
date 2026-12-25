@@ -59,6 +59,7 @@
   const statusOf = (p) => {
     if (p.status === "published") return p.doi ? `<a class="jr" href="https://doi.org/${att(p.doi)}">${p.journal}</a>` : `<span class="jr">${p.journal}</span>`;
     if (p.status === "accepted") return `<span class="pill acc">${p.note || "Accepted"}</span>`;
+    if (p.status === "conference") return `<span class="pill conf">${p.note || "Conference proceedings"}</span>` + (p.journal ? (p.doi ? `<a class="jr" href="https://doi.org/${att(p.doi)}">${p.journal}</a>` : `<span class="jr">${p.journal}</span>`) : "");
     return `<span class="pill pre">${p.note || "Preprint"}</span>`;
   };
   $("years").innerHTML = groups.map((g) => `<div class="year"><div class="y">${g.year}</div><ol class="papers">${g.items.map((p) => `

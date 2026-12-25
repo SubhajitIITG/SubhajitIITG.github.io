@@ -57,7 +57,7 @@
   // ---------- form schema ----------
   const POS = [["center", "Middle"], ["top", "Top"], ["bottom", "Bottom"], ["left", "Left side"], ["right", "Right side"], ["left top", "Top left"], ["right top", "Top right"], ["left bottom", "Bottom left"], ["right bottom", "Bottom right"]];
   const PAGE = [["research", "Research"], ["highlights", "Highlights"], ["publications", "Publications"], ["talks", "Talks"], ["education", "Education"], ["group", "Group"], ["projects", "Projects"], ["contact", "Contact"], ["gallery", "Gallery"]];
-  const STATUS = [["preprint", "Preprint"], ["accepted", "Accepted"], ["published", "Published in a journal"]];
+  const STATUS = [["preprint", "Preprint"], ["accepted", "Accepted"], ["published", "Published in a journal"], ["conference", "Conference proceedings"]];
   const SECTIONS = [
     { key: "profile", title: "Profile", hint: "Your name, introduction, photo and the links at the top of the page.", base: "profile", fields: [
       { row: [{ k: "firstName", label: "First name" }, { k: "lastName", label: "Last name" }] },
@@ -89,6 +89,7 @@
         summary: (x) => { const s = x.slides || []; return ((s[0] && s[0].title) || "New paper card") + (s.length > 1 ? ` <small>(${s.length} plots)</small>` : ""); } },
     ] },
     { key: "publications", title: "Publications", hint: "Newest paper first. Numbers are given automatically, so the newest paper has the highest number.", base: "publications", fields: [
+      { type: "inspire" },
       { k: "blurb", label: "Short line under the heading" },
       { k: "papers", label: "Papers", type: "list", add: "Add a paper", addTop: true, numbered: true, blank: () => ({ year: new Date().getFullYear(), title: "", authors: "", status: "preprint", note: "", journal: "", doi: "", arxiv: "", topics: [] }),
         item: [
@@ -300,6 +301,15 @@
             <li>To see the total on this page too, open GoatCounter's <b>Settings</b> and tick <b>Allow adding visitor counts on your website</b>.</li>
             <li>Type the same code in the box below and press <b>Publish</b>.</li></ol>`;
       if (code) fetch(`https://${encodeURIComponent(code)}.goatcounter.com/counter/TOTAL.json`).then((r) => r.ok ? r.json() : Promise.reject()).then((j) => { wrap.querySelector("#gc-total").innerHTML = `<b style="font:400 2rem var(--serif);color:var(--ink)">${esc(j.count)}</b> visits so far`; }).catch(() => { wrap.querySelector("#gc-total").textContent = "To show the total here, tick “Allow adding visitor counts on your website” in GoatCounter's settings."; });
+    } else if (type === "inspire") {
+      wrap.className = "card";
+      const on = data.inspireSync !== false;
+      wrap.innerHTML = `<span class="lab">Automatic updates from INSPIRE</span>
+        <div class="checks" style="margin-bottom:.6rem"><label><input type="checkbox"${on ? " checked" : ""}> Check INSPIRE every day and update this list</label></div>
+        <p class="hint" style="margin:0 0 .6rem">New papers are added at the top. A preprint becomes <b>Published</b> once INSPIRE has its journal reference. Your titles, topics and highlights are never changed, and an <b>Accepted</b> label stays until the journal reference appears. Each update shows in History.</p>
+        <p class="hint"><a href="https://github.com/${REPO}/actions/workflows/inspire-sync.yml" target="_blank" rel="noopener">See recent checks, or run one now</a></p>`;
+      const c = wrap.querySelector("input");
+      c.onchange = () => { if (c.checked) delete data.inspireSync; else data.inspireSync = false; changed(); };
     } else if (type === "hide") {
       wrap.innerHTML = `<span class="lab">${f.label}</span><div class="checks"></div><small>Unticked sections disappear from the page and its top menu.</small>`;
       const box = wrap.querySelector(".checks");
@@ -461,7 +471,20 @@
       const idx = await gh(`/repos/${REPO}/contents/index.html?ref=${ref.object.sha}`);
       const html = b64ToText(idx.content), theme = out.theme || "wine";
       const html2 = html.replace(/<html lang="en"[^>]*>/, theme === "wine" ? '<html lang="en">' : `<html lang="en" data-theme="${theme}">`);
-      if (html2 !== html) tree.push({ path: "index.html", mode: "100644", type: "blob", content: html2 });
+      // search-engine details and the browser colour follow the published data
+      const NIGHT = { wine: "#4a1023", olive: "#2f3a1c", navy: "#0b1636", teal: "#0f3a3c", charcoal: "#262422", slate: "#2a3442" };
+      const P = out.profile || {}, edu = (out.education || {}).items || [];
+      const person = { "@context": "https://schema.org", "@type": "Person", name: [P.firstName, P.lastName].filter(Boolean).join(" "), url: SITE,
+        jobTitle: "PhD researcher in theoretical high-energy physics",
+        affiliation: { "@type": "CollegeOrUniversity", name: (edu[0] && edu[0].place) || "Indian Institute of Technology Guwahati" },
+        alumniOf: edu.slice(1).filter((e) => e.place && !/visit/i.test(e.degree || "")).map((e) => ({ "@type": "CollegeOrUniversity", name: e.place })),
+        knowsAbout: ((out.research || {}).areas || []).map((x) => x.title).filter(Boolean),
+        sameAs: (P.links || []).map((l) => l.url).filter((u) => /^https?:/.test(u || "") && !/\.pdf$/i.test(u)) };
+      if (P.photo) person.image = SITE + P.photo.split("?")[0];
+      const html3 = html2.replace(/<script type="application\/ld\+json" id="ld">[\s\S]*?<\/script>/, () => `<script type="application/ld+json" id="ld">${JSON.stringify(person).replace(/</g, "\\u003c")}</script>`)
+        .replace(/<meta name="theme-color" content="[^"]*">/, `<meta name="theme-color" content="${NIGHT[theme] || NIGHT.wine}">`);
+      if (html3 !== html) tree.push({ path: "index.html", mode: "100644", type: "blob", content: html3 });
+      tree.push({ path: "sitemap.xml", mode: "100644", type: "blob", content: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}</loc><lastmod>${d.toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n` });
       btn.textContent = "Publishing…";
       const t = await gh(`/repos/${REPO}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: head.tree.sha, tree }) });
       const c = await gh(`/repos/${REPO}/git/commits`, { method: "POST", body: JSON.stringify({ message: "Update website from the admin panel", tree: t.sha, parents: [ref.object.sha] }) });

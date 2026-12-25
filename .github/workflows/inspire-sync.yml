@@ -1,0 +1,42 @@
+# Checks INSPIRE-HEP once a day and updates the Publications list on the website.
+# The rules are in tools/inspire_sync.py. Switch it off in the admin panel (Publications).
+name: Update papers from INSPIRE
+
+on:
+  schedule:
+    - cron: "17 2 * * *"   # every day at 02:17 UTC (07:47 in India)
+  workflow_dispatch:        # "Run workflow" button on GitHub
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: inspire-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare with INSPIRE
+        run: python3 tools/inspire_sync.py
+
+      - name: Publish changes
+        id: push
+        run: |
+          if git diff --quiet; then echo "Nothing new on INSPIRE."; exit 0; fi
+          git config user.name "INSPIRE sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update papers from INSPIRE"
+          git push
+          echo "pushed=yes" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild the website
+        if: steps.push.outputs.pushed == 'yes'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
