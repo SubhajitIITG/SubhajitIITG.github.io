@@ -4,7 +4,7 @@
     "lastName": "Kala",
     "lead": "PhD researcher in <b>theoretical high-energy physics</b> at IIT Guwahati, with Prof. Soumitra Nandi. I look for physics beyond the Standard Model through precision, using effective field theories.",
     "photo": "img/portrait.jpg",
-    "cv": "https://drive.google.com/file/d/1nzfA2-oRN1DIj7pgWewVum_fR1QcdJ5J/view?usp=drive_link",
+    "cv": "files/Subhajit_Kala_CV.pdf?v=my2xctqc",
     "links": [
       {
         "label": "INSPIRE-HEP",
@@ -416,7 +416,7 @@
   "analytics": {
     "goatcounter": ""
   },
-  "publishedAt": 1798196612118,
+  "publishedAt": 1798199177513,
   "highlights": {
     "blurb": "Key results from my papers, in pictures.",
     "items": [
