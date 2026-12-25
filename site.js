@@ -89,7 +89,7 @@
       const p = papers.find((x) => x.arxiv && x.arxiv === h.arxiv);
       const S = (h.slides && h.slides.length ? h.slides : [{ image: h.image, title: h.title, text: h.text }]).filter((x) => x.image || x.title);
       const many = S.length > 1;
-      return `<li class="hl-card"><div class="hl-stage"><div class="hl-track">${S.map((x) => `<div class="hl-slide">${x.image ? lbBtn(x.image, x.title, "pic", x.text) : ""}</div>`).join("")}</div></div>
+      return `<li class="hl-card"><div class="hl-stage"><div class="hl-track">${S.map((x) => `<div class="hl-slide">${x.image ? lbBtn(x.image, x.title, "pic", x.text) : ""}</div>`).join("")}</div>${many ? `<button type="button" class="nav prev" aria-label="Previous plot">‹</button><button type="button" class="nav next" aria-label="Next plot">›</button>` : ""}</div>
         <div class="tx"><div class="hl-caps" aria-live="polite">${S.map((x, i) => `<div class="cap"${i ? ' aria-hidden="true"' : ""}><h3>${x.title || ""}</h3><p>${x.text || ""}</p></div>`).join("")}</div>
         ${many ? `<div class="dots">${S.map((_, i) => `<button type="button" aria-label="Show plot ${i + 1}"></button>`).join("")}</div>` : ""}
         ${p ? `<a class="from" href="#publications" data-paper="${p.n}">From paper [${p.n}]: ${plain(p.title).slice(0, 70)}${plain(p.title).length > 70 ? "…" : ""}</a>` : ""}</div></li>`;
@@ -110,7 +110,8 @@
         dots.forEach((d, j) => d.toggleAttribute("aria-current", j === at));
       };
       go(0);
-      dots.forEach((d, j) => d.onclick = () => { go(j); held = Date.now(); });  // after a click, wait a full interval before moving on
+      dots.forEach((d, j) => d.onclick = () => { go(j); held = Date.now(); });
+      if (caps.length > 1) { card.querySelector(".nav.prev").onclick = () => { go(at - 1); held = Date.now(); }; card.querySelector(".nav.next").onclick = () => { go(at + 1); held = Date.now(); }; }  // after a click, wait a full interval before moving on
       if (caps.length > 1 && !still) setTimeout(() => setInterval(() => { if (idle(card) && Date.now() - held >= plotMs) go(at + 1); }, plotMs), (k % 3) * 1500);
     });
     // the row of cards: newest first, moves one card along, then back to the start
@@ -118,7 +119,12 @@
     let first = 0;
     const perView = () => Math.max(1, Math.round(row.clientWidth / row.children[0].getBoundingClientRect().width));
     const pages = $("hl-pages");
-    const marks = () => { const m = Math.max(1, n - perView() + 1); if (pages.children.length !== m) { pages.innerHTML = Array.from({ length: m }, (_, i) => `<button type="button" aria-label="Show highlight ${i + 1}"></button>`).join(""); [...pages.children].forEach((d, i) => d.onclick = () => { first = i; place(); held = Date.now(); }); } pages.hidden = m < 2; [...pages.children].forEach((d, i) => d.toggleAttribute("aria-current", i === first)); };
+    const marks = () => { const m = Math.max(1, n - perView() + 1); if (pages.querySelectorAll(".pg").length !== m) { pages.innerHTML = `<button type="button" class="step" aria-label="Previous highlights">‹</button>` + Array.from({ length: m }, (_, i) => `<button type="button" class="pg" aria-label="Show highlight ${i + 1}"></button>`).join("") + `<button type="button" class="step" aria-label="Next highlights">›</button>`;
+      const pg = [...pages.querySelectorAll(".pg")], st = pages.querySelectorAll(".step");
+      pg.forEach((d, i) => d.onclick = () => { first = i; place(); held = Date.now(); });
+      st[0].onclick = () => { first = first > 0 ? first - 1 : m - 1; place(); held = Date.now(); };
+      st[1].onclick = () => { first = first < m - 1 ? first + 1 : 0; place(); held = Date.now(); }; }
+      pages.hidden = m < 2; [...pages.querySelectorAll(".pg")].forEach((d, i) => d.toggleAttribute("aria-current", i === first)); };
     let held = 0;
     const place = () => { marks(); const c = row.children[first]; row.style.transform = c ? `translateX(-${c.offsetLeft - row.children[0].offsetLeft}px)` : ""; };
     addEventListener("resize", () => { first = Math.min(first, Math.max(0, n - perView())); place(); });
