@@ -149,7 +149,7 @@
     ] },
     { key: "layout", group: "site", title: "Sections", hint: "Switch parts of the page off without deleting anything. Highlights and Gallery also hide by themselves while they're empty.", base: null, fields: [{ k: "hide", label: "Show these sections on the page", type: "hide" }] },
     { key: "appearance", group: "site", title: "Colours and fonts", hint: "What every visitor sees. Choose, then press Publish.", base: null, fields: [{ k: "theme", label: "Colour scheme", type: "theme" }, { k: "font", label: "Typefaces", type: "font" }] },
-    { key: "visitors", group: "site", title: "Visitors", hint: "Count visits with GoatCounter: free, no cookies and no cookie banner needed.", base: "analytics", fields: [{ type: "visitors" }, { k: "goatcounter", label: "GoatCounter code", help: "The name you chose at goatcounter.com, for example subhajitkala" }] },
+    { key: "visitors", group: "site", title: "Visitors", hint: "Count visits with GoatCounter: free, no cookies and no cookie banner needed.", base: "analytics", fields: [{ type: "visitors" }, { k: "goatcounter", label: "GoatCounter code", type: "gccode", help: "The short name shown as Code in GoatCounter's settings, for example subhajitkala. Not an API key: those are secret and must never go on the website." }] },
     { key: "history", group: "site", title: "History", hint: "Every time the website was published. Load an earlier version to look at it or bring it back; nothing changes on the live site until you press Publish.", base: null, fields: [{ type: "history" }] },
   ];
   // how many entries each section holds, shown in the side menu
@@ -301,6 +301,16 @@
             <li>To see the total on this page too, open GoatCounter's <b>Settings</b> and tick <b>Allow adding visitor counts on your website</b>.</li>
             <li>Type the same code in the box below and press <b>Publish</b>.</li></ol>`;
       if (code) fetch(`https://${encodeURIComponent(code)}.goatcounter.com/counter/TOTAL.json`).then((r) => r.ok ? r.json() : Promise.reject()).then((j) => { wrap.querySelector("#gc-total").innerHTML = `<b style="font:400 2rem var(--serif);color:var(--ink)">${esc(j.count)}</b> visits so far`; }).catch(() => { wrap.querySelector("#gc-total").textContent = "To show the total here, tick “Allow adding visitor counts on your website” in GoatCounter's settings."; });
+    } else if (type === "gccode") {
+      wrap.innerHTML = `<label for="${id}">${f.label}</label><input id="${id}" type="text" autocomplete="off" spellcheck="false">${help}<p class="hint" style="color:var(--bad);margin:.4rem 0 0" hidden></p>`;
+      const inp = wrap.querySelector("input"), warn = wrap.querySelector("p"); inp.value = obj[f.k] ?? "";
+      inp.oninput = () => {
+        let v = inp.value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "");
+        const looksLikeKey = v.length > 24 && /\d/.test(v) && /[a-z]/.test(v);
+        warn.hidden = !looksLikeKey && /^[a-z0-9-]*$/.test(v);
+        warn.textContent = looksLikeKey ? "This looks like a secret API key, not the site code. Use the short name from the Code box in GoatCounter's settings." : "Use only letters, numbers and dashes.";
+        if (warn.hidden) { obj[f.k] = v; changed(); }
+      };
     } else if (type === "inspire") {
       wrap.className = "card";
       const on = data.inspireSync !== false;
