@@ -443,15 +443,15 @@
         "arxiv": "2608.27183"
       },
       {
-        "title": "Correlated dipole couplings in top-quark FCNCs",
-        "image": "img/highlights/top-fcnc.png",
-        "text": "A global fit finds strong correlations between the dipole couplings that drive rare top decays t → u γ and t → c γ (or Z). The narrow ellipses show which combinations of couplings the data actually pin down.",
+        "title": "Top-quark FCNCs: new physics pushed beyond 30 TeV",
+        "image": "img/highlights/top-fcnc-scale.png",
+        "text": "The new-physics scale Λ = 1/√|C| reached at 95% CL for each top-quark coupling. For the FCNC current operators, the global fit (blue) reaches 30–45 TeV, against about 2 TeV from LHC direct searches alone (hatched).",
         "arxiv": "2602.10201"
       },
       {
-        "title": "Low-energy data constrain the anomalous Wtb vertex",
-        "image": "img/highlights/wtb.png",
-        "text": "Combining B-physics and electroweak precision observables gives joint constraints on the SMEFT couplings behind the Wtb vertex. Dark and light ellipses are the 1σ and 2σ allowed regions at the electroweak scale.",
+        "title": "Global fit vs LHC: bounds on the Wtb couplings",
+        "image": "img/highlights/wtb-bounds.png",
+        "text": "95% CL ranges of the SMEFT couplings from our global fit (blue, black line = best fit) compared with LHC direct searches alone (hatched). For the charged-current Wtb couplings C_dW and C_Hud, low-energy and electroweak data are far tighter than the LHC alone.",
         "arxiv": "2505.07926"
       }
     ]
