@@ -345,4 +345,8 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) navLinks.forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-35% 0px -60% 0px" });
   document.querySelectorAll("main section").forEach((s) => io.observe(s));
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
-})();
+})().catch((err) => {
+  // if anything fails part-way, say so instead of leaving a half-built page
+  console.error(err);
+  const n = document.getElementById("load-fail"); if (n) n.hidden = false;
+});

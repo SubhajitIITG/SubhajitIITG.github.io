@@ -275,6 +275,10 @@ footer a { color: var(--night-sub); }
 .photos figure { margin: 0; }
 .photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block; border: 1px solid var(--rule); }
 .photos figcaption { font-size: .85rem; color: var(--muted); margin-top: .35rem; }
+.load-fail { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 40; display: flex; gap: .8rem; align-items: center; background: var(--night); color: var(--night-ink); border: 1px solid var(--night-rule); border-radius: 14px; padding: .7rem 1rem; box-shadow: 0 16px 40px -14px rgba(0,0,0,.5); max-width: 92vw; }
+.load-fail { width: max-content; }
+@media (max-width: 560px) { .load-fail { left: 1rem; right: 1rem; width: auto; transform: none; justify-content: space-between; } }
+.load-fail button { white-space: nowrap; font: inherit; font-weight: 600; background: var(--glow); color: var(--night); border: 0; border-radius: 99px; padding: .35rem .9rem; cursor: pointer; }
 .draft-note { position: fixed; left: 1rem; bottom: 1rem; z-index: 20; background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber); border-radius: 99px; padding: .4rem .9rem; font-size: .85rem; font-weight: 600; }
 
 /* research highlights */
@@ -459,7 +463,8 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 </nav>
 <dialog class="lb" id="lb" aria-label="Photo"><img id="lb-img" alt=""><div class="cap" id="lb-cap"></div><button class="ctl prev" id="lb-prev" aria-label="Previous">‹</button><button class="ctl next" id="lb-next" aria-label="Next">›</button><button class="ctl close" id="lb-close" aria-label="Close">×</button></dialog>
 <div class="draft-note" id="draft-note" hidden>Preview of unpublished changes</div>
+<div class="load-fail" id="load-fail" role="alert" hidden>Part of this page didn't load. <button type="button" onclick="location.replace(location.pathname + '?fresh=' + Date.now() + location.hash)">Reload the page</button></div>
 
-<script src="site.js"></script>
+<script src="site.js?v=d4a7791697"></script>
 </body>
 </html>
