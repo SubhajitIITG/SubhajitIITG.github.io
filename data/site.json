@@ -402,7 +402,7 @@
   "analytics": {
     "goatcounter": ""
   },
-  "publishedAt": 1798193680859,
+  "publishedAt": 1798196612118,
   "highlights": {
     "blurb": "Key results from my papers, in pictures.",
     "items": [
@@ -534,26 +534,26 @@
       },
       {
         "src": "img/gallery/conference-1.jpg",
-        "caption": "Conference 1",
-        "place": "",
+        "caption": "Flavour Week",
+        "place": "IIT Gandhinagar",
         "date": ""
       },
       {
         "src": "img/gallery/conference-2.jpg",
-        "caption": "Conference 2",
-        "place": "",
+        "caption": "SATPP 2026",
+        "place": "ICTS, Bengaluru",
         "date": ""
       },
       {
         "src": "img/gallery/conference-3.jpg",
-        "caption": "Conference 3",
-        "place": "",
+        "caption": "SATPP 2026",
+        "place": "ICTS, Bengaluru",
         "date": ""
       },
       {
         "src": "img/gallery/conference-4.jpg",
-        "caption": "Conference 4",
-        "place": "",
+        "caption": "Scalar From All the Angles",
+        "place": "Cern, Geneva",
         "date": ""
       }
     ]
