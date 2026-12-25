@@ -1,7 +1,7 @@
 const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/";
 const KX_SRI = { css: "sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+", js: "sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg", auto: "sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" };
 let kxLoad;
-// LaTeX between $…$ (or $$…$$ on its own line); KaTeX is fetched only when some text uses it
+// LaTeX between $…$ or $$…$$ (both inline); KaTeX is fetched only when some text uses it
 function loadKatex() {
   if (kxLoad) return kxLoad;
   const add = (tag, attrs) => new Promise((ok, no) => { const e = Object.assign(document.createElement(tag), attrs, { crossOrigin: "anonymous", onload: ok, onerror: no }); document.head.append(e); });
@@ -211,7 +211,7 @@ function loadKatex() {
     } else if (type === "textarea") {
       wrap.innerHTML = `<label for="${id}">${f.label}</label><textarea id="${id}" rows="3"></textarea>${help}<div class="tex-prev" hidden></div>`;
       const ta = wrap.querySelector("textarea"), pv = wrap.querySelector(".tex-prev"); ta.value = obj[f.k] ?? "";
-      const preview = () => { const on = /\$[^$\n]+\$/.test(ta.value); pv.hidden = !on; if (!on) return; pv.innerHTML = `<span>Preview</span> ${ta.value}`; loadKatex().then(() => window.renderMathInElement(pv, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false })).catch(() => {}); };
+      const preview = () => { const on = /\$[^$\n]+\$/.test(ta.value); pv.hidden = !on; if (!on) return; pv.innerHTML = `<span>Preview</span> ${ta.value}`; loadKatex().then(() => window.renderMathInElement(pv, { delimiters: [{ left: "$$", right: "$$", display: false }, { left: "$", right: "$", display: false }, { left: "\\[", right: "\\]", display: true }], throwOnError: false })).catch(() => {}); };
       ta.oninput = () => { obj[f.k] = ta.value; changed(); refreshSummary(wrap); clearTimeout(ta._t); ta._t = setTimeout(preview, 250); };
       preview();
     } else if (type === "lines") {

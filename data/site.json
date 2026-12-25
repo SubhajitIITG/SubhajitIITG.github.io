@@ -419,22 +419,22 @@
           {
             "image": "img/highlights/dmeft-rge-anatomy.png",
             "title": "Anatomy of an RGE: the Higgs current operator",
-            "text": "The running of the dark matter Higgs-current coupling $C_{\\chi DH}$ has four parts: gauge mixing, where every χ–fermion current feeds it; Yukawa mixing, dominated by the top quark; its own running; and a dipole × Higgs-portal term with χ in the loop."
+            "text": "The running of the dark matter Higgs-current coupling $C_{\\chi DH}$ has four parts: gauge mixing, where every $\\chi$–fermion current feeds it; Yukawa mixing, dominated by the top quark; its own running; and a dipole × Higgs-portal term with $\\chi$ in the loop."
           },
           {
             "image": "img/highlights/dmeft-rg-estimate.png",
             "title": "How big is the mixing? A numerical estimate",
-            "text": "Running from Λ = 10 TeV down to $m_\\chi$ ≈ $M_W$ at one loop: gauge-only mixing is at the per-mille level, but for third-generation quarks the top Yukawa drives $C_{\\chi q,33}$ and $C_{\\chi u,33}$ into $C_{\\chi DH}$ at about 12%."
+            "text": "Running from $\\Lambda = 10$ TeV down to $m_\\chi \\approx M_W$ at one loop: gauge-only mixing is at the per-mille level, but for third-generation quarks the top Yukawa drives $C_{\\chi q,33}$ and $C_{\\chi u,33}$ into $C_{\\chi DH}$ at about 12%."
           },
           {
             "image": "img/highlights/dmeft-individual.png",
             "title": "Individual bounds on dark matter couplings",
-            "text": "For an 800 GeV Dirac fermion, the new-physics scale Λ probed for each coupling on its own. Meson mixing reaches beyond 10 TeV; most lepton and quark currents are bounded by electroweak precision data."
+            "text": "For an 800 GeV Dirac fermion, the new-physics scale $\\Lambda$ probed for each coupling on its own. Meson mixing reaches beyond 10 TeV; most lepton and quark currents are bounded by electroweak precision data."
           },
           {
             "image": "img/highlights/dmeft-derived.png",
             "title": "Bounds derived from products of couplings",
-            "text": "Flavour-violating processes constrain products of dark matter couplings. Muon lepton-flavour violation reaches about 30 TeV, and τ hadronic decays and Higgs LFV probe a few TeV."
+            "text": "Flavour-violating processes constrain products of dark matter couplings. Muon lepton-flavour violation reaches about 30 TeV, and $\\tau$ hadronic decays and Higgs LFV probe a few TeV."
           }
         ]
       },
@@ -444,22 +444,22 @@
           {
             "image": "img/highlights/fccee-scale.png?v=2",
             "title": "What the FCC-ee could see in flavour-changing Z and photon couplings",
-            "text": "Lower limits on the new-physics scale for flavour-violating operators at the four FCC-ee stages. For Higgs-current operators the Z-pole run probes Λ ∼ 15 TeV in τμ/τe and ∼ 10 TeV in bs/bd transitions; loop-suppressed dipole operators reach Λ ∼ 0.2–1 TeV."
+            "text": "Lower limits on the new-physics scale for flavour-violating operators at the four FCC-ee stages. For Higgs-current operators the Z-pole run probes $\\Lambda \\sim 15$ TeV in $\\tau\\mu/\\tau e$ and $\\sim 10$ TeV in $bs/bd$ transitions; loop-suppressed dipole operators reach $\\Lambda \\sim 0.2$–$1$ TeV."
           },
           {
             "image": "img/highlights/fccee-sensitivity.png?v=2",
             "title": "Projected FCC-ee sensitivity to flavour-violating couplings",
-            "text": "Projected 95% CL sensitivities on flavour-violating SMEFT couplings in the lepton, down-quark and up-quark sectors, comparing the four FCC-ee energy stages with today's strongest flavour bounds, for 3→1 (top) and 3→2 (bottom) transitions."
+            "text": "Projected 95% CL sensitivities on flavour-violating SMEFT couplings in the lepton, down-quark and up-quark sectors, comparing the four FCC-ee energy stages with today's strongest flavour bounds, for $3\\to 1$ (top) and $3\\to 2$ (bottom) transitions."
           },
           {
             "image": "img/highlights/fccee-contours.png?v=2",
-            "title": "Sensitivity contours for τμ and τe production",
-            "text": "Projected 95% CL contours for pairs of couplings from e⁺e⁻ → τμ/τe at each FCC-ee stage, together with the one-dimensional χ² profiles; the dashed line marks the 95% CL threshold."
+            "title": "Sensitivity contours for $\\tau\\mu$ and $\\tau e$ production",
+            "text": "Projected 95% CL contours for pairs of couplings from $e^+e^- \\to \\tau\\mu/\\tau e$ at each FCC-ee stage, together with the one-dimensional $\\chi^2$ profiles; the dashed line marks the 95% CL threshold."
           },
           {
             "image": "img/highlights/fccee-systematics.png?v=2",
             "title": "How robust are the projections?",
-            "text": "The same sensitivities with background systematic uncertainties of 0.1%, 0.5% and 1% added (lighter shades). At the Z pole, where backgrounds are largest, even 0.1% weakens the τμ/τe bounds by about a factor of 3; at the higher-energy stages the effect is much smaller."
+            "text": "The same sensitivities with background systematic uncertainties of 0.1%, 0.5% and 1% added (lighter shades). At the Z pole, where backgrounds are largest, even 0.1% weakens the $\\tau\\mu/\\tau e$ bounds by about a factor of 3; at the higher-energy stages the effect is much smaller."
           }
         ]
       },
@@ -469,12 +469,12 @@
           {
             "image": "img/highlights/top-fcnc-scale.png",
             "title": "Top-quark FCNCs: new physics pushed beyond 30 TeV",
-            "text": "The new-physics scale Λ = 1/√|C| reached at 95% CL for each top-quark coupling. For the FCNC current operators, the global fit (blue) reaches 30–45 TeV, against about 2 TeV from LHC direct searches alone (hatched)."
+            "text": "The new-physics scale $\\Lambda = 1/\\sqrt{|C|}$ reached at 95% CL for each top-quark coupling. For the FCNC current operators, the global fit (blue) reaches 30–45 TeV, against about 2 TeV from LHC direct searches alone (hatched)."
           },
           {
             "image": "img/highlights/top-fcnc-corr.png",
             "title": "Correlated dipole couplings in top-quark FCNCs",
-            "text": "The global fit finds strong correlations between the dipole couplings behind rare top decays t → uγ and t → cγ (or Z). The narrow ellipses show which combinations the data pin down."
+            "text": "The global fit finds strong correlations between the dipole couplings behind rare top decays $t \\to u\\gamma$ and $t \\to c\\gamma$ (or Z). The narrow ellipses show which combinations the data pin down."
           }
         ]
       },
@@ -484,12 +484,12 @@
           {
             "image": "img/highlights/wtb-bounds.png",
             "title": "Global fit vs LHC: bounds on the Wtb couplings",
-            "text": "95% CL ranges of the SMEFT couplings from our global fit (blue, black line = best fit) compared with LHC direct searches alone (hatched). For the charged-current Wtb couplings C_dW and C_Hud, low-energy and electroweak data are far tighter than the LHC alone."
+            "text": "95% CL ranges of the SMEFT couplings from our global fit (blue, black line = best fit) compared with LHC direct searches alone (hatched). For the charged-current $Wtb$ couplings $C_{dW}$ and $C_{Hud}$, low-energy and electroweak data are far tighter than the LHC alone."
           },
           {
             "image": "img/highlights/wtb-corr.png",
             "title": "Correlations among the Wtb couplings",
-            "text": "Joint constraints on the SMEFT couplings behind the Wtb vertex from B-physics and electroweak precision data. Dark and light ellipses are the 1σ and 2σ regions at the electroweak scale."
+            "text": "Joint constraints on the SMEFT couplings behind the $Wtb$ vertex from B-physics and electroweak precision data. Dark and light ellipses are the $1\\sigma$ and $2\\sigma$ regions at the electroweak scale."
           }
         ]
       }

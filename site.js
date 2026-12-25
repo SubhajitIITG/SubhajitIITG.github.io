@@ -1,7 +1,7 @@
 const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/";
 const KX_SRI = { css: "sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+", js: "sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg", auto: "sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" };
 let kxLoad;
-// LaTeX between $…$ (or $$…$$ on its own line); KaTeX is fetched only when some text uses it
+// LaTeX between $…$ or $$…$$ (both inline, inside the sentence); \[…\] for an equation on its own line; KaTeX is fetched only when some text uses it
 function loadKatex() {
   if (kxLoad) return kxLoad;
   const add = (tag, attrs) => new Promise((ok, no) => { const e = Object.assign(document.createElement(tag), attrs, { crossOrigin: "anonymous", onload: ok, onerror: no }); document.head.append(e); });
@@ -10,9 +10,18 @@ function loadKatex() {
     .then(() => add("script", { src: KATEX + "contrib/auto-render.min.js", integrity: KX_SRI.auto }));
   return kxLoad;
 }
-const KX_OPTS = { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }], ignoredClasses: ["map", "no-tex"], throwOnError: false };
-const hasTex = (s) => /\$[^$\n]+\$|\\\(/.test(s || "");
-function typeset(el) { if (!el || !hasTex(el.textContent)) return; loadKatex().then(() => window.renderMathInElement(el, KX_OPTS)).catch(() => {}); }
+const KX_OPTS = { delimiters: [{ left: "$$", right: "$$", display: false }, { left: "$", right: "$", display: false }, { left: "\\(", right: "\\)", display: false }, { left: "\\[", right: "\\]", display: true }], ignoredClasses: ["map", "no-tex"], throwOnError: false };
+const hasTex = (s) => /\$[^$\n]+\$|\\\(|\\\[/.test(s || "");
+let texObs; const texDone = new WeakMap();
+function typeset(el) {
+  if (!el || !hasTex(el.textContent) || texDone.get(el) === el.textContent) return;
+  loadKatex().then(() => {
+    if (!el.isConnected) return;
+    window.renderMathInElement(el, KX_OPTS);
+    texDone.set(el, el.textContent); // a formula left half-written (unmatched $) is not retried forever
+    if (texObs) texObs.takeRecords(); // our own changes are not new content
+  }).catch(() => {});
+}
 
 // Builds the whole page from data/site.json (edited in /admin/).
 (async () => {
@@ -97,7 +106,7 @@ function typeset(el) { if (!el || !hasTex(el.textContent)) return; loadKatex().t
   const lbBtn = (src, cap, cls, desc) => { LB.push({ src, cap, desc, g: lbGroup }); return `<button type="button" class="${cls || ""}" data-lb="${LB.length - 1}" aria-label="Enlarge: ${att(words(cap))}"><img src="${att(src)}" alt="${att(words(cap))}" loading="lazy"></button>`; };
   const plain = (h) => String(h ?? "").replace(/<[^>]+>/g, "");
   // shorten without cutting a $…$ formula in half
-  const short = (h, n) => { const t = plain(h); if (t.length <= n) return t; let c = t.slice(0, n); if ((c.match(/\$/g) || []).length % 2) c = c.slice(0, c.lastIndexOf("$")); return c.trimEnd() + "…"; };
+  const short = (h, n) => { const t = plain(h); if (t.length <= n) return t; let c = t.slice(0, n); const re = /\$\$[^$]+\$\$|\$[^$]+\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g; let end = 0; while (re.exec(c)) end = re.lastIndex; const rest = c.slice(end).search(/\$|\\[[(]/); if (rest >= 0) c = c.slice(0, end + rest); return c.trimEnd() + "…"; };
   // words for alt text and tooltips: $Z/\gamma$ becomes Z/γ
   const GK = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", theta: "θ", lambda: "λ", mu: "μ", nu: "ν", pi: "π", sigma: "σ", tau: "τ", phi: "φ", chi: "χ", psi: "ψ", omega: "ω", Lambda: "Λ", Gamma: "Γ", Delta: "Δ", ell: "ℓ" };
   const words = (h) => plain(h).replace(/\$([^$]*)\$/g, (m, x) => x.replace(/\\([A-Za-z]+)\s?/g, (m2, w) => GK[w] || w).replace(/[{}^_]/g, ""));
@@ -380,7 +389,8 @@ function typeset(el) { if (!el || !hasTex(el.textContent)) return; loadKatex().t
   }
   // maths: typeset the page now, and anything that changes later (sliders, enlarged view)
   typeset(document.body);
-  new MutationObserver((ms) => { const els = new Set(); ms.forEach((m) => { const t = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (t && !t.closest(".katex")) els.add(t); }); els.forEach(typeset); }).observe(document.body, { subtree: true, childList: true, characterData: true });
+  texObs = new MutationObserver((ms) => { const els = new Set(); ms.forEach((m) => { const t = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (t && !t.closest(".katex")) els.add(t); }); els.forEach(typeset); });
+  texObs.observe(document.body, { subtree: true, childList: true, characterData: true });
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 })().catch((err) => {
   // if anything fails part-way, say so instead of leaving a half-built page
