@@ -12,8 +12,9 @@
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const plain = (s) => String(s ?? "").replace(/<[^>]+>/g, "");
   let msgTimer;
-  function say(text, kind = "", ms = 4000) {
+  function say(text, kind = "", ms = 4000, action) {
     const m = $("msg"); m.textContent = text; m.className = "msg " + kind; m.hidden = false;
+    if (action) { const b = document.createElement("button"); b.type = "button"; b.textContent = action.label; b.onclick = () => { m.hidden = true; action.fn(); }; m.append(b); }
     clearTimeout(msgTimer); if (ms) msgTimer = setTimeout(() => { m.hidden = true; }, ms);
   }
   async function gh(path, opts = {}) {
@@ -23,23 +24,46 @@
   }
   const b64ToText = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
   function setState() {
-    $("state").textContent = dirty ? "Unpublished changes (saved on this device)" : "Everything is published";
+    const st = $("state"); st.hidden = false; st.dataset.s = dirty ? "draft" : "live";
+    st.querySelector("span").textContent = dirty ? "Unpublished changes, saved on this device" : "Everything is published";
     $("publish").disabled = !dirty;
   }
   let saveTimer;
   function changed() {
     dirty = true; setState();
+    document.querySelectorAll("#side a").forEach((a) => { const k = a.getAttribute("href").slice(1), sm = a.querySelector("small"); if (sm && COUNT[k]) sm.textContent = COUNT[k](data) ?? 0; });
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); localStorage.setItem(BASE_KEY, loadedSha || ""); } catch (e) { say("This device is out of storage for drafts. Publish soon.", "bad"); } }, 300);
   }
 
+  // ---------- the admin uses the same colours and typefaces as the site ----------
+  const FONTS = {
+    garamond: ["EB+Garamond:ital,wght@0,400;0,500;1,400", "Source+Sans+3:wght@400;500;600", '"EB Garamond"', '"Source Sans 3"'],
+    fraunces: ["Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400", "Figtree:wght@400;500;600", '"Fraunces"', '"Figtree"'],
+    cormorant: ["Cormorant:ital,wght@0,400;0,500;1,400", "Mulish:wght@400;500;600", '"Cormorant"', '"Mulish"'],
+  };
+  function applyLook() {
+    const root = document.documentElement, t = data.theme || "wine";
+    if (t === "wine") delete root.dataset.theme; else root.dataset.theme = t;
+    const F = FONTS[data.font];
+    if (F) {
+      let l = $("font-link"); if (!l) { l = document.createElement("link"); l.id = "font-link"; l.rel = "stylesheet"; document.head.append(l); }
+      l.href = `https://fonts.googleapis.com/css2?family=${F[0]}&family=${F[1]}&display=swap`;
+      root.style.setProperty("--serif", `${F[2]}, Georgia, serif`); root.style.setProperty("--sans", `${F[3]}, -apple-system, "Segoe UI", sans-serif`);
+    } else { root.style.removeProperty("--serif"); root.style.removeProperty("--sans"); }
+    const p = data.profile || {}; $("who").textContent = [p.firstName, p.lastName].filter(Boolean).join(" ") || "Website";
+  }
+
   // ---------- form schema ----------
+  const POS = [["center", "Middle"], ["top", "Top"], ["bottom", "Bottom"], ["left", "Left side"], ["right", "Right side"], ["left top", "Top left"], ["right top", "Top right"], ["left bottom", "Bottom left"], ["right bottom", "Bottom right"]];
+  const PAGE = [["research", "Research"], ["highlights", "Highlights"], ["publications", "Publications"], ["talks", "Talks"], ["education", "Education"], ["group", "Group"], ["projects", "Projects"], ["contact", "Contact"], ["gallery", "Gallery"]];
   const STATUS = [["preprint", "Preprint"], ["accepted", "Accepted"], ["published", "Published in a journal"]];
   const SECTIONS = [
     { key: "profile", title: "Profile", hint: "Your name, introduction, photo and the links at the top of the page.", base: "profile", fields: [
       { row: [{ k: "firstName", label: "First name" }, { k: "lastName", label: "Last name" }] },
       { k: "lead", label: "Introduction", type: "textarea", help: "Shown beside your name. Use <b>…</b> for bold." },
-      { k: "photo", label: "Portrait photo", type: "image", max: 800, help: "Optional. A square, well-lit photo works best." },
+      { k: "photo", label: "Portrait photo (shown in a circle)", type: "image", max: 900, round: true, pos: "photoPos", help: "Optional. A well-lit photo with your face near the middle works best." },
+      { k: "photoPos", label: "Which part of the photo shows in the circle", type: "select", options: POS, help: "Move the circle up, down or sideways if your face is cut off." },
       { k: "photoFull", label: "Full photo (opens when visitors click the round photo)", type: "image", max: 1600, help: "Optional. If empty, the round photo itself is shown larger." },
       { k: "cv", label: "Curriculum vitae", type: "pdf", help: "Upload your latest CV as a PDF. It replaces the old one when you publish." },
       { k: "links", label: "Profile links", type: "list", add: "Add a link", item: [{ row: [{ k: "label", label: "Label" }, { k: "url", label: "Address", type: "url" }] }], summary: (x) => x.label },
@@ -52,14 +76,16 @@
     ] },
     { key: "highlights", title: "Highlights", hint: "One card per paper, shown in a single row that moves along by itself; the newest card comes first. Inside a card the plots change by themselves, each with its own title and explanation. Shown after Research; hidden while empty.", base: "highlights", fields: [
       { k: "blurb", label: "Short line under the heading" },
-      { row: [{ k: "delay", label: "Each plot stays for (seconds)", type: "number", help: "Default 10" }, { k: "rowDelay", label: "Row moves to the next card every (seconds)", type: "number", help: "Default 12" }] },
+      { row: [{ k: "delay", label: "Each plot stays for (seconds)", type: "number", help: "Default 10" }, { k: "rowDelay", label: "Row moves to the next card every (seconds)", type: "number", help: "Default 12" },
+        { k: "perRow", label: "Cards side by side on a large screen", type: "select", num: true, options: [["3", "3 (default)"], ["2", "2"], ["4", "4"]], help: "Smaller screens show fewer." }] },
       { k: "items", label: "Highlights (one card per paper)", type: "list", add: "Add a paper card", addTop: true, blank: () => ({ arxiv: "", slides: [{ image: "", title: "", text: "" }] }),
         item: [{ k: "arxiv", label: "From which paper", type: "paper", help: "The link to this paper stays at the bottom of the card." },
           { k: "slides", label: "Plots", type: "list", add: "Add a plot", blank: () => ({ image: "", title: "", text: "" }),
             item: [{ k: "image", label: "Plot or figure", type: "image", max: 1800, keepPng: true, help: "PNG keeps plots sharp." },
               { k: "title", label: "Title for this plot", help: "One line, for example: EDMs bound CP-violating top couplings" },
-              { k: "text", label: "Why this plot matters", type: "textarea", help: "Two or three sentences in plain words. It changes together with the plot." }],
-            summary: (x) => x.title || "New plot" }],
+              { k: "text", label: "Why this plot matters", type: "textarea", help: "Two or three sentences in plain words. It changes together with the plot, and shows beside it when a visitor enlarges the plot. Use <sub>…</sub> for subscripts, e.g. C<sub>χDH</sub>." }],
+            thumb: (x) => x.image, summary: (x) => x.title || "New plot" }],
+        thumb: (x) => (x.slides || [])[0]?.image,
         summary: (x) => { const s = x.slides || []; return ((s[0] && s[0].title) || "New paper card") + (s.length > 1 ? ` <small>(${s.length} plots)</small>` : ""); } },
     ] },
     { key: "publications", title: "Publications", hint: "Newest paper first. Numbers are given automatically, so the newest paper has the highest number.", base: "publications", fields: [
@@ -90,11 +116,16 @@
     ] },
     { key: "education", title: "Education", base: "education", fields: [
       { k: "blurb", label: "Short line under the heading" },
-      { k: "items", label: "Education", type: "list", add: "Add an entry", addTop: true, item: [{ row: [{ k: "degree", label: "Degree or role" }, { k: "when", label: "Years" }] }, { k: "place", label: "Institution" }, { k: "logo", label: "Logo", type: "image", max: 300, square: true }], summary: (x) => `${x.degree || "New entry"} <span style="color:var(--muted)">${x.when || ""}</span>` },
+      { k: "items", label: "Education", type: "list", add: "Add an entry", addTop: true, item: [{ row: [{ k: "degree", label: "Degree or role" }, { k: "when", label: "Years" }] }, { k: "place", label: "Institution" }, { k: "logo", label: "Logo", type: "image", max: 300, square: true }], thumb: (x) => x.logo, summary: (x) => `${x.degree || "New entry"} <span style="color:var(--muted)">${x.when || ""}</span>` },
     ] },
     { key: "group", title: "Group", base: "group", fields: [
       { k: "blurb", label: "Short line under the heading" },
-      { k: "supervisor", label: "Supervisor", type: "object", item: [{ k: "photo", label: "Photo", type: "image", max: 500, square: true, help: "Shown as a circle. Leave empty to show initials." }, { k: "photoFull", label: "Full photo (opens on click)", type: "image", max: 1600, help: "Optional." }, { row: [{ k: "name", label: "Name" }, { k: "role", label: "Role" }] }, { k: "affiliation", label: "Affiliation" }, { row: [{ k: "inspire", label: "INSPIRE-HEP link", type: "url" }, { k: "scholar", label: "Google Scholar link", type: "url" }] }] },
+      { k: "supervisors", label: "Supervisors", type: "list", add: "Add a supervisor", help: "PhD, MSc, postdoc… each gets its own card, in this order.", blank: () => ({ name: "", role: "Postdoc supervisor", affiliation: "", inspire: "", scholar: "", photo: "" }),
+        item: [{ row: [{ k: "name", label: "Name", help: "For example: Prof. Soumitra Nandi" }, { k: "role", label: "Role", help: "PhD supervisor, MSc supervisor, Postdoc supervisor…" }] }, { k: "affiliation", label: "Affiliation" },
+          { row: [{ k: "inspire", label: "INSPIRE-HEP link", type: "url" }, { k: "scholar", label: "Google Scholar link", type: "url" }] },
+          { k: "photo", label: "Photo (shown in a circle)", type: "image", max: 900, round: true, pos: "photoPos", help: "Leave empty to show initials." }, { k: "photoPos", label: "Which part of the photo shows in the circle", type: "select", options: POS },
+          { k: "photoFull", label: "Full photo (opens on click)", type: "image", max: 1600, help: "Optional. If empty, the circle photo opens larger." }],
+        thumb: (x) => x.photo, summary: (x) => `${esc(x.name) || "New supervisor"} <span style="color:var(--muted)">${esc(x.role || "")}</span>` },
       { k: "members", label: "Members", type: "list", add: "Add a member", item: [{ row: [{ k: "name", label: "Name" }, { k: "url", label: "Profile link (optional)", type: "url" }] }], summary: (x) => x.name },
     ] },
     { key: "projects", title: "Projects", base: "projects", fields: [
@@ -108,16 +139,22 @@
       { k: "blurb", label: "Short line under the heading" },
       { k: "items", label: "Contact details", type: "list", add: "Add a detail", item: [{ k: "label", label: "Label" }, { k: "value", label: "Shown text" }, { k: "url", label: "Link (mailto:… for email, optional)" }], summary: (x) => `${x.label}: ${x.value}` },
     ] },
-    { key: "gallery", title: "Gallery", hint: "All photos (group, conferences, visits) in one slider at the end of the page. They change by themselves in random order, with the caption on the photo. Visitors can click to enlarge. Hidden while empty.", base: "gallery", fields: [
+    { key: "gallery", title: "Gallery", hint: "All photos (group, conferences, visits) in one slider at the end of the page. They change by themselves, with the caption on the photo. Visitors can click to enlarge. Hidden while empty.", base: "gallery", fields: [
       { k: "blurb", label: "Short line under the heading" },
-      { k: "delay", label: "Each photo stays for (seconds)", type: "number", help: "Default 3. Photos are picked in random order." },
+      { row: [{ k: "delay", label: "Each photo stays for (seconds)", type: "number", help: "Default 5" }, { k: "order", label: "Order", type: "select", options: [["random", "Random, different each visit"], ["listed", "As listed below"]] }] },
       { k: "items", label: "Photos", type: "list", add: "Add a photo", addTop: true, blank: () => ({ src: "", caption: "", place: "", date: "" }),
         item: [{ k: "src", label: "Photo", type: "image", max: 1800 }, { k: "caption", label: "Caption", help: "Shown on the photo. For example: Group photo, or the conference name" }, { row: [{ k: "place", label: "Place (optional)" }, { k: "date", label: "Date (optional)" }] }],
-        summary: (x) => x.caption || "Photo" },
+        thumb: (x) => x.src, summary: (x) => `${esc(x.caption) || "Photo"}${x.date ? ` <span style="color:var(--muted)">${esc(x.date)}</span>` : ""}` },
     ] },
-    { key: "appearance", title: "Colours and fonts", hint: "What every visitor sees. Choose, then press Publish.", base: null, fields: [{ k: "theme", label: "Colour scheme", type: "theme" }, { k: "font", label: "Typefaces", type: "font" }] },
-    { key: "visitors", title: "Visitors", hint: "Count visits with GoatCounter: free, no cookies and no cookie banner needed.", base: "analytics", fields: [{ type: "visitors" }, { k: "goatcounter", label: "GoatCounter code", help: "The name you chose at goatcounter.com, for example subhajitkala" }] },
+    { key: "layout", group: "site", title: "Sections", hint: "Switch parts of the page off without deleting anything. Highlights and Gallery also hide by themselves while they're empty.", base: null, fields: [{ k: "hide", label: "Show these sections on the page", type: "hide" }] },
+    { key: "appearance", group: "site", title: "Colours and fonts", hint: "What every visitor sees. Choose, then press Publish.", base: null, fields: [{ k: "theme", label: "Colour scheme", type: "theme" }, { k: "font", label: "Typefaces", type: "font" }] },
+    { key: "visitors", group: "site", title: "Visitors", hint: "Count visits with GoatCounter: free, no cookies and no cookie banner needed.", base: "analytics", fields: [{ type: "visitors" }, { k: "goatcounter", label: "GoatCounter code", help: "The name you chose at goatcounter.com, for example subhajitkala" }] },
+    { key: "history", group: "site", title: "History", hint: "Every time the website was published. Load an earlier version to look at it or bring it back; nothing changes on the live site until you press Publish.", base: null, fields: [{ type: "history" }] },
   ];
+  // how many entries each section holds, shown in the side menu
+  const COUNT = { research: (d) => d.research?.areas?.length, highlights: (d) => d.highlights?.items?.length, publications: (d) => d.publications?.papers?.length, topics: (d) => d.topics?.length,
+    talks: (d) => d.talks?.items?.length, education: (d) => d.education?.items?.length, group: (d) => (d.group?.supervisors?.length || 0) + (d.group?.members?.length || 0), projects: (d) => d.projects?.earlier?.length, contact: (d) => d.contact?.items?.length, gallery: (d) => d.gallery?.items?.length };
+  const ANCHOR = { profile: "top", topics: "top", research: "research", highlights: "highlights", publications: "publications", talks: "talks", education: "education", group: "group", projects: "projects", contact: "contact", gallery: "gallery" };
 
   // ---------- image handling: resize in the browser, keep as a data URL until publishing ----------
   function readImage(file, max, square, keepPng) {
@@ -167,8 +204,8 @@
       ta.oninput = () => { obj[f.k] = ta.value.split("\n").map((x) => x.trim()).filter(Boolean); changed(); };
     } else if (type === "select") {
       wrap.innerHTML = `<label for="${id}">${f.label}</label><select id="${id}">${f.options.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select>${help}`;
-      const sel = wrap.querySelector("select"); sel.value = obj[f.k] ?? f.options[0][0];
-      sel.onchange = () => { obj[f.k] = sel.value; changed(); };
+      const sel = wrap.querySelector("select"); sel.value = String(obj[f.k] ?? f.options[0][0]);
+      sel.onchange = () => { obj[f.k] = f.num ? +sel.value : sel.value; changed(); wrap.parentElement?.querySelectorAll(".pic.round img").forEach((im) => { im.style.objectPosition = obj.photoPos || "center"; }); };
     } else if (type === "topics") {
       wrap.innerHTML = `<span class="lab">${f.label}</span><div class="checks"></div>${help}`;
       const box = wrap.querySelector(".checks");
@@ -182,10 +219,12 @@
     } else if (type === "image") {
       wrap.innerHTML = `<span class="lab">${f.label}</span><div class="img"><span class="pic"></span><label class="btn small">Choose image<input type="file" accept="image/*" hidden></label><button type="button" class="btn small danger">Remove</button></div>${help}`;
       const pic = wrap.querySelector(".pic"), rm = wrap.querySelector("button");
-      const show = () => { pic.innerHTML = obj[f.k] ? `<img src="${esc(imgSrc(obj[f.k]))}" alt="">` : `<span class="none">No image</span>`; rm.hidden = !obj[f.k]; };
+      if (f.round) pic.classList.add("round");
+      const show = () => { pic.innerHTML = obj[f.k] ? `<img src="${esc(imgSrc(obj[f.k]))}" alt=""${f.pos ? ` style="object-position:${esc(obj[f.pos] || "center")}"` : ""}>` : `<span class="none">No image</span>`; rm.hidden = !obj[f.k]; refreshSummary(wrap); };
       show();
       wrap.querySelector("input").onchange = async (e) => {
         const file = e.target.files[0]; if (!file) return;
+        if (file.size > 40 * 1024 * 1024) { say("That image is over 40 MB. Please choose a smaller one.", "bad"); return; }
         try { obj[f.k] = await readImage(file, f.max || 1200, f.square, f.keepPng); show(); changed(); say("Image added. It will be uploaded when you publish.", "ok"); }
         catch (err) { say(err.message, "bad"); }
       };
@@ -194,7 +233,7 @@
       const opts = [["wine", "Wine", "#4a1023"], ["olive", "Olive", "#2f3a1c"], ["navy", "Navy", "#0b1636"], ["teal", "Teal", "#0f3a3c"], ["charcoal", "Charcoal and brass", "#262422"], ["slate", "Slate and copper", "#2a3442"]];
       wrap.innerHTML = `<span class="lab">${f.label}</span><div class="themes">${opts.map(([v, l, c]) => `<label><input type="radio" name="theme" value="${v}"><span class="sw" style="background:${c}"></span>${l}</label>`).join("")}</div>
         <small>Preview each one: ${opts.map(([v, l]) => `<a href="../?theme=${v}" target="_blank" rel="noopener">${l}</a>`).join(", ")}</small>`;
-      wrap.querySelectorAll("input").forEach((r) => { r.checked = r.value === (obj.theme || "wine"); r.onchange = () => { obj.theme = r.value; changed(); }; });
+      wrap.querySelectorAll("input").forEach((r) => { r.checked = r.value === (obj.theme || "wine"); r.onchange = () => { obj.theme = r.value; changed(); applyLook(); }; });
     } else if (type === "pdf") {
       wrap.innerHTML = `<span class="lab">${f.label}</span><div class="img"><span class="cvstate"></span><label class="btn small primary" style="color:#fff">Upload new CV (PDF)<input type="file" accept="application/pdf,.pdf" hidden></label></div>${help}
         <details style="margin-top:.5rem"><summary style="cursor:pointer;color:var(--muted);font-size:.85rem">Or use a link instead (Google Drive, etc.)</summary><input type="text" style="margin-top:.4rem" placeholder="https://…"></details>`;
@@ -228,7 +267,7 @@
     } else if (type === "font") {
       const opts = [["classic", "Newsreader and Instrument Sans", "Clear and modern (current)"], ["garamond", "EB Garamond and Source Sans", "Classic, bookish"], ["fraunces", "Fraunces and Figtree", "Warm, characterful"], ["cormorant", "Cormorant and Mulish", "Refined, high contrast"]];
       wrap.innerHTML = `<span class="lab">${f.label}</span><div class="themes">${opts.map(([v, l, d]) => `<label style="flex-direction:column;align-items:flex-start;gap:.1rem"><span><input type="radio" name="font" value="${v}"> ${l}</span><small style="margin:0">${d} · <a href="../?font=${v}" target="_blank" rel="noopener">preview</a></small></label>`).join("")}</div>`;
-      wrap.querySelectorAll("input").forEach((r) => { r.checked = r.value === (obj.font || "classic"); r.onchange = () => { obj.font = r.value; changed(); }; });
+      wrap.querySelectorAll("input").forEach((r) => { r.checked = r.value === (obj.font || "classic"); r.onchange = () => { obj.font = r.value; changed(); applyLook(); }; });
     } else if (type === "fill") {
       wrap.className = "fill";
       wrap.innerHTML = `<div class="field"><label for="${id}">arXiv number</label><input id="${id}" type="text" placeholder="2505.07926"><small>Fill from INSPIRE copies the title, authors, year, journal and DOI.</small></div><button type="button" class="btn small" style="margin-bottom:1.3rem">Fill from INSPIRE</button>`;
@@ -261,13 +300,40 @@
             <li>To see the total on this page too, open GoatCounter's <b>Settings</b> and tick <b>Allow adding visitor counts on your website</b>.</li>
             <li>Type the same code in the box below and press <b>Publish</b>.</li></ol>`;
       if (code) fetch(`https://${encodeURIComponent(code)}.goatcounter.com/counter/TOTAL.json`).then((r) => r.ok ? r.json() : Promise.reject()).then((j) => { wrap.querySelector("#gc-total").innerHTML = `<b style="font:400 2rem var(--serif);color:var(--ink)">${esc(j.count)}</b> visits so far`; }).catch(() => { wrap.querySelector("#gc-total").textContent = "To show the total here, tick “Allow adding visitor counts on your website” in GoatCounter's settings."; });
+    } else if (type === "hide") {
+      wrap.innerHTML = `<span class="lab">${f.label}</span><div class="checks"></div><small>Unticked sections disappear from the page and its top menu.</small>`;
+      const box = wrap.querySelector(".checks");
+      PAGE.forEach(([id, name]) => {
+        const l = document.createElement("label"), c = document.createElement("input");
+        c.type = "checkbox"; c.checked = !(obj.hide || []).includes(id);
+        c.onchange = () => { const h = new Set(obj.hide || []); c.checked ? h.delete(id) : h.add(id); obj.hide = PAGE.map((x) => x[0]).filter((x) => h.has(x)); if (!obj.hide.length) delete obj.hide; changed(); };
+        l.append(c, document.createTextNode(name)); box.append(l);
+      });
+    } else if (type === "history") {
+      wrap.className = "hist"; wrap.innerHTML = `<p class="hint">Loading the history…</p>`;
+      gh(`/repos/${REPO}/commits?path=data/site.json&sha=${BRANCH}&per_page=25`).then((cs) => {
+        wrap.innerHTML = "";
+        cs.forEach((c, i) => {
+          const when = new Date(c.commit.author.date), row = document.createElement("div"); row.className = "h";
+          row.innerHTML = `<div><b>${esc(when.toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }))}</b><br><span>${esc(c.commit.message.split("\n")[0])}${i === 0 ? " (live now)" : ""}</span></div><span class="sp"></span>
+            <a class="btn small" href="${esc(c.html_url)}" target="_blank" rel="noopener">What changed</a>${i ? `<button type="button" class="btn small">Load this version</button>` : ""}`;
+          const b = row.querySelector("button");
+          if (b) b.onclick = async () => {
+            if (dirty && !confirm("This replaces your unpublished changes. Continue?")) return;
+            try { const fl = await gh(`/repos/${REPO}/contents/data/site.json?ref=${c.sha}`); data = JSON.parse(b64ToText(fl.content)); changed(); applyLook(); current = "profile"; location.hash = "profile"; render();
+              say("Earlier version loaded. Look it over, then press Publish to bring it back.", "ok", 9000); }
+            catch (err) { say("Couldn't load that version: " + err.message, "bad"); }
+          };
+          wrap.append(row);
+        });
+      }).catch((err) => { wrap.innerHTML = `<p class="hint">Couldn't load the history (${esc(err.message)}).</p>`; });
     } else if (type === "object") {
       wrap.className = "card";
       wrap.innerHTML = `<span class="lab">${f.label}</span>`;
       obj[f.k] = obj[f.k] || {};
       f.item.forEach((x) => wrap.append(fieldEl(x, obj[f.k])));
     } else if (type === "list") {
-      wrap.innerHTML = `<span class="lab">${f.label}</span>${help}<div class="list"></div><button type="button" class="btn small">+ ${f.add || "Add"}</button>`;
+      wrap.innerHTML = `<span class="lab">${f.label}</span>${help}<div class="list"></div><button type="button" class="btn small add">+ ${f.add || "Add"}</button>`;
       obj[f.k] = obj[f.k] || [];
       const arr = obj[f.k], list = wrap.querySelector(".list");
       const draw = (openIdx) => {
@@ -278,7 +344,10 @@
             <button type="button" class="btn small" data-a="up" aria-label="Move up"${i === 0 ? " disabled" : ""}>↑</button>
             <button type="button" class="btn small" data-a="down" aria-label="Move down"${i === arr.length - 1 ? " disabled" : ""}>↓</button>
             <button type="button" class="btn small danger" data-a="del">Delete</button></span></summary><div class="body"></div>`;
-          d._sum = () => { d.querySelector(".t").innerHTML = (typeof it === "object" && f.summary ? f.summary(it) : "") || "(empty)"; };
+          d._sum = () => {
+            d.querySelector(".t").innerHTML = (typeof it === "object" && f.summary ? f.summary(it) : "") || "(empty)";
+            if (f.thumb) { const src = f.thumb(it); let th = d.querySelector(":scope > summary > .th"); if (!th) { th = document.createElement("img"); th.className = "th"; th.alt = ""; d.querySelector(".t").before(th); } th.hidden = !src; if (src) th.src = imgSrc(src); }
+          };
           d._sum();
           const body = d.querySelector(".body");
           d._rebuild = () => { body.innerHTML = ""; f.item.forEach((x) => body.append(fieldEl(x, it))); d._sum(); };
@@ -286,7 +355,7 @@
           d.querySelectorAll("[data-a]").forEach((b) => b.onclick = (e) => {
             e.preventDefault(); e.stopPropagation();
             const a = b.dataset.a;
-            if (a === "del") { if (!confirm("Delete this entry?")) return; arr.splice(i, 1); draw(); }
+            if (a === "del") { const [gone] = arr.splice(i, 1); draw(); say("Entry deleted.", "", 8000, { label: "Undo", fn: () => { arr.splice(i, 0, gone); draw(i); changed(); } }); }
             else { const j = a === "up" ? i - 1 : i + 1; [arr[i], arr[j]] = [arr[j], arr[i]]; draw(j); }
             changed();
           });
@@ -307,9 +376,11 @@
 
   function render() {
     const sec = SECTIONS.find((s) => s.key === current);
-    $("side").innerHTML = SECTIONS.map((s) => `<a href="#${s.key}"${s.key === current ? ' aria-current="page"' : ""}>${s.title}</a>`).join("");
-    const main = $("main");
-    main.innerHTML = `<div id="banners"></div><h2>${sec.title}</h2><p class="hint">${sec.hint || ""}</p>`;
+    const link = (s) => { const n = COUNT[s.key] ? COUNT[s.key](data) : null; return `<a href="#${s.key}"${s.key === current ? ' aria-current="page"' : ""}><span>${s.title}</span>${n != null ? `<small>${n}</small>` : ""}</a>`; };
+    $("side").innerHTML = `<p class="grp">Page content</p>${SECTIONS.filter((s) => !s.group).map(link).join("")}<p class="grp">Site settings</p>${SECTIONS.filter((s) => s.group).map(link).join("")}`;
+    const main = $("main"), hidden = (data.hide || []).includes(sec.key);
+    main.innerHTML = `<div id="banners"></div><header class="head"><h2>${sec.title}</h2>${ANCHOR[sec.key] ? `<a class="open" href="../#${ANCHOR[sec.key]}" target="_blank" rel="noopener">See it on the site</a>` : ""}</header><p class="hint">${sec.hint || ""}</p>`;
+    if (hidden) { const b = document.createElement("div"); b.className = "banner"; b.innerHTML = `<span>This section is switched off, so visitors don't see it.</span><a class="btn small" href="#layout">Change in Sections</a>`; $("banners").append(b); }
     const obj = sec.base ? (data[sec.base] = data[sec.base] || {}) : data;
     sec.fields.forEach((f) => main.append(fieldEl(f, obj)));
     if (restoreNote) $("banners").append(restoreNote);
@@ -332,17 +403,31 @@
       restoreNote.querySelector('[data-r="keep"]').onclick = () => {
         const pub = data.profile.cv; data = JSON.parse(draft); dirty = true; restoreNote = null;
         if (data.profile.cv !== pub && /^files\//.test(data.profile.cv || "")) { data.profile.cv = pub; say("Your new CV wasn't published before the page closed. Please upload it again.", "bad", 9000); }
-        setState(); render(); };
+        setState(); applyLook(); render(); };
       restoreNote.querySelector('[data-r="drop"]').onclick = () => { localStorage.removeItem(DRAFT_KEY); restoreNote = null; render(); };
     }
     const k = location.hash.slice(1); if (SECTIONS.some((s) => s.key === k)) current = k;
+    if (data.group && data.group.supervisor && !data.group.supervisors) { data.group.supervisors = [data.group.supervisor]; delete data.group.supervisor; }
+    applyLook();
     $("app").hidden = false; ["preview", "publish", "logout"].forEach((i) => $(i).hidden = false);
     setState(); render(); $("msg").hidden = true;
   }
 
   // ---------- publish: one commit with site.json, new images and the default colour ----------
+  function problems() {
+    const out = [], d = data, t = (x) => plain(x || "").trim();
+    (d.highlights?.items || []).forEach((h, i) => { if (!h.arxiv) out.push(`Highlight card ${i + 1} isn't linked to a paper.`); (h.slides || []).forEach((sl, j) => { if (!sl.image) out.push(`Highlight card ${i + 1}, plot ${j + 1} has no image.`); if (!t(sl.title)) out.push(`Highlight card ${i + 1}, plot ${j + 1} has no title.`); }); if (!(h.slides || []).length) out.push(`Highlight card ${i + 1} has no plots.`); });
+    (d.gallery?.items || []).forEach((g, i) => { if (!g.src) out.push(`Gallery photo ${i + 1} has no image.`); });
+    (d.publications?.papers || []).forEach((p, i, a) => { if (!t(p.title)) out.push(`Paper [${a.length - i}] has no title.`); });
+    (d.talks?.items || []).forEach((x, i) => { if (!t(x.title)) out.push(`Talk ${i + 1} has no title.`); });
+    (d.group?.supervisors || []).forEach((x, i) => { if (!t(x.name)) out.push(`Supervisor ${i + 1} has no name.`); });
+    if (!t(d.profile?.firstName)) out.push("Your first name is empty.");
+    return out;
+  }
   async function publish() {
     if (!dirty) return;
+    const issues = problems();
+    if (issues.length && !confirm("Before publishing, please check:\n\n• " + issues.slice(0, 12).join("\n• ") + (issues.length > 12 ? `\n…and ${issues.length - 12} more` : "") + "\n\nPublish anyway?")) return;
     const btn = $("publish"); btn.disabled = true; btn.textContent = "Publishing…";
     try {
       const ref = await gh(`/repos/${REPO}/git/ref/heads/${BRANCH}`);

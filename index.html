@@ -164,7 +164,9 @@ ol.papers { list-style: none; padding: 0; margin: 0; }
 .edu .where { color: var(--ink-2); font-size: .93rem; line-height: 1.45; }
 
 /* group */
-.sup { display: flex; gap: 1.2rem; align-items: center; padding: 1.3rem 1.4rem; border-radius: 18px; background: var(--night); color: var(--night-ink); margin-bottom: 1.4rem; max-width: 42rem; }
+.sups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1rem; margin-bottom: 1.4rem; }
+.sups:empty { display: none; }
+.sup { display: flex; gap: 1.2rem; align-items: center; padding: 1.3rem 1.4rem; border-radius: 18px; background: var(--night); color: var(--night-ink); }
 .sup .av { width: 4rem; height: 4rem; font-size: 1.35rem; background: var(--glow); color: var(--night); }
 .sup .ph { width: 5.5rem; height: 5.5rem; flex: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--night), 0 0 0 5px var(--glow); }
 .sup .phb { all: unset; cursor: zoom-in; border-radius: 50%; flex: none; }
@@ -285,7 +287,9 @@ footer a { color: var(--night-sub); }
 .hl-pages .pg[aria-current] { width: 1.6rem; background: var(--accent); }
 .hl-viewport { overflow: hidden; margin: 0 -.5rem; padding: .5rem; }
 .hl-grid { display: flex; gap: 1.2rem; margin: 0; padding: 0; list-style: none; transition: transform .9s cubic-bezier(.4,.1,.2,1); }
-.hl-grid > .hl-card { flex: 0 0 calc((100% - 2 * 1.2rem) / 3); min-width: 0; }
+#highlights { --hl-n: var(--hl-want, 3); }
+@media (max-width: 1280px) { #highlights { --hl-n: min(var(--hl-want, 3), 3); } }
+.hl-grid > .hl-card { flex: 0 0 calc((100% - (var(--hl-n) - 1) * 1.2rem) / var(--hl-n)); min-width: 0; }
 @media (max-width: 1000px) { .hl-grid > .hl-card { flex-basis: calc((100% - 1.2rem) / 2); } }
 @media (max-width: 640px) { .hl-grid > .hl-card { flex-basis: 100%; } }
 /* highlights use the full page width (up to 110rem) with the heading on top */
@@ -426,7 +430,7 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 
   <section id="group" aria-labelledby="h-group"><div class="sec">
     <header><h2 id="h-group">Group</h2><p data-blurb="group"></p></header>
-    <div><div class="sup" id="sup"></div><ul class="group" id="members"></ul></div>
+    <div><div class="sups" id="sup"></div><ul class="group" id="members"></ul></div>
   </div></section>
 
   <section id="projects" aria-labelledby="h-proj"><div class="sec">

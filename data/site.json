@@ -298,15 +298,6 @@
   },
   "group": {
     "blurb": "High-energy physics theory at IIT Guwahati.",
-    "supervisor": {
-      "name": "Prof. Soumitra Nandi",
-      "role": "PhD supervisor",
-      "affiliation": "Indian Institute of Technology Guwahati, Assam 781039",
-      "inspire": "https://inspirehep.net/authors/1041328?ui-citation-summary=true",
-      "scholar": "https://scholar.google.com/citations?user=wHjKirIAAAAJ&hl=en",
-      "photo": "img/supervisor.jpg?v=2",
-      "photoFull": "img/supervisor-full.jpg?v=2"
-    },
     "members": [
       {
         "name": "Dr Lopamudra Mukherjee",
@@ -339,6 +330,24 @@
       {
         "name": "Snigdha Mahato",
         "url": ""
+      }
+    ],
+    "supervisors": [
+      {
+        "name": "Prof. Soumitra Nandi",
+        "role": "PhD supervisor",
+        "affiliation": "Indian Institute of Technology Guwahati, Assam 781039",
+        "inspire": "https://inspirehep.net/authors/1041328?ui-citation-summary=true",
+        "scholar": "https://scholar.google.com/citations?user=wHjKirIAAAAJ&hl=en",
+        "photo": "img/supervisor.jpg?v=2",
+        "photoFull": "img/supervisor-full.jpg?v=2"
+      },
+      {
+        "name": "Dr. Sanjoy Biswas",
+        "role": "MSc supervisor",
+        "affiliation": "Ramakrishna Mission Vivekananda Educational and Research Institute",
+        "inspire": "https://inspirehep.net/authors/1057245",
+        "scholar": ""
       }
     ]
   },

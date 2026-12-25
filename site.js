@@ -37,7 +37,7 @@
   $("name").innerHTML = `${P.firstName} <span>${P.lastName}</span>`;
   $("bar-name").textContent = $("sig").textContent = fullName;
   $("lead").innerHTML = P.lead;
-  if (P.photo) { const im = $("portrait"); im.src = P.photo; im.alt = fullName; im.hidden = false; }
+  if (P.photo) { const im = $("portrait"); im.src = P.photo; im.alt = fullName; im.style.objectPosition = P.photoPos || ""; im.hidden = false; }
   $("links").innerHTML = (P.cv ? `<li><a class="cv" href="${att(P.cv)}" target="_blank" rel="noopener">Curriculum vitae</a></li>` : "") +
     P.links.map((l) => `<li><a href="${att(l.url)}">${l.label}</a></li>`).join("");
   $("map-caption").innerHTML = P.mapCaption || "";
@@ -83,6 +83,7 @@
   if (H.length) {
     $("highlights").hidden = false; document.querySelector('a[href="#highlights"]').hidden = false;
     const HD = data.highlights || {};
+    if (HD.perRow) $("highlights").style.setProperty("--hl-want", Math.min(4, Math.max(2, +HD.perRow)));
     const plotMs = Math.max(3, Number(HD.delay) || 10) * 1000, rowMs = Math.max(5, Number(HD.rowDelay) || 12) * 1000;
     $("hl-list").innerHTML = H.map((h) => {
       lbGroup++;
@@ -162,7 +163,7 @@
   const G = (data.gallery || {}).items || [];
   if (G.length) {
     $("gallery").hidden = false; document.querySelector('a[href="#gallery"]').hidden = false;
-    slider($("gal-list"), G, (g) => (g.caption || "") + (g.place || g.date ? `<small>${[g.place, g.date].filter(Boolean).join(", ")}</small>` : ""), "Photo", { random: true, ms: Math.max(2, Number((data.gallery || {}).delay) || 3) * 1000 });
+    slider($("gal-list"), G, (g) => (g.caption || "") + (g.place || g.date ? `<small>${[g.place, g.date].filter(Boolean).join(", ")}</small>` : ""), "Photo", { random: (data.gallery || {}).order !== "listed", ms: Math.max(2, Number((data.gallery || {}).delay) || 5) * 1000 });
   }
   // large view with previous / next
   const lb = $("lb"); let lbAt = 0;
@@ -180,11 +181,11 @@
   $("edu-list").innerHTML = data.education.items.map((e) => `<li>${e.logo ? `<span class="logo"><img src="${att(e.logo)}" alt="${att(e.place)} logo" width="96" height="96"></span>` : `<span class="logo mono" aria-hidden="true">${ini(e.place)}</span>`}<div class="when">${e.when}</div><div class="what">${e.degree}</div><div class="where">${e.place}</div></li>`).join("");
 
   // ---------- group ----------
-  const S = data.group.supervisor;
+  const SUPS = data.group.supervisors || (data.group.supervisor ? [data.group.supervisor] : []);
   // round photos open the full, uncropped picture when clicked
   const zoomable = (full, cap) => { lbGroup++; LB.push({ src: full, cap, g: lbGroup }); return LB.length - 1; };
   if (P.photo) { const im = $("portrait"); im.dataset.lb = zoomable(P.photoFull || P.photo, fullName); im.tabIndex = 0; im.setAttribute("role", "button"); im.setAttribute("aria-label", "Show full photo"); im.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); im.click(); } }); }
-  $("sup").innerHTML = `${S.photo ? `<button type="button" class="phb" data-lb="${zoomable(S.photoFull || S.photo, S.name)}" aria-label="Show full photo of ${att(S.name)}"><img class="ph" src="${att(S.photo)}" alt="${att(S.name)}"></button>` : `<span class="av" aria-hidden="true">${ini(S.name)}</span>`}<div><div class="role">${S.role}</div><div class="nm">${S.name}</div><div class="aff">${S.affiliation}</div><div>${S.inspire ? `<a href="${att(S.inspire)}">INSPIRE-HEP</a>` : ""}${S.scholar ? `<a href="${att(S.scholar)}">Google Scholar</a>` : ""}</div></div>`;
+  $("sup").innerHTML = SUPS.map((S) => `<div class="sup">${S.photo ? `<button type="button" class="phb" data-lb="${zoomable(S.photoFull || S.photo, S.name)}" aria-label="Show full photo of ${att(S.name)}"><img class="ph" src="${att(S.photo)}" alt="${att(S.name)}" style="object-position:${att(S.photoPos || "center")}"></button>` : `<span class="av" aria-hidden="true">${ini(S.name)}</span>`}<div><div class="role">${S.role || ""}</div><div class="nm">${S.name}</div><div class="aff">${S.affiliation || ""}</div><div>${S.inspire ? `<a href="${att(S.inspire)}">INSPIRE-HEP</a>` : ""}${S.scholar ? `<a href="${att(S.scholar)}">Google Scholar</a>` : ""}</div></div></div>`).join("");
   $("members").innerHTML = data.group.members.map((m) => `<li><span class="av" aria-hidden="true">${ini(m.name)}</span>${m.url ? `<a href="${att(m.url)}">${m.name}<span class="sub">${/inspirehep/.test(m.url) ? "INSPIRE-HEP" : "Profile"}</span></a>` : `<span class="nm">${m.name}</span>`}</li>`).join("");
 
   // ---------- projects ----------
@@ -337,6 +338,8 @@
     const sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js";
     sc.dataset.goatcounter = `https://${gc}.goatcounter.com/count`; document.body.append(sc);
   }
+  // sections switched off in the admin panel
+  (data.hide || []).forEach((id) => { const s = $(id); if (s && s.tagName === "SECTION") s.hidden = true; const a = document.querySelector(`.bar nav a[href="#${id}"]`); if (a) a.hidden = true; });
   // mark the section in view in the top bar
   const navLinks = [...document.querySelectorAll(".bar nav a")];
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) navLinks.forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-35% 0px -60% 0px" });
