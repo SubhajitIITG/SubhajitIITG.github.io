@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Website admin</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<style>
+:root { --page: #f7f5f4; --surface: #fff; --ink: #2a1219; --ink-2: #5b4148; --muted: #85707a; --rule: #e8dfe1; --accent: #7a1f3d; --accent-soft: #f6e8ec;
+  --night: #4a1023; --night-ink: #fbf3f4; --night-sub: #e2bcc6; --ok: #3f6b2a; --ok-soft: #e9f1e1; --warn: #8a5a00; --warn-soft: #fbf0d9; --bad: #a3242f;
+  --serif: "Newsreader", Georgia, serif; --sans: "Instrument Sans", -apple-system, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 15px/1.5 var(--sans); }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid #d3dc96; outline-offset: 2px; }
+button { font: inherit; cursor: pointer; }
+.top { position: sticky; top: 0; z-index: 10; background: var(--night); color: var(--night-ink); display: flex; align-items: center; gap: 1rem; padding: .7rem 1.2rem; flex-wrap: wrap; }
+.top h1 { font: 300 1.4rem var(--serif); margin: 0; }
+.top .sp { flex: 1; }
+.top .state { font-size: .85rem; color: var(--night-sub); }
+.btn { border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 99px; padding: .45rem 1rem; font-weight: 500; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: #5f1530; color: #fff; }
+.btn.light { background: transparent; color: var(--night-ink); border-color: rgba(255,255,255,.35); }
+.btn.light:hover { border-color: #fff; color: #fff; }
+.btn.go { background: #d3dc96; border-color: #d3dc96; color: #2a1219; font-weight: 600; }
+.btn.go:hover { background: #e3eab4; color: #2a1219; }
+.btn.small { padding: .2rem .65rem; font-size: .82rem; }
+.btn.danger:hover { border-color: var(--bad); color: var(--bad); }
+.btn:disabled { opacity: .5; cursor: default; }
+.layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; max-width: 72rem; margin: 0 auto; padding: 1.5rem 1.2rem 6rem; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } .side { position: static !important; display: flex; flex-wrap: wrap; gap: .3rem; } .side a { padding: .3rem .7rem !important; border: 1px solid var(--rule); border-radius: 99px; } }
+.side { position: sticky; top: 4.5rem; align-self: start; }
+.side a { display: block; padding: .45rem .8rem; border-radius: 10px; color: var(--ink-2); text-decoration: none; }
+.side a:hover { background: var(--accent-soft); color: var(--accent); }
+.side a[aria-current] { background: var(--accent); color: #fff; }
+h2 { font: 300 2rem/1.1 var(--serif); margin: 0 0 .3rem; }
+.hint { color: var(--muted); font-size: .88rem; margin: 0 0 1.2rem; }
+.field { margin: 0 0 1rem; }
+.field > label, .field > .lab { display: block; font-weight: 600; font-size: .88rem; margin-bottom: .3rem; }
+.field small { display: block; color: var(--muted); font-size: .8rem; margin-top: .2rem; }
+input[type=text], input[type=url], input[type=number], input[type=password], textarea, select { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: .5rem .7rem; }
+textarea { min-height: 4.5rem; resize: vertical; }
+input:focus, textarea:focus, select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1rem; }
+.list { display: flex; flex-direction: column; gap: .6rem; margin-bottom: .6rem; }
+.item { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; }
+.item > summary { display: flex; align-items: center; gap: .6rem; padding: .65rem .9rem; cursor: pointer; list-style: none; }
+.item > summary::-webkit-details-marker { display: none; }
+.item > summary .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item > summary .t i { font-style: italic; }
+.item[open] > summary { border-bottom: 1px solid var(--rule); }
+.item .body { padding: .9rem .9rem .3rem; }
+.item .tools { display: flex; gap: .3rem; }
+.item .num { font-size: .78rem; color: var(--muted); min-width: 1.6rem; }
+.checks { display: flex; flex-wrap: wrap; gap: .4rem .9rem; }
+.checks label { font-weight: 400; display: inline-flex; gap: .35rem; align-items: center; }
+.img { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+.img img { width: 4.5rem; height: 4.5rem; object-fit: cover; border-radius: 12px; border: 1px solid var(--rule); background: #fff; }
+.img .none { width: 4.5rem; height: 4.5rem; border-radius: 12px; border: 1px dashed var(--rule); display: grid; place-items: center; color: var(--muted); font-size: .75rem; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 1.1rem 1.2rem; margin-bottom: 1rem; }
+.card > .lab { font: 400 1.2rem var(--serif); margin-bottom: .7rem; display: block; }
+.themes { display: flex; gap: .8rem; flex-wrap: wrap; }
+.themes label { display: flex; align-items: center; gap: .5rem; border: 1px solid var(--rule); border-radius: 14px; padding: .6rem .9rem; background: var(--surface); cursor: pointer; font-weight: 500; }
+.themes label:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.themes .sw { width: 1.6rem; height: 1.6rem; border-radius: 50%; }
+.msg { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 30; padding: .7rem 1.1rem; border-radius: 12px; background: var(--ink); color: #fff; box-shadow: 0 12px 30px -10px rgba(0,0,0,.4); max-width: min(36rem, 92vw); }
+.msg.ok { background: var(--ok); } .msg.bad { background: var(--bad); }
+.login { max-width: 32rem; margin: 3rem auto; padding: 0 1.2rem; }
+.login .card { padding: 1.6rem; }
+.login ol { padding-left: 1.2rem; color: var(--ink-2); }
+.login li { margin: .3rem 0; }
+.banner { background: var(--warn-soft); color: var(--warn); border: 1px solid #ecd39a; border-radius: 12px; padding: .7rem 1rem; margin-bottom: 1rem; display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+.banner.ok { background: var(--ok-soft); color: var(--ok); border-color: #c9dcb6; }
+.fill { display: flex; gap: .5rem; align-items: end; }
+.fill .field { flex: 1; margin: 0; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Website admin</h1>
+  <span class="state" id="state"></span>
+  <span class="sp"></span>
+  <a class="btn light" href="../" target="_blank" rel="noopener">View site</a>
+  <button class="btn light" id="preview" hidden>Preview changes</button>
+  <button class="btn go" id="publish" hidden>Publish</button>
+  <button class="btn light small" id="logout" hidden>Sign out</button>
+</div>
+
+<div class="login" id="login" hidden>
+  <div class="card">
+    <h2>Sign in</h2>
+    <p class="hint">Paste a GitHub token that can write to your website repository. It stays on this device only.</p>
+    <div class="field"><label for="tok">GitHub token</label><input type="password" id="tok" autocomplete="off" placeholder="github_pat_…"></div>
+    <button class="btn primary" id="signin">Sign in</button>
+    <p class="hint" id="login-err" style="color:var(--bad);margin-top:.8rem"></p>
+    <details><summary>How to make a token</summary>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+        <li>Name it "Website admin" and pick an expiry date.</li>
+        <li>Under <b>Repository access</b> choose <b>Only select repositories</b> and pick <b>SubhajitIITG.github.io</b>.</li>
+        <li>Under <b>Permissions → Repository permissions</b> set <b>Contents</b> to <b>Read and write</b>.</li>
+        <li>Generate the token, copy it and paste it here.</li>
+      </ol>
+    </details>
+  </div>
+</div>
+
+<div class="layout" id="app" hidden>
+  <nav class="side" id="side" aria-label="Sections"></nav>
+  <main id="main"></main>
+</div>
+<div class="msg" id="msg" hidden role="status"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>

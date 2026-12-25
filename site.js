@@ -1,0 +1,237 @@
+// Builds the whole page from data/site.json (edited in /admin/).
+(async () => {
+  const qs = new URLSearchParams(location.search);
+  let data = null, draft = false;
+  if (qs.has("draft")) {
+    try { data = JSON.parse(localStorage.getItem("skSiteDraft") || "null"); draft = !!data; } catch (e) { data = null; }
+  }
+  if (!data) {
+    const r = await fetch("data/site.json?t=" + Date.now(), { cache: "no-store" });
+    data = await r.json();
+  }
+  const root = document.documentElement;
+  if (!qs.has("theme") && data.theme) root.dataset.theme = data.theme;
+  if (draft) document.getElementById("draft-note").hidden = false;
+  // typeface pairing chosen in the admin panel (or ?font= to preview)
+  const FONTS = {
+    classic: null,
+    garamond: ["EB+Garamond:ital,wght@0,400;0,500;1,400", "Source+Sans+3:wght@400;500;600", '"EB Garamond"', '"Source Sans 3"'],
+    fraunces: ["Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400", "Figtree:wght@400;500;600", '"Fraunces"', '"Figtree"'],
+    cormorant: ["Cormorant:ital,wght@0,400;0,500;1,400", "Mulish:wght@400;500;600", '"Cormorant"', '"Mulish"'],
+  };
+  const fontKey = qs.get("font") || data.font || "classic", F2 = FONTS[fontKey];
+  if (F2) {
+    const l = document.createElement("link"); l.rel = "stylesheet";
+    l.href = `https://fonts.googleapis.com/css2?family=${F2[0]}&family=${F2[1]}&display=swap`; document.head.append(l);
+    root.style.setProperty("--serif", `${F2[2]}, Georgia, serif`); root.style.setProperty("--sans", `${F2[3]}, -apple-system, "Segoe UI", sans-serif`);
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const att = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const link = (url, inner, cls) => url ? `<a${cls ? ` class="${cls}"` : ""} href="${att(url)}">${inner}</a>` : inner;
+  const P = data.profile;
+
+  // ---------- hero ----------
+  const fullName = `${P.firstName} ${P.lastName}`;
+  document.title = fullName;
+  $("name").innerHTML = `${P.firstName} <span>${P.lastName}</span>`;
+  $("bar-name").textContent = $("sig").textContent = fullName;
+  $("lead").innerHTML = P.lead;
+  if (P.photo) { const im = $("portrait"); im.src = P.photo; im.alt = fullName; im.hidden = false; }
+  $("links").innerHTML = (P.cv ? `<li><a class="cv" href="${att(P.cv)}">Curriculum vitae</a></li>` : "") +
+    P.links.map((l) => `<li><a href="${att(l.url)}">${l.label}</a></li>`).join("");
+  $("map-caption").innerHTML = P.mapCaption || "";
+  $("updated").textContent = data.updated || "";
+  document.querySelectorAll("[data-blurb]").forEach((el) => { el.innerHTML = (data[el.dataset.blurb] || {}).blurb || ""; });
+
+  // ---------- research ----------
+  $("research-intro").innerHTML = data.research.intro;
+  $("areas").innerHTML = data.research.areas.map((a) => `<li><b>${a.title}</b><span>${a.text}</span></li>`).join("");
+
+  // ---------- publications (newest first, numbered so the newest has the highest number) ----------
+  const papers = data.publications.papers, N = papers.length;
+  papers.forEach((p, i) => { p.n = N - i; });
+  const TOPICS = data.topics.map((t) => ({ ...t, papers: papers.filter((p) => (p.topics || []).includes(t.id)).map((p) => p.n) }))
+    .filter((t) => t.papers.length);
+  const groups = [];
+  papers.forEach((p) => { const g = groups[groups.length - 1]; if (g && g.year == p.year) g.items.push(p); else groups.push({ year: p.year, items: [p] }); });
+  const authors = (s) => s.replace(new RegExp(`(${P.firstName[0]}\\. ${P.lastName})`, "g"), "<b>$1</b>");
+  const statusOf = (p) => {
+    if (p.status === "published") return p.doi ? `<a class="jr" href="https://doi.org/${att(p.doi)}">${p.journal}</a>` : `<span class="jr">${p.journal}</span>`;
+    if (p.status === "accepted") return `<span class="pill acc">${p.note || "Accepted"}</span>`;
+    return `<span class="pill pre">${p.note || "Preprint"}</span>`;
+  };
+  $("years").innerHTML = groups.map((g) => `<div class="year"><div class="y">${g.year}</div><ol class="papers">${g.items.map((p) => `
+    <li class="paper" data-n="${p.n}"><span class="n">${p.n}</span>
+      <div class="ti">${p.title}</div>
+      <div class="au">${authors(p.authors)}</div>
+      <div class="meta">${statusOf(p)}${p.arxiv ? `<a href="https://arxiv.org/abs/${att(p.arxiv)}">arXiv:${p.arxiv}</a><a href="https://arxiv.org/pdf/${att(p.arxiv)}">PDF</a>` : ""}${p.extraUrl ? `<a href="${att(p.extraUrl)}">${p.extraLabel || "Link"}</a>` : ""}
+      <span class="chips">${TOPICS.filter((t) => t.papers.includes(p.n)).map((t) => `<button type="button" class="chip" data-id="${t.id}" aria-pressed="false">${t.chip}</button>`).join("")}</span></div></li>`).join("")}</ol></div>`).join("");
+
+  // ---------- talks ----------
+  const T = data.talks;
+  const photos = T.photos || [];
+  if (photos.length) { $("talk-photos").hidden = false; $("talk-photos").innerHTML = photos.map((ph) => `<li><figure><img src="${att(ph.src)}" alt="${att(ph.caption)}" loading="lazy"><figcaption>${ph.caption || ""}</figcaption></figure></li>`).join(""); }
+  $("talk-list").innerHTML = T.items.map((t, i) => `<li${i === 0 ? ' class="now"' : ""}><div class="when">${t.date}</div><div class="what">${link(t.url, t.title)}</div><div class="where">${t.flag ? t.flag + " " : ""}${t.place}${t.kind ? ` <span class="pill k kind">${t.kind}</span>` : ""}</div></li>`).join("");
+  $("schools-h").hidden = !T.schools.length;
+  $("school-list").innerHTML = T.schools.map((t) => `<li><div class="when">${t.date}</div><div class="what">${link(t.url, t.title)}</div><div class="where">${t.place}</div></li>`).join("");
+
+  // ---------- education ----------
+  const ini = (nm) => nm.replace(/^(Dr|Prof)\.?\s+/, "").split(/[\s,]+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").slice(0, 2);
+  $("edu-list").innerHTML = data.education.items.map((e) => `<li>${e.logo ? `<span class="logo"><img src="${att(e.logo)}" alt="${att(e.place)} logo" width="96" height="96"></span>` : `<span class="logo mono" aria-hidden="true">${ini(e.place)}</span>`}<div class="when">${e.when}</div><div class="what">${e.degree}</div><div class="where">${e.place}</div></li>`).join("");
+
+  // ---------- group ----------
+  const S = data.group.supervisor;
+  $("sup").innerHTML = `<span class="av" aria-hidden="true">${ini(S.name)}</span><div><div class="role">${S.role}</div><div class="nm">${S.name}</div><div class="aff">${S.affiliation}</div><div>${S.inspire ? `<a href="${att(S.inspire)}">INSPIRE-HEP</a>` : ""}${S.scholar ? `<a href="${att(S.scholar)}">Google Scholar</a>` : ""}</div></div>`;
+  $("members").innerHTML = data.group.members.map((m) => `<li><span class="av" aria-hidden="true">${ini(m.name)}</span>${m.url ? `<a href="${att(m.url)}">${m.name}<span class="sub">${/inspirehep/.test(m.url) ? "INSPIRE-HEP" : "Profile"}</span></a>` : `<span class="nm">${m.name}</span>`}</li>`).join("");
+
+  // ---------- projects ----------
+  const F = data.projects.featured;
+  $("featured").innerHTML = `<div><h3>${F.title}</h3><p>${F.text}</p>${F.points.length ? `<ul>${F.points.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
+    <ul class="links">${F.links.map((l, i) => `<li><a${i === 0 ? ' class="cv"' : ""} href="${att(l.url)}">${l.label}</a></li>`).join("")}</ul></div>
+    ${F.badge ? `<div class="badge">${F.badge}<small>${F.badgeLabel || ""}</small></div>` : ""}`;
+  $("earlier-h").hidden = !data.projects.earlier.length;
+  $("earlier-list").innerHTML = data.projects.earlier.map((e) => `<li><div class="when">${e.when}</div><div class="what">${e.title}</div><div class="where">${e.where}</div></li>`).join("");
+
+  // ---------- contact ----------
+  $("contact-list").innerHTML = data.contact.items.map((c) => `<div class="cbox"><div class="lab">${c.label}</div>${c.url ? `<a href="${att(c.url)}">${c.value}</a>` : `<div class="v">${c.value}</div>`}</div>`).join("");
+
+  // ---------- energy-scale map ----------
+  const LO = -0.5, HI = 4.5, MW = 80.4;
+  const t = (E) => Math.min(1, Math.max(0, (Math.log10(E) - LO) / (HI - LO)));
+  const refs = (p) => ` [${p.join(", ")}]`;
+  const box = $("map");
+  const defs = `<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  const ticks = [[1, "1 GeV"], [10, "10 GeV"], [100, "100 GeV"], [1000, "1 TeV"], [10000, "10 TeV"]];
+  const topicAttrs = (tp) => `class="topic" data-id="${tp.id}" tabindex="0" role="button" aria-pressed="false" aria-label="${att(tp.label)}, papers${refs(tp.papers)}"`;
+  const points = TOPICS.filter((x) => !x.energyTo), ranges = TOPICS.filter((x) => x.energyTo);
+
+  function horizontal() {
+    const X = (E) => 80 + t(E) * 1040, xw = X(MW), ax = 280, ROWS = [240, 205, 170];
+    // place labels right to left, lowest free row first, so no label crosses another label or a stem
+    const placed = [];
+    for (const tp of [...points].sort((a, b) => b.energy - a.energy)) {
+      const x = X(tp.energy), w = (tp.label + refs(tp.papers)).length * 9.6, end = x + w > 1150;
+      const lo = end ? x - 10 - w : x + 10, hi = end ? x - 10 : x + 10 + w;
+      let row = ROWS[ROWS.length - 1];
+      for (const r of ROWS) {
+        const clash = placed.some((q) => (q.row === r && lo < q.hi + 16 && hi > q.lo - 16) || (q.row > r && x > q.lo - 6 && x < q.hi + 6) || (q.row < r && q.x > lo - 6 && q.x < hi + 6));
+        if (!clash) { row = r; break; }
+      }
+      placed.push({ tp, x, w, end, lo, hi, row });
+    }
+    let s = `<svg viewBox="0 0 1200 390" xmlns="http://www.w3.org/2000/svg">${defs}
+      <rect x="40" y="60" width="${xw - 44}" height="268" rx="14" style="fill:var(--band-1);stroke:var(--band-line)"/>
+      <rect x="${xw + 4}" y="60" width="${1156 - xw}" height="268" rx="14" style="fill:var(--band-2);stroke:var(--band-line)"/>
+      <text x="62" y="96" class="t-band">Low-energy EFT</text>
+      <text x="${xw + 26}" y="96" class="t-band">SMEFT</text>
+      <text x="1136" y="96" text-anchor="end" class="t-sub">heavy states integrated out</text>
+      <line x1="1120" y1="124" x2="98" y2="124" style="stroke:var(--track)" stroke-width="2"/>
+      <line class="flow" x1="1120" y1="124" x2="98" y2="124"/>
+      <path d="M84 124 l16 -8 v16 z" fill="var(--glow)"/>
+      <text x="${(xw + 1120) / 2}" y="150" text-anchor="middle" class="t-acc">renormalisation-group running</text>
+      <text x="${(98 + xw) / 2}" y="150" text-anchor="middle" class="t-acc">running in LEFT</text>
+      <line x1="${xw}" y1="44" x2="${xw}" y2="270" stroke="var(--glow-amber)" stroke-width="1.5" stroke-dasharray="5 6" opacity=".8"/>
+      <circle cx="${xw}" cy="124" r="9" fill="var(--night)" stroke="var(--glow-amber)" stroke-width="3" filter="url(#glow)"/>
+      <text x="${xw}" y="34" text-anchor="middle" class="t-amb">matching at the electroweak scale</text>
+      <line class="axis" x1="56" y1="${ax}" x2="1150" y2="${ax}" stroke-width="2"/>
+      <path d="M1160 ${ax} l-14 -7 v14 z" fill="var(--night-sub)"/>
+      <text x="1150" y="366" text-anchor="end" class="t-sub">energy scale (log)</text>`;
+    for (const [E, l] of ticks) s += `<line class="axis" x1="${X(E)}" y1="${ax - 6}" x2="${X(E)}" y2="${ax + 6}" stroke-width="2"/><text x="${X(E)}" y="${ax + 28}" text-anchor="middle" class="t-sub">${l}</text>`;
+    ranges.forEach((tp, i) => {
+      const a = X(tp.energy), b = X(tp.energyTo), w = (tp.label + refs(tp.papers)).length * 9.6, y0 = 332 + i * 0;
+      s += `<g ${topicAttrs(tp)}><rect class="hl" x="${(a + b) / 2 - w / 2 - 10}" y="${y0 - 6}" width="${w + 20}" height="48" rx="8" fill="transparent"/>
+        <path class="bracket" d="M${a} ${y0} v10 H${b} v-10" fill="none" stroke-width="2"/>
+        <text x="${(a + b) / 2}" y="${y0 + 34}" text-anchor="middle">${tp.label}${refs(tp.papers)}</text></g>`;
+    });
+    for (const q of placed) {
+      const { tp, x, w, end, row: y } = q;
+      s += `<g ${topicAttrs(tp)}><rect class="hl" x="${end ? x - 18 - w : x - 6}" y="${y - 16}" width="${w + 24}" height="30" rx="8" fill="transparent"/>
+        <rect x="${x - 14}" y="${ax - 14}" width="28" height="28" fill="transparent"/>
+        <line class="stem" x1="${x}" y1="${y + 8}" x2="${x}" y2="${ax}"/>
+        <circle class="dot" cx="${x}" cy="${ax}" r="7" filter="url(#glow)"/>
+        <text x="${end ? x - 10 : x + 10}" y="${y + 5}" text-anchor="${end ? "end" : "start"}">${tp.label}${refs(tp.papers)}</text></g>`;
+    }
+    return s + "</svg>";
+  }
+
+  // phones: energy runs up the screen
+  function vertical() {
+    const Y = (E) => 620 - t(E) * 540, yw = Y(MW), ax = 88;
+    let s = `<svg viewBox="0 0 380 670" xmlns="http://www.w3.org/2000/svg">${defs}
+      <rect x="8" y="${yw + 3}" width="364" height="${640 - yw}" rx="12" style="fill:var(--band-1);stroke:var(--band-line)"/>
+      <rect x="8" y="24" width="364" height="${yw - 27}" rx="12" style="fill:var(--band-2);stroke:var(--band-line)"/>
+      <text x="364" y="54" text-anchor="end" class="t-band" style="font-size:22px">SMEFT</text>
+      <text x="364" y="628" text-anchor="end" class="t-band" style="font-size:22px">Low-energy EFT</text>
+      <line x1="30" y1="70" x2="30" y2="596" style="stroke:var(--track)" stroke-width="2"/>
+      <line class="flow" x1="30" y1="70" x2="30" y2="596"/>
+      <path d="M30 610 l-7 -14 h14 z" fill="var(--glow)"/>
+      <line x1="40" y1="${yw}" x2="372" y2="${yw}" stroke="var(--glow-amber)" stroke-width="1.5" stroke-dasharray="5 5" opacity=".8"/>
+      <circle cx="30" cy="${yw}" r="7" fill="var(--night)" stroke="var(--glow-amber)" stroke-width="3"/>
+      <text x="364" y="${yw - 9}" text-anchor="end" class="t-amb" style="font-size:12.5px">matching at the electroweak scale</text>
+      <line class="axis" x1="${ax}" y1="636" x2="${ax}" y2="40" stroke-width="2"/>
+      <path d="M${ax} 30 l-6 12 h12 z" fill="var(--night-sub)"/>
+      <text x="24" y="656" class="t-sub" style="font-size:12px">RG running downwards, energy (log) upwards</text>`;
+    for (const [E, l] of ticks) s += `<line class="axis" x1="${ax - 5}" y1="${Y(E)}" x2="${ax + 5}" y2="${Y(E)}" stroke-width="2"/><text x="${ax - 9}" y="${Y(E) + 4}" text-anchor="end" class="t-sub" style="font-size:10.5px">${l}</text>`;
+    ranges.forEach((tp, i) => {
+      const a = Y(tp.energy), b = Y(tp.energyTo), bx = 354 - i * 18;
+      s += `<g ${topicAttrs(tp)}><rect class="hl" x="${bx - 60}" y="${b - 28}" width="80" height="${a - b + 34}" rx="6" fill="transparent"/>
+        <path class="bracket" d="M${bx} ${a} h10 V${b} h-10" fill="none" stroke-width="2"/>
+        <text x="${bx + 14}" y="${b - 10}" text-anchor="end" style="font-size:14px">${tp.chip}${refs(tp.papers)}</text></g>`;
+    });
+    // labels: keep clear of the matching line and at least 22 apart
+    const lab = points.map((tp) => { const y = Y(tp.energy); return { tp, y, ly: Math.abs(y - yw) < 18 ? yw + 20 : y }; }).sort((a, b) => b.ly - a.ly);
+    for (let i = 1; i < lab.length; i++) if (lab[i].ly > lab[i - 1].ly - 22) lab[i].ly = lab[i - 1].ly - 22;
+    for (const { tp, y, ly } of lab) {
+      s += `<g ${topicAttrs(tp)}><rect class="hl" x="${ax - 12}" y="${ly - 14}" width="${(tp.label + refs(tp.papers)).length * 8 + 36}" height="26" rx="6" fill="transparent"/>
+        <line class="stem" x1="${ax}" y1="${y}" x2="${ax + 14}" y2="${ly - 1}"/>
+        <circle class="dot" cx="${ax}" cy="${y}" r="7" filter="url(#glow)"/>
+        <text x="${ax + 20}" y="${ly + 5}" style="font-size:15px">${tp.label}${refs(tp.papers)}</text></g>`;
+    }
+    return s + "</svg>";
+  }
+
+  // ---------- topic highlighting ----------
+  const wrap = $("papers"), filter = $("filter");
+  let active = null;
+  function select(id, scroll) {
+    active = active === id ? null : id;
+    const tp = TOPICS.find((x) => x.id === active);
+    document.querySelectorAll(".topic, .chip").forEach((g) => { const on = g.dataset.id === active; g.classList.toggle("on", on); g.setAttribute("aria-pressed", on); });
+    wrap.classList.toggle("filtered", !!tp);
+    wrap.querySelectorAll(".paper").forEach((li) => li.classList.toggle("hit", !!tp && tp.papers.includes(+li.dataset.n)));
+    filter.classList.toggle("on", !!tp);
+    $("filter-text").textContent = tp ? `Showing ${tp.papers.length === 1 ? "the paper" : "papers"} on ${tp.chip.toLowerCase().replace("fcc-ee", "the FCC-ee").replace("edms", "electric dipole moments")}.` : "";
+    if (tp && scroll) filter.scrollIntoView({ block: "start" });
+  }
+  function wire(el, scroll) {
+    el.addEventListener("click", () => select(el.dataset.id, scroll));
+    if (el.tagName !== "BUTTON") el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(el.dataset.id, scroll); } });
+  }
+  let narrow = box.clientWidth < 640;
+  function draw() {
+    box.innerHTML = narrow ? vertical() : horizontal();
+    box.querySelectorAll(".topic").forEach((g) => { wire(g, true); const on = g.dataset.id === active; g.classList.toggle("on", on); g.setAttribute("aria-pressed", on); });
+  }
+  document.querySelectorAll(".chip").forEach((c) => wire(c, false));
+  $("filter-clear").onclick = () => { if (active) select(active, false); };
+  new ResizeObserver(() => { const n = box.clientWidth < 640; if (n !== narrow) { narrow = n; draw(); } }).observe(box);
+  draw();
+
+  // colour preview picker, shown only when a ?theme= link is used
+  if (root.hasAttribute("data-preview")) {
+    const pk = document.querySelector(".themes"), cur = root.dataset.theme;
+    pk.hidden = false; pk.querySelectorAll("a").forEach((a) => { if (a.getAttribute("href") === "?theme=" + cur) a.setAttribute("aria-current", "true"); });
+  }
+  // visitor counting (GoatCounter), not for previews or local copies
+  const gc = (data.analytics || {}).goatcounter;
+  if (gc && !draft && /github\.io$/.test(location.hostname)) {
+    const sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js";
+    sc.dataset.goatcounter = `https://${gc}.goatcounter.com/count`; document.body.append(sc);
+  }
+  // mark the section in view in the top bar
+  const navLinks = [...document.querySelectorAll(".bar nav a")];
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) navLinks.forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-35% 0px -60% 0px" });
+  document.querySelectorAll("main section").forEach((s) => io.observe(s));
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+})();

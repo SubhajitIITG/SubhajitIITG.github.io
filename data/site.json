@@ -1,0 +1,406 @@
+{
+  "profile": {
+    "firstName": "Subhajit",
+    "lastName": "Kala",
+    "lead": "PhD researcher in <b>theoretical high-energy physics</b> at IIT Guwahati, with Prof. Soumitra Nandi. I look for physics beyond the Standard Model through precision, using effective field theories.",
+    "photo": "",
+    "cv": "https://drive.google.com/file/d/1nzfA2-oRN1DIj7pgWewVum_fR1QcdJ5J/view?usp=drive_link",
+    "links": [
+      {
+        "label": "INSPIRE-HEP",
+        "url": "https://inspirehep.net/authors/2704894?ui-citation-summary=true"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=iNGt4c4AAAAJ&hl=en"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0000-0001-5915-0212"
+      },
+      {
+        "label": "ResearchGate",
+        "url": "https://www.researchgate.net/profile/Subhajit-Kala-2"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/SubhajitIITG"
+      }
+    ],
+    "mapCaption": "Where my work sits in energy, from low-energy experiments up to the scale of new physics. Choose a topic to see the papers about it."
+  },
+  "theme": "wine",
+  "updated": "December 2026",
+  "research": {
+    "blurb": "Effective field theories, from the TeV scale down to precision experiments.",
+    "intro": "Heavy, unseen dynamics leave small but measurable footprints at the energies we can probe. I work out how those footprints run from one scale to another, and what precise data from low-energy experiments, the LHC and future colliders tell us about them.",
+    "areas": [
+      {
+        "title": "SMEFT and LEFT",
+        "text": "Matching, renormalisation-group running, operator mixing and global fits of Wilson coefficients."
+      },
+      {
+        "title": "Top-quark physics",
+        "text": "Anomalous <i>Wtb</i> couplings, top FCNCs and CP violation in top interactions."
+      },
+      {
+        "title": "Electric dipole moments",
+        "text": "Precision probes of CP-violating new physics."
+      },
+      {
+        "title": "Dark matter EFTs",
+        "text": "Anomalous dimensions, matching and phenomenology of fermionic dark matter."
+      },
+      {
+        "title": "Future colliders",
+        "text": "Heavy-flavour FCNCs at the FCC-ee."
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "edm",
+      "label": "Electric dipole moments",
+      "chip": "EDMs",
+      "energy": 1
+    },
+    {
+      "id": "flav",
+      "label": "Flavour observables",
+      "chip": "Flavour",
+      "energy": 5
+    },
+    {
+      "id": "ew",
+      "label": "Electroweak precision",
+      "chip": "Electroweak",
+      "energy": 91.2
+    },
+    {
+      "id": "top",
+      "label": "Top quark: Wtb, FCNCs",
+      "chip": "Top quark",
+      "energy": 172.6
+    },
+    {
+      "id": "fcc",
+      "label": "FCC-ee, Z pole to tt̄",
+      "chip": "FCC-ee",
+      "energy": 91.2,
+      "energyTo": 365
+    },
+    {
+      "id": "np",
+      "label": "New physics Λ, dark sector",
+      "chip": "Dark sector",
+      "energy": 8000
+    }
+  ],
+  "publications": {
+    "blurb": "Full publication list can be found on <a href=\"https://inspirehep.net/authors/2704894?ui-citation-summary=true\">INSPIRE-HEP</a>.",
+    "papers": [
+      {
+        "year": 2026,
+        "title": "Electric Dipole Moments as Precision Probes of CP-Violating Top-Quark Interactions in SMEFT",
+        "authors": "S. Kala, S. Nandi, S. Saha",
+        "status": "preprint",
+        "note": "",
+        "journal": "",
+        "doi": "",
+        "arxiv": "2609.36019",
+        "topics": [
+          "edm",
+          "top"
+        ]
+      },
+      {
+        "year": 2026,
+        "title": "Anomalous Dimensions, Matching, and Phenomenology of Dirac Fermionic Dark Matter Effective Interactions",
+        "authors": "S. Kala, L. Kolay, S. Nandi",
+        "status": "preprint",
+        "note": "",
+        "journal": "",
+        "doi": "",
+        "arxiv": "2609.11914",
+        "topics": [
+          "np"
+        ]
+      },
+      {
+        "year": 2026,
+        "title": "Exploring <i>Z</i>/<i>γ</i>-mediated heavy FCNCs at the FCC-ee",
+        "authors": "A. Sarkar, S. Kala, A. Subba, Y. Shi",
+        "status": "accepted",
+        "note": "Accepted in PRD",
+        "journal": "",
+        "doi": "",
+        "arxiv": "2608.27183",
+        "topics": [
+          "fcc"
+        ]
+      },
+      {
+        "year": 2026,
+        "title": "A study on top quark FCNC interactions in SMEFT framework",
+        "authors": "S. Kala, S. Nandi",
+        "status": "published",
+        "note": "",
+        "journal": "<i>JHEP</i> 11 (2026) 106",
+        "doi": "10.1007/JHEP11(2026)106",
+        "arxiv": "2602.10201",
+        "topics": [
+          "top"
+        ]
+      },
+      {
+        "year": 2025,
+        "title": "Constraining anomalous <i>Wtb</i> and related SMEFT couplings using low-energy and electroweak precision observables",
+        "authors": "S. Kala, L. Kolay, L. Mukherjee, S. Nandi",
+        "status": "published",
+        "note": "",
+        "journal": "<i>JHEP</i> 11 (2025) 071",
+        "doi": "10.1007/JHEP11(2025)071",
+        "arxiv": "2505.07926",
+        "topics": [
+          "flav",
+          "ew",
+          "top"
+        ]
+      },
+      {
+        "year": 2024,
+        "title": "Quantum ballet by gravitational waves: Generating entanglement's dance of revival-collapse and memory within the quantum system",
+        "authors": "P. Nandi, B. R. Majhi, N. Debnath, S. Kala",
+        "status": "published",
+        "note": "",
+        "journal": "<i>Phys. Lett. B</i> 853 (2024) 138706",
+        "doi": "10.1016/j.physletb.2024.138706",
+        "arxiv": "2401.02778",
+        "topics": []
+      },
+      {
+        "year": 2024,
+        "title": "Magnetically induced Schrödinger cat states: The shadow of a quantum space",
+        "authors": "P. Nandi, N. Debnath, S. Kala, A. S. Majumdar",
+        "status": "published",
+        "note": "",
+        "journal": "<i>Phys. Rev. A</i> 110 (2024) 032204",
+        "doi": "10.1103/PhysRevA.110.032204",
+        "arxiv": "2309.16895",
+        "topics": []
+      }
+    ]
+  },
+  "talks": {
+    "blurb": "Conferences, seminars and posters, in India and Europe.",
+    "items": [
+      {
+        "date": "16–20 December 2026",
+        "title": "From Dark Sector to Precision Data: Running, mixing, and constraints on singlet Dirac fermionic interactions",
+        "url": "https://indico.global/event/18666/contributions/170791/",
+        "flag": "🇮🇳",
+        "place": "XXVII DAE-BRNS HEP Symposium, IIT Hyderabad",
+        "kind": "Parallel talk"
+      },
+      {
+        "date": "18–20 November 2026",
+        "title": "The Top Quark Under SMEFT Precision Lens",
+        "url": "https://indico.global/event/18425/contributions/172117/",
+        "flag": "🇮🇳",
+        "place": "PANE 2026, University of Bodoland, Kokrajhar, Assam",
+        "kind": "Parallel talk"
+      },
+      {
+        "date": "June 2026",
+        "title": "Probing Top Quark Anomalous Effective Couplings Through Precision Studies in the SMEFT Framework",
+        "url": "https://indico.in2p3.fr/event/40075/attachments/102057/158657/Top_SK_IP2I.pdf",
+        "flag": "🇫🇷",
+        "place": "Research visit, IP2I, University of Lyon",
+        "kind": "Colloquium seminar"
+      },
+      {
+        "date": "8–12 June 2026",
+        "title": "A Comprehensive Study of Top-Quark Effective Interactions in the SMEFT Framework",
+        "url": "https://indico.cern.ch/event/1609241/contributions/7048033/",
+        "flag": "🇪🇸",
+        "place": "Higgs and Effective Field Theory (HEFT 2026), University of Valencia",
+        "kind": "Talk"
+      },
+      {
+        "date": "1–5 June 2026",
+        "title": "Operator Mixing and Anomalous Dimensions in a Scalar-Extended Standard Model Effective Field Theory",
+        "url": "https://indico.cern.ch/event/1619305/contributions/7039559/",
+        "flag": "🇨🇭",
+        "place": "Extended Scalar Sector From All Angles, CERN, Geneva",
+        "kind": "Talk"
+      },
+      {
+        "date": "3–8 March 2025",
+        "title": "Constraining Effective <i>Wtb</i> Couplings and SMEFT Correspondence",
+        "url": "",
+        "flag": "🇮🇳",
+        "place": "IITGN Flavour Physics Week: Exploring Quark and Lepton Frontiers, IIT Gandhinagar",
+        "kind": "Poster"
+      }
+    ],
+    "schools": [
+      {
+        "date": "19–30 January 2026",
+        "title": "School for Advanced Topics in Particle Physics: QCD, Effective Field Theories and Nuclear Physics",
+        "place": "ICTS-TIFR, Bengaluru"
+      },
+      {
+        "date": "24–28 November 2025",
+        "title": "HSF-India Scientific Computing Workshop",
+        "place": "IIT Guwahati"
+      },
+      {
+        "date": "24–28 February 2025",
+        "title": "GIAN course: The Standard Model, From Symmetry Principles to Experimental Tests",
+        "place": "JNU, Delhi"
+      },
+      {
+        "date": "9–13 December 2024",
+        "title": "GIAN course: Standard Model Effective Field Theories and applications to Higgs, Neutrino and Dark Matter",
+        "place": "IIT Guwahati"
+      }
+    ],
+    "photos": []
+  },
+  "education": {
+    "blurb": "From Kolkata to Guwahati.",
+    "items": [
+      {
+        "when": "2023 – present",
+        "degree": "PhD, Physics",
+        "place": "Indian Institute of Technology Guwahati",
+        "logo": "img/iitg.png"
+      },
+      {
+        "when": "Jul – Dec 2022",
+        "degree": "Visiting student",
+        "place": "Ashoka University",
+        "logo": "img/ashoka.png"
+      },
+      {
+        "when": "2020 – 2022",
+        "degree": "MSc, Physics",
+        "place": "Ramakrishna Mission Vivekananda Educational and Research Institute",
+        "logo": "img/rkmveri.png"
+      },
+      {
+        "when": "2017 – 2020",
+        "degree": "BSc, Physics",
+        "place": "Surendranath College, University of Calcutta",
+        "logo": "img/calcutta.png"
+      }
+    ]
+  },
+  "group": {
+    "blurb": "High-energy physics theory at IIT Guwahati.",
+    "supervisor": {
+      "name": "Prof. Soumitra Nandi",
+      "role": "PhD supervisor",
+      "affiliation": "Indian Institute of Technology Guwahati, Assam 781039",
+      "inspire": "https://inspirehep.net/authors/1041328?ui-citation-summary=true",
+      "scholar": "https://scholar.google.com/citations?user=wHjKirIAAAAJ&hl=en"
+    },
+    "members": [
+      {
+        "name": "Dr Lopamudra Mukherjee",
+        "url": "https://inspirehep.net/authors/1689369"
+      },
+      {
+        "name": "Dr Ipsita Ray",
+        "url": "https://inspirehep.net/authors/1808332"
+      },
+      {
+        "name": "Dr Shantanu Sahoo",
+        "url": "https://inspirehep.net/authors/1812038"
+      },
+      {
+        "name": "Dr Lipika Kolay",
+        "url": "https://inspirehep.net/authors/2772665"
+      },
+      {
+        "name": "Dr Sonali Patnaik",
+        "url": "https://inspirehep.net/authors/1683397"
+      },
+      {
+        "name": "Dr Utsab Dey",
+        "url": "https://inspirehep.net/authors/2896573"
+      },
+      {
+        "name": "Sonakshi Saha",
+        "url": "https://inspirehep.net/authors/3209507"
+      },
+      {
+        "name": "Snigdha Mahato",
+        "url": ""
+      }
+    ]
+  },
+  "projects": {
+    "blurb": "A tool I build for my own research, and earlier projects.",
+    "featured": {
+      "title": "Flavor Radar",
+      "text": "A research dashboard for hep-ph, hep-ex and hep-lat that reads the arXiv every day so I don't miss a paper.",
+      "points": [
+        "Sorts each day's papers into flavour, EFT, collider, neutrino, dark matter and cosmology, and AI/ML, with abstracts, citations and collaboration tags.",
+        "Follows PRL, PRD, JHEP, EPJC and PLB, monthly hot topics, physics jobs and researchers worldwide.",
+        "Has an AI assistant and an Android app, and updates itself several times a day."
+      ],
+      "links": [
+        {
+          "label": "Open Flavor Radar",
+          "url": "https://subhajitiitg.github.io/arxiv_radar/"
+        },
+        {
+          "label": "Source code",
+          "url": "https://github.com/SubhajitIITG/arxiv_radar"
+        },
+        {
+          "label": "Android app",
+          "url": "https://github.com/SubhajitIITG/arxiv_radar/releases/tag/android-latest"
+        }
+      ],
+      "badge": "2000",
+      "badgeLabel": "archive goes back to"
+    },
+    "earlier": [
+      {
+        "when": "January 2023",
+        "title": "Study of selected observables at hadron colliders",
+        "where": "With Dr M. C. Kumar, IIT Guwahati"
+      },
+      {
+        "when": "July 2022",
+        "title": "Renormalisation of <i>φ</i><sup>4</sup> field theory at one loop and vacuum stability",
+        "where": "With Dr Sanjoy Biswas, RKMVERI"
+      }
+    ]
+  },
+  "contact": {
+    "blurb": "Open to research collaborations in all areas of high-energy physics, from theory to phenomenology.",
+    "items": [
+      {
+        "label": "Institute email",
+        "value": "s.kala@iitg.ac.in",
+        "url": "mailto:s.kala@iitg.ac.in"
+      },
+      {
+        "label": "Personal email",
+        "value": "s.kala.physics@gmail.com",
+        "url": "mailto:s.kala.physics@gmail.com"
+      },
+      {
+        "label": "Address",
+        "value": "Department of Physics, IIT Guwahati, Assam 781039, India",
+        "url": ""
+      }
+    ]
+  },
+  "analytics": {
+    "goatcounter": ""
+  }
+}
