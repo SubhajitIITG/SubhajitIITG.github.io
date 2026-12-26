@@ -370,14 +370,34 @@ function typeset(el) {
     const sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js";
     sc.dataset.goatcounter = `https://${gc}.goatcounter.com/count`; document.body.append(sc);
   }
+  // one ring: a number in the middle, an arc for part/of, a label and a short note below
+  const ring = (val, part, of, key, sub) => {
+    const C = 2 * Math.PI * 42, f = of > 0 ? Math.max(0, Math.min(1, part / of)) : 0;
+    return `<li title="${att(sub)}"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="7"/><circle class="arc" cx="50" cy="50" r="42" fill="none" stroke-width="7" stroke-dasharray="0 ${C}" data-to="${(f * C).toFixed(1)} ${C}"/></svg><b>${val}</b></div><span class="k">${key}</span><span class="sub">${sub}</span></li>`;
+  };
+  const fillRings = (ul) => requestAnimationFrame(() => requestAnimationFrame(() => ul.querySelectorAll(".arc").forEach((c) => c.setAttribute("stroke-dasharray", c.dataset.to))));
+  // talks: how many, in how many countries, and schools, counted from the list itself
+  const TS = $("talk-stats"), TK = data.talks || {};
+  if (TS && TK.showStats !== false) {
+    const items = TK.items || [], talks = items.filter((t) => !/poster/i.test(t.kind || "")), schools = (TK.schools || []).length;
+    const flags = [...items, ...(TK.schools || [])].map((t) => t.flag).filter(Boolean);
+    const count = {}; flags.forEach((f) => (count[f] = (count[f] || 0) + 1));
+    const home = Object.keys(count).sort((a, b) => count[b] - count[a])[0];
+    const nameOf = (f) => { try { const cc = [...f].map((c) => String.fromCharCode(c.codePointAt(0) - 127397)).join(""); return new Intl.DisplayNames(["en"], { type: "region" }).of(cc); } catch (e) { return f; } };
+    const countries = Object.keys(count), abroad = talks.filter((t) => t.flag && t.flag !== home).length;
+    if (talks.length || schools) {
+      const ul = TS.querySelector(".rings");
+      ul.innerHTML = ring(talks.length, abroad, talks.length, "Talks", home ? `${abroad} outside ${nameOf(home)}` : "given")
+        + ring(countries.length, countries.length - (home ? 1 : 0), countries.length, "Countries", countries.map(nameOf).join(", "))
+        + ring(schools, 1, 1, "Schools", "and workshops");
+      ul.setAttribute("aria-label", `${talks.length} talks in ${countries.length} countries, ${schools} schools and workshops`);
+      TS.hidden = false; fillRings(ul);
+    }
+  }
   // live paper, citation and h-index counts from INSPIRE (backup: the copy saved by the daily update)
   const CI = $("cites"), PUBS = data.publications || {};
   if (CI && PUBS.showStats !== false) {
     const aid = ((P.links || []).map((l) => (l.url || "").match(/inspirehep\.net\/authors\/(\d+)/)).find(Boolean) || [])[1];
-    const ring = (val, part, of, key, sub) => {
-      const C = 2 * Math.PI * 42, f = of > 0 ? Math.max(0, Math.min(1, part / of)) : 0;
-      return `<li title="${att(sub)}"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="7"/><circle class="arc" cx="50" cy="50" r="42" fill="none" stroke-width="7" stroke-dasharray="0 ${C}" data-to="${(f * C).toFixed(1)} ${C}"/></svg><b>${val}</b></div><span class="k">${key}</span><span class="sub">${sub}</span></li>`;
-    };
     const put = (s, live) => {
       if (!s || !s.papers) return;
       const pub = s.published != null ? s.published : PUBS.papers ? PUBS.papers.filter((p) => p.status === "published").length : 0;
@@ -389,7 +409,7 @@ function typeset(el) {
       const when = live ? "Live from" : `From ${new Date(s.asOf + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })},`;
       CI.querySelector(".cites-src").innerHTML = `${when} <a href="https://inspirehep.net/authors/${aid}?ui-citation-summary=true">INSPIRE-HEP</a>.`;
       CI.hidden = false;
-      requestAnimationFrame(() => requestAnimationFrame(() => ul.querySelectorAll(".arc").forEach((c) => c.setAttribute("stroke-dasharray", c.dataset.to))));
+      fillRings(ul);
     };
     put(PUBS.stats, false);
     if (aid) {

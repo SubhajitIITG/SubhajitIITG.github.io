@@ -120,7 +120,7 @@ function loadKatex() {
           { row: [{ k: "energy", label: "Energy (GeV)", type: "number" }, { k: "energyTo", label: "Up to (GeV), for a range", type: "number", help: "Leave empty for a single point" }] }],
         summary: (x) => `${x.label || "New topic"} <span style="color:var(--muted)">(${x.energy}${x.energyTo ? "–" + x.energyTo : ""} GeV)</span>` },
     ] },
-    { key: "talks", title: "Talks", base: "talks", fields: [
+    { key: "talks", title: "Talks", base: "talks", fields: [{ k: "showStats", type: "showrings", label: "Show the Talks, Countries and Schools rings under the heading", help: "Counted from the lists below. Posters are not counted as talks; countries come from the flags." },
       { k: "blurb", label: "Short line under the heading" },
       { k: "items", label: "Talks and posters", type: "list", add: "Add a talk", addTop: true, blank: () => ({ date: "", title: "", url: "", flag: "🇮🇳", place: "", kind: "Talk" }),
         item: [{ k: "title", label: "Title", type: "textarea" }, { row: [{ k: "date", label: "Date", help: "For example: 8–12 June 2026" }, { k: "kind", label: "Type", help: "Talk, Parallel talk, Poster, Seminar…" }] },
@@ -316,6 +316,9 @@ function loadKatex() {
             <li>To see the total on this page too, open GoatCounter's <b>Settings</b> and tick <b>Allow adding visitor counts on your website</b>.</li>
             <li>Type the same code in the box below and press <b>Publish</b>.</li></ol>`;
       if (code) fetch(`https://${encodeURIComponent(code)}.goatcounter.com/counter/TOTAL.json`).then((r) => r.ok ? r.json() : Promise.reject()).then((j) => { wrap.querySelector("#gc-total").innerHTML = `<b style="font:400 2rem var(--serif);color:var(--ink)">${esc(j.count)}</b> visits so far`; }).catch(() => { wrap.querySelector("#gc-total").textContent = "To show the total here, tick “Allow adding visitor counts on your website” in GoatCounter's settings."; });
+    } else if (type === "showrings") {
+      wrap.innerHTML = `<div class="checks"><label><input type="checkbox" id="${id}"${obj[f.k] !== false ? " checked" : ""}> ${f.label}</label></div>${help}`;
+      const c = wrap.querySelector("input"); c.onchange = () => { if (c.checked) delete obj[f.k]; else obj[f.k] = false; changed(); };
     } else if (type === "gaid") {
       wrap.innerHTML = `<label for="${id}">${f.label}</label><input id="${id}" type="text" autocomplete="off" spellcheck="false" placeholder="G-XXXXXXXXXX">${help}<p class="hint" style="color:var(--bad);margin:.4rem 0 0" hidden>A measurement ID looks like G-AB12CD34EF.</p>`;
       const inp = wrap.querySelector("input"), warn = wrap.querySelector("p"); inp.value = obj[f.k] ?? "";
