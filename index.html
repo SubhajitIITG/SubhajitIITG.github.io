@@ -72,6 +72,20 @@ a:hover { text-decoration-thickness: 2px; }
 .hero { position: relative; background: var(--night); color: var(--night-ink); overflow: hidden; padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
 .hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 70rem; height: 50rem; background: radial-gradient(closest-side, var(--halo), transparent 70%); pointer-events: none; }
 .hero::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--dots) 1px, transparent 1.2px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%); mask-image: linear-gradient(to bottom, #000 0%, transparent 85%); pointer-events: none; }
+/* pointer over an item: its border glows softly (mouse and trackpad only, not touch) */
+@media (hover: hover) and (pointer: fine) {
+  .hl-card, .edu li, .cbox, .paper, .group li, .map, .sup, .proj, .links a, .tl li::before, .ring svg { transition: box-shadow .25s ease, border-color .25s ease, filter .25s ease, background-color .25s; }
+  .hl-card:hover, .edu li:hover, .cbox:hover, .group li:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--rule));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .paper:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 20px -8px color-mix(in srgb, var(--accent) 40%, transparent); }
+  .sup:hover, .proj:hover, .map:hover {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--glow) 55%, transparent), 0 0 26px -6px color-mix(in srgb, var(--glow) 45%, transparent); }
+  .links a:hover { border-color: var(--glow); box-shadow: 0 0 14px -3px color-mix(in srgb, var(--glow) 60%, transparent); }
+  .tl li:hover::before { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent), 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .rings li:hover .ring svg { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+}
+@media (prefers-reduced-motion: reduce) { .hl-card, .edu li, .cbox, .paper, .sup, .proj, .links a { transition: none; } }
 /* hero background patterns, chosen in the admin (default: dot grid) */
 :root[data-hero="grid"] .hero::after { background-image: linear-gradient(var(--dots) 1px, transparent 1px), linear-gradient(90deg, var(--dots) 1px, transparent 1px); background-size: 34px 34px; }
 :root[data-hero="tracks"] .hero::after { background-image: none; background-color: var(--dots); filter: brightness(1.25);
@@ -191,6 +205,7 @@ ol.papers { list-style: none; padding: 0; margin: 0; }
 .tl li:last-child { padding-bottom: 0; }
 .tl li::before { content: ""; position: absolute; left: -1.6rem; top: .45rem; width: .75rem; height: .75rem; border-radius: 50%; background: var(--page); border: 2px solid var(--accent); }
 .tl li.now::before { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+@media (hover: hover) and (pointer: fine) { .tl li.now:hover::before { box-shadow: 0 0 0 5px var(--accent-soft), 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent); } }
 .tl .when { font-size: .85rem; font-weight: 600; color: var(--accent); }
 .tl .what { font: 400 1.22rem/1.35 var(--serif); margin: .1rem 0 .2rem; }
 .tl .what a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent); }
@@ -204,6 +219,7 @@ ol.papers { list-style: none; padding: 0; margin: 0; }
 .edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
 .edu li { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 1.1rem 1.2rem 1.2rem; }
 .edu li:first-child { border-color: var(--accent); box-shadow: inset 0 3px var(--accent); }
+@media (hover: hover) and (pointer: fine) { .edu li:first-child:hover { box-shadow: inset 0 3px var(--accent), 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 45%, transparent); } }
 .edu .logo { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: #fff; border: 1px solid var(--rule); overflow: hidden; margin-bottom: .9rem; }
 .edu .logo img { width: 86%; height: 86%; object-fit: contain; }
 .edu .logo.mono { background: var(--accent-soft); color: var(--accent); font: 400 1.25rem var(--serif); }
