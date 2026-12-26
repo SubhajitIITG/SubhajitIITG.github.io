@@ -79,7 +79,7 @@ function typeset(el) {
     P.links.map((l) => `<li><a href="${att(l.url)}">${l.label}</a></li>`).join("");
   $("map-caption").innerHTML = P.mapCaption || "";
   $("updated").textContent = data.updated || "";
-  document.querySelectorAll("[data-blurb]").forEach((el) => { el.innerHTML = (data[el.dataset.blurb] || {}).blurb || ""; });
+  document.querySelectorAll("[data-blurb]").forEach((el) => { el.innerHTML = (data[el.dataset.blurb] || {}).blurb || ""; el.hidden = !el.innerHTML.trim(); });
 
   // ---------- research ----------
   $("research-intro").innerHTML = data.research.intro;
@@ -115,7 +115,7 @@ function typeset(el) {
   // ---------- photos: highlights, gallery, group (each hidden until it has something) ----------
   const LB = [];  // every enlargeable picture, in page order
   let lbGroup = 0;  // pictures that belong together (one highlight card, the gallery, the group photos)
-  const lbBtn = (src, cap, cls, desc) => { LB.push({ src, cap, desc, g: lbGroup }); return `<button type="button" class="${cls || ""}" data-lb="${LB.length - 1}" aria-label="Enlarge: ${att(words(cap))}"><img src="${att(src)}" alt="${att(words(cap))}" loading="lazy"></button>`; };
+  const lbBtn = (src, cap, cls, desc) => { LB.push({ src, cap, desc, g: lbGroup }); return `<button type="button" class="${cls || ""}" data-lb="${LB.length - 1}" aria-label="Enlarge: ${att(words(cap))}"><img data-src="${att(src)}" alt="${att(words(cap))}" decoding="async"></button>`; };
   const plain = (h) => String(h ?? "").replace(/<[^>]+>/g, "");
   // shorten without cutting a $…$ formula in half
   const short = (h, n) => { const t = plain(h); if (t.length <= n) return t; let c = t.slice(0, n); const re = /\$\$[^$]+\$\$|\$[^$]+\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g; let end = 0; while (re.exec(c)) end = re.lastIndex; const rest = c.slice(end).search(/\$|\\[[(]/); if (rest >= 0) c = c.slice(0, end + rest); return c.trimEnd() + "…"; };
@@ -381,6 +381,16 @@ function typeset(el) {
   new ResizeObserver(() => { const n = box.clientWidth < 640; if (n !== narrow) { narrow = n; draw(); } }).observe(box);
   draw();
 
+  // pictures in highlight cards and sliders load only when their card comes near the screen
+  // (browsers otherwise fetch every hidden slide on the first visit)
+  const wake = (g, near) => { if (!g) return; g.querySelectorAll("img[data-src]").forEach((im) => { im.src = im.dataset.src; im.removeAttribute("data-src"); }); if (!near && g.matches(".hl-card")) wake(g.nextElementSibling, true); };
+  const lazyGroups = new Set([...document.querySelectorAll("img[data-src]")].map((im) => im.closest(".hl-card, .slider, li, figure") || im.parentElement));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { wake(e.target); io.unobserve(e.target); } }), { rootMargin: "700px 0px" });
+    lazyGroups.forEach((g) => io.observe(g));
+  } else lazyGroups.forEach((g) => wake(g));
+  // opening the enlarged view, printing, or a jump link: make sure nothing is left blank
+  window.addEventListener("beforeprint", () => lazyGroups.forEach((g) => wake(g)));
   // colour preview picker, shown only when a ?theme= link is used
   if (root.hasAttribute("data-preview")) {
     const pk = document.querySelector(".themes"), cur = root.dataset.theme;

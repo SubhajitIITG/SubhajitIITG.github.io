@@ -36,7 +36,7 @@ window.pickTheme = (every, list) => { const P = { hour: 36e5, "6h": 216e5, day: 
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --page: #fbfaf8; --surface: #ffffff; --ink: #2a1219; --ink-2: #5b4148; --muted: #85707a; --rule: #ece2e4;
+  --page: #fbfaf8; --surface: #ffffff; --ink: #2a1219; --ink-2: #5b4148; --muted: #806a74; --rule: #ece2e4;
   --accent: #7a1f3d; --accent-soft: #f6e8ec; --amber: #56621a; --amber-soft: #eef0dc;
   --night: #4a1023; --night-2: #5c1830; --night-ink: #fbf3f4; --night-sub: #e2bcc6; --night-rule: #7a3550;
   --glow: #d3dc96; --glow-amber: #f4cf86;
@@ -197,6 +197,8 @@ ol.papers { list-style: none; padding: 0; margin: 0; }
 .pill { display: inline-block; font-size: .78rem; font-weight: 500; padding: .12rem .6rem; border-radius: 99px; }
 .pill.pre { background: var(--accent-soft); color: var(--accent); }
 .pill.acc { background: var(--amber-soft); color: var(--amber); }
+.pill.pre { color: color-mix(in srgb, var(--accent) 78%, var(--ink)); } .pill.acc { color: color-mix(in srgb, var(--amber) 72%, var(--ink)); }
+@media (prefers-color-scheme: dark) { .pill.pre { color: var(--accent); } .pill.acc { color: var(--amber); } }
 .katex { font-size: 1.06em; }
 .pill.conf { border: 1px solid var(--rule); color: var(--ink-2); }
 .chips { display: inline-flex; flex-wrap: wrap; gap: .35rem; }
@@ -289,7 +291,7 @@ footer a { color: var(--night-sub); }
 
 /* alternative colour schemes, chosen with ?theme=olive or ?theme=navy */
 :root[data-theme="olive"] {
-  --page: #fafaf5; --surface: #ffffff; --ink: #1f2414; --ink-2: #4c5340; --muted: #767c68; --rule: #e2e5d6;
+  --page: #fafaf5; --surface: #ffffff; --ink: #1f2414; --ink-2: #4c5340; --muted: #6c715e; --rule: #e2e5d6;
   --accent: #546a2c; --accent-soft: #eef2e1; --amber: #8a6510; --amber-soft: #f7efd3;
   --night: #2f3a1c; --night-ink: #f8f7ee; --night-sub: #cfd4b4; --night-rule: #56633a;
   --glow: #ecd796; --glow-amber: #f6efc8;
@@ -297,7 +299,7 @@ footer a { color: var(--night-sub); }
   --map-a: rgba(62,76,38,.82); --map-b: rgba(38,48,22,.66); --band-1: rgba(248,247,238,.04); --band-2: rgba(248,247,238,.08); --band-line: rgba(225,230,195,.22); --track: rgba(236,215,150,.35);
 }
 :root[data-theme="navy"] {
-  --page: #f6f7fb; --surface: #ffffff; --ink: #14213d; --ink-2: #48526e; --muted: #6f7893; --rule: #dde2ee;
+  --page: #f6f7fb; --surface: #ffffff; --ink: #14213d; --ink-2: #48526e; --muted: #626c87; --rule: #dde2ee;
   --accent: #2a49d6; --accent-soft: #e7ecfc; --amber: #a86d00; --amber-soft: #fff3d6;
   --night: #0b1636; --night-ink: #eef2ff; --night-sub: #a3b2d8; --night-rule: #24346a;
   --glow: #8fb0ff; --glow-amber: #ffcf70;
@@ -311,7 +313,7 @@ footer a { color: var(--night-sub); }
     --accent: #8fb0ff; --accent-soft: #1c2a52; --amber: #ffcf70; --amber-soft: #2e2817; --night: #0b1636; }
 }
 :root[data-theme="teal"] {
-  --page: #f7faf9; --surface: #ffffff; --ink: #142624; --ink-2: #445854; --muted: #6d7f7b; --rule: #dce7e4;
+  --page: #f7faf9; --surface: #ffffff; --ink: #142624; --ink-2: #445854; --muted: #61736f; --rule: #dce7e4;
   --accent: #17676a; --accent-soft: #e2f0ef; --amber: #8f5a12; --amber-soft: #f8ecd8;
   --night: #0f3a3c; --night-ink: #f1f8f6; --night-sub: #a9cbc6; --night-rule: #2a5d5e;
   --glow: #f0c48a; --glow-amber: #f7e3b5;
@@ -319,7 +321,7 @@ footer a { color: var(--night-sub); }
   --map-a: rgba(20,72,74,.82); --map-b: rgba(10,46,48,.66); --band-1: rgba(241,248,246,.04); --band-2: rgba(241,248,246,.08); --band-line: rgba(190,225,220,.22); --track: rgba(240,196,138,.35);
 }
 :root[data-theme="charcoal"] {
-  --page: #faf9f7; --surface: #ffffff; --ink: #22201c; --ink-2: #545049; --muted: #7d786f; --rule: #e6e2db;
+  --page: #faf9f7; --surface: #ffffff; --ink: #22201c; --ink-2: #545049; --muted: #726d65; --rule: #e6e2db;
   --accent: #8a6a2b; --accent-soft: #f4eddd; --amber: #8a6a2b; --amber-soft: #f4eddd;
   --night: #262422; --night-ink: #f6f3ee; --night-sub: #c4bdb1; --night-rule: #47433d;
   --glow: #d4b26a; --glow-amber: #efd9a6;
@@ -327,7 +329,7 @@ footer a { color: var(--night-sub); }
   --map-a: rgba(52,49,45,.85); --map-b: rgba(34,32,30,.7); --band-1: rgba(246,243,238,.04); --band-2: rgba(246,243,238,.07); --band-line: rgba(230,222,205,.2); --track: rgba(212,178,106,.35);
 }
 :root[data-theme="slate"] {
-  --page: #f7f8fa; --surface: #ffffff; --ink: #1d2430; --ink-2: #4a5464; --muted: #747d8c; --rule: #dfe3ea;
+  --page: #f7f8fa; --surface: #ffffff; --ink: #1d2430; --ink-2: #4a5464; --muted: #666f7d; --rule: #dfe3ea;
   --accent: #a2522c; --accent-soft: #f6e9e1; --amber: #a2522c; --amber-soft: #f6e9e1;
   --night: #2a3442; --night-ink: #f3f5f8; --night-sub: #b5bfcd; --night-rule: #485466;
   --glow: #e6a77f; --glow-amber: #f4d2b6;
@@ -344,7 +346,7 @@ footer a { color: var(--night-sub); }
 }
 /* more colour schemes */
 :root[data-theme="midnight"] {
-  --page: #f7f8fc; --surface: #ffffff; --ink: #161a33; --ink-2: #474c6b; --muted: #727793; --rule: #e0e2ee;
+  --page: #f7f8fc; --surface: #ffffff; --ink: #161a33; --ink-2: #474c6b; --muted: #676c87; --rule: #e0e2ee;
   --accent: #3e47b5; --accent-soft: #e8e9fa; --amber: #0f7f86; --amber-soft: #def4f3;
   --night: #141a3c; --night-ink: #eef0ff; --night-sub: #aab0d8; --night-rule: #2d3566;
   --glow: #7fe0e6; --glow-amber: #c9bcff;
@@ -352,7 +354,7 @@ footer a { color: var(--night-sub); }
   --map-a: rgba(30,38,84,.82); --map-b: rgba(18,23,56,.68); --band-1: rgba(238,240,255,.04); --band-2: rgba(238,240,255,.08); --band-line: rgba(170,176,216,.22); --track: rgba(127,224,230,.35);
 }
 :root[data-theme="plum"] {
-  --page: #fcf9fa; --surface: #ffffff; --ink: #2a1626; --ink-2: #5c4357; --muted: #86707f; --rule: #eee2ea;
+  --page: #fcf9fa; --surface: #ffffff; --ink: #2a1626; --ink-2: #5c4357; --muted: #7f6978; --rule: #eee2ea;
   --accent: #7c3a72; --accent-soft: #f5e7f1; --amber: #a2593c; --amber-soft: #f8e9e1;
   --night: #3a1d38; --night-ink: #fbf2f6; --night-sub: #ddbfd2; --night-rule: #5f3a5b;
   --glow: #ecbba0; --glow-amber: #f6dcc8;
@@ -360,7 +362,7 @@ footer a { color: var(--night-sub); }
   --map-a: rgba(74,38,70,.84); --map-b: rgba(48,22,46,.68); --band-1: rgba(251,242,246,.04); --band-2: rgba(251,242,246,.08); --band-line: rgba(235,205,222,.22); --track: rgba(236,187,160,.38);
 }
 :root[data-theme="ocean"] {
-  --page: #f6f9fb; --surface: #ffffff; --ink: #11232f; --ink-2: #425663; --muted: #6c7f8b; --rule: #dbe5eb;
+  --page: #f6f9fb; --surface: #ffffff; --ink: #11232f; --ink-2: #425663; --muted: #5d707c; --rule: #dbe5eb;
   --accent: #19638e; --accent-soft: #e2eff7; --amber: #9a6a1a; --amber-soft: #f7eedb;
   --night: #0c2f45; --night-ink: #eef6fa; --night-sub: #a4c3d4; --night-rule: #24506b;
   --glow: #f2d49b; --glow-amber: #f8e7c6;
@@ -368,7 +370,7 @@ footer a { color: var(--night-sub); }
   --map-a: rgba(18,64,92,.84); --map-b: rgba(10,40,60,.68); --band-1: rgba(238,246,250,.04); --band-2: rgba(238,246,250,.08); --band-line: rgba(180,212,228,.22); --track: rgba(242,212,155,.38);
 }
 :root[data-theme="cosmic"] {
-  --page: #f8f7fb; --surface: #ffffff; --ink: #1a1626; --ink-2: #4b4560; --muted: #78728b; --rule: #e4e1ec;
+  --page: #f8f7fb; --surface: #ffffff; --ink: #1a1626; --ink-2: #4b4560; --muted: #706b83; --rule: #e4e1ec;
   --accent: #5d40a8; --accent-soft: #eee9f9; --amber: #8f6a12; --amber-soft: #f7efd6;
   --night: #120e1f; --night-ink: #f4f1fb; --night-sub: #b4abcc; --night-rule: #2f2846;
   --glow: #f0c75e; --glow-amber: #f7e3a8;
@@ -376,7 +378,7 @@ footer a { color: var(--night-sub); }
   --map-a: rgba(34,26,58,.86); --map-b: rgba(18,14,31,.72); --band-1: rgba(244,241,251,.04); --band-2: rgba(244,241,251,.08); --band-line: rgba(200,190,230,.2); --track: rgba(240,199,94,.38);
 }
 :root[data-theme="sage"] {
-  --page: #f8f9f7; --surface: #ffffff; --ink: #1c2420; --ink-2: #4b5650; --muted: #77817b; --rule: #e1e6e2;
+  --page: #f8f9f7; --surface: #ffffff; --ink: #1c2420; --ink-2: #4b5650; --muted: #67706b; --rule: #e1e6e2;
   --accent: #a4532c; --accent-soft: #f7e9e1; --amber: #4f6d5d; --amber-soft: #e6efe9;
   --night: #34413a; --night-ink: #f3f6f3; --night-sub: #bccabf; --night-rule: #55635a;
   --glow: #e9a273; --glow-amber: #f3d5bd;
@@ -384,7 +386,7 @@ footer a { color: var(--night-sub); }
   --map-a: rgba(62,76,68,.86); --map-b: rgba(40,50,44,.7); --band-1: rgba(243,246,243,.04); --band-2: rgba(243,246,243,.08); --band-line: rgba(210,225,214,.22); --track: rgba(233,162,115,.38);
 }
 :root[data-theme="espresso"] {
-  --page: #fbf9f7; --surface: #ffffff; --ink: #24190f; --ink-2: #57483c; --muted: #827365; --rule: #ece4dc;
+  --page: #fbf9f7; --surface: #ffffff; --ink: #24190f; --ink-2: #57483c; --muted: #7a6c5e; --rule: #ece4dc;
   --accent: #9a5714; --accent-soft: #f7ecdf; --amber: #9a5714; --amber-soft: #f7ecdf;
   --night: #2b1d17; --night-ink: #f8f2ec; --night-sub: #d2bfae; --night-rule: #4d3a30;
   --glow: #eaa548; --glow-amber: #f5d7a6;
@@ -631,6 +633,6 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 <div class="draft-note" id="draft-note" hidden>Preview of unpublished changes</div>
 <div class="load-fail" id="load-fail" role="alert" hidden>Part of this page didn't load. <button type="button" onclick="location.replace(location.pathname + '?fresh=' + Date.now() + location.hash)">Reload the page</button></div>
 
-<script src="site.js?v=ab0f5a5b82"></script>
+<script src="site.js?v=336630a7bc"></script>
 </body>
 </html>
