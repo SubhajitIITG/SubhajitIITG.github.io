@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://subhajitiitg.github.io/img/og-card.jpg">
 <meta name="theme-color" content="#2a3442">
 <script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"Person","name":"Subhajit Kala","url":"https://subhajitiitg.github.io/","jobTitle":"PhD researcher in theoretical high-energy physics","affiliation":{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Guwahati"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Ramakrishna Mission Vivekananda Educational and Research Institute"},{"@type":"CollegeOrUniversity","name":"Surendranath College, University of Calcutta"}],"knowsAbout":["SMEFT and LEFT","Top-quark physics","Electric dipole moments","Dark matter EFTs","Future colliders"],"sameAs":["https://inspirehep.net/authors/2704894?ui-citation-summary=true","https://scholar.google.com/citations?user=iNGt4c4AAAAJ&hl=en","https://orcid.org/0000-0001-5915-0212","https://www.researchgate.net/profile/Subhajit-Kala-2","https://github.com/SubhajitIITG"],"image":"https://subhajitiitg.github.io/img/portrait.jpg"}</script>
-<script>(() => { const t = new URLSearchParams(location.search).get("theme"); if (["wine", "olive", "navy", "teal", "charcoal", "slate"].includes(t)) { document.documentElement.dataset.theme = t; document.documentElement.dataset.preview = ""; } })();</script>
+<script>(() => { const t = new URLSearchParams(location.search).get("theme"); if (["wine", "olive", "navy", "teal", "charcoal", "slate", "midnight", "plum", "ocean", "cosmic", "sage", "espresso"].includes(t)) { document.documentElement.dataset.theme = t; document.documentElement.dataset.preview = ""; } })();</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,6 +72,13 @@ a:hover { text-decoration-thickness: 2px; }
 .hero { position: relative; background: var(--night); color: var(--night-ink); overflow: hidden; padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
 .hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 70rem; height: 50rem; background: radial-gradient(closest-side, var(--halo), transparent 70%); pointer-events: none; }
 .hero::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--dots) 1px, transparent 1.2px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%); mask-image: linear-gradient(to bottom, #000 0%, transparent 85%); pointer-events: none; }
+/* hero background patterns, chosen in the admin (default: dot grid) */
+:root[data-hero="grid"] .hero::after { background-image: linear-gradient(var(--dots) 1px, transparent 1px), linear-gradient(90deg, var(--dots) 1px, transparent 1px); background-size: 34px 34px; }
+:root[data-hero="tracks"] .hero::after { background-image: none; background-color: var(--dots); filter: brightness(1.25);
+  -webkit-mask-image: url("img/tracks.svg"), linear-gradient(to bottom, #000 0%, transparent 92%); mask-image: url("img/tracks.svg"), linear-gradient(to bottom, #000 0%, transparent 92%);
+  -webkit-mask-size: cover, 100% 100%; mask-size: cover, 100% 100%; -webkit-mask-position: right top, 0 0; mask-position: right top, 0 0; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+:root[data-hero="plain"] .hero::after { display: none; }
 .hero .wrap { position: relative; z-index: 1; }
 .hero-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: center; }
 @media (max-width: 900px) { .hero-top { grid-template-columns: 1fr; } }
@@ -304,6 +311,69 @@ footer a { color: var(--night-sub); }
   :root[data-theme="slate"] { --page: #12161c; --surface: #1a2028; --ink: #ebeef3; --ink-2: #bcc4d0; --muted: #8e98a7; --rule: #2e3644;
     --accent: #eab08c; --accent-soft: #33261f; --amber: #eab08c; --amber-soft: #33261f; --night: #222a36; }
 }
+/* more colour schemes */
+:root[data-theme="midnight"] {
+  --page: #f7f8fc; --surface: #ffffff; --ink: #161a33; --ink-2: #474c6b; --muted: #727793; --rule: #e0e2ee;
+  --accent: #3e47b5; --accent-soft: #e8e9fa; --amber: #0f7f86; --amber-soft: #def4f3;
+  --night: #141a3c; --night-ink: #eef0ff; --night-sub: #aab0d8; --night-rule: #2d3566;
+  --glow: #7fe0e6; --glow-amber: #c9bcff;
+  --halo: rgba(110,120,255,.3); --halo-2: rgba(127,224,230,.3); --dots: rgba(170,176,216,.17); --pill-hover: rgba(127,224,230,.12);
+  --map-a: rgba(30,38,84,.82); --map-b: rgba(18,23,56,.68); --band-1: rgba(238,240,255,.04); --band-2: rgba(238,240,255,.08); --band-line: rgba(170,176,216,.22); --track: rgba(127,224,230,.35);
+}
+:root[data-theme="plum"] {
+  --page: #fcf9fa; --surface: #ffffff; --ink: #2a1626; --ink-2: #5c4357; --muted: #86707f; --rule: #eee2ea;
+  --accent: #7c3a72; --accent-soft: #f5e7f1; --amber: #a2593c; --amber-soft: #f8e9e1;
+  --night: #3a1d38; --night-ink: #fbf2f6; --night-sub: #ddbfd2; --night-rule: #5f3a5b;
+  --glow: #ecbba0; --glow-amber: #f6dcc8;
+  --halo: rgba(236,187,160,.24); --halo-2: rgba(200,110,170,.32); --dots: rgba(235,205,222,.14); --pill-hover: rgba(236,187,160,.12);
+  --map-a: rgba(74,38,70,.84); --map-b: rgba(48,22,46,.68); --band-1: rgba(251,242,246,.04); --band-2: rgba(251,242,246,.08); --band-line: rgba(235,205,222,.22); --track: rgba(236,187,160,.38);
+}
+:root[data-theme="ocean"] {
+  --page: #f6f9fb; --surface: #ffffff; --ink: #11232f; --ink-2: #425663; --muted: #6c7f8b; --rule: #dbe5eb;
+  --accent: #19638e; --accent-soft: #e2eff7; --amber: #9a6a1a; --amber-soft: #f7eedb;
+  --night: #0c2f45; --night-ink: #eef6fa; --night-sub: #a4c3d4; --night-rule: #24506b;
+  --glow: #f2d49b; --glow-amber: #f8e7c6;
+  --halo: rgba(80,170,220,.26); --halo-2: rgba(242,212,155,.26); --dots: rgba(180,212,228,.15); --pill-hover: rgba(242,212,155,.12);
+  --map-a: rgba(18,64,92,.84); --map-b: rgba(10,40,60,.68); --band-1: rgba(238,246,250,.04); --band-2: rgba(238,246,250,.08); --band-line: rgba(180,212,228,.22); --track: rgba(242,212,155,.38);
+}
+:root[data-theme="cosmic"] {
+  --page: #f8f7fb; --surface: #ffffff; --ink: #1a1626; --ink-2: #4b4560; --muted: #78728b; --rule: #e4e1ec;
+  --accent: #5d40a8; --accent-soft: #eee9f9; --amber: #8f6a12; --amber-soft: #f7efd6;
+  --night: #120e1f; --night-ink: #f4f1fb; --night-sub: #b4abcc; --night-rule: #2f2846;
+  --glow: #f0c75e; --glow-amber: #f7e3a8;
+  --halo: rgba(130,90,230,.3); --halo-2: rgba(240,199,94,.22); --dots: rgba(225,215,255,.24); --pill-hover: rgba(240,199,94,.12);
+  --map-a: rgba(34,26,58,.86); --map-b: rgba(18,14,31,.72); --band-1: rgba(244,241,251,.04); --band-2: rgba(244,241,251,.08); --band-line: rgba(200,190,230,.2); --track: rgba(240,199,94,.38);
+}
+:root[data-theme="sage"] {
+  --page: #f8f9f7; --surface: #ffffff; --ink: #1c2420; --ink-2: #4b5650; --muted: #77817b; --rule: #e1e6e2;
+  --accent: #a4532c; --accent-soft: #f7e9e1; --amber: #4f6d5d; --amber-soft: #e6efe9;
+  --night: #34413a; --night-ink: #f3f6f3; --night-sub: #bccabf; --night-rule: #55635a;
+  --glow: #e9a273; --glow-amber: #f3d5bd;
+  --halo: rgba(233,162,115,.22); --halo-2: rgba(150,190,165,.3); --dots: rgba(210,225,214,.14); --pill-hover: rgba(233,162,115,.12);
+  --map-a: rgba(62,76,68,.86); --map-b: rgba(40,50,44,.7); --band-1: rgba(243,246,243,.04); --band-2: rgba(243,246,243,.08); --band-line: rgba(210,225,214,.22); --track: rgba(233,162,115,.38);
+}
+:root[data-theme="espresso"] {
+  --page: #fbf9f7; --surface: #ffffff; --ink: #24190f; --ink-2: #57483c; --muted: #827365; --rule: #ece4dc;
+  --accent: #9a5714; --accent-soft: #f7ecdf; --amber: #9a5714; --amber-soft: #f7ecdf;
+  --night: #2b1d17; --night-ink: #f8f2ec; --night-sub: #d2bfae; --night-rule: #4d3a30;
+  --glow: #eaa548; --glow-amber: #f5d7a6;
+  --halo: rgba(234,165,72,.22); --halo-2: rgba(234,165,72,.32); --dots: rgba(235,215,195,.13); --pill-hover: rgba(234,165,72,.12);
+  --map-a: rgba(58,40,32,.86); --map-b: rgba(38,26,20,.7); --band-1: rgba(248,242,236,.04); --band-2: rgba(248,242,236,.08); --band-line: rgba(235,215,195,.2); --track: rgba(234,165,72,.38);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="midnight"] { --page: #0d1024; --surface: #151a35; --ink: #e9ebfa; --ink-2: #b8bcda; --muted: #8b90b3; --rule: #262c52;
+    --accent: #8f97ff; --accent-soft: #1d2350; --amber: #7fe0e6; --amber-soft: #142f3a; --night: #10153a; }
+  :root[data-theme="plum"] { --page: #170e16; --surface: #22151f; --ink: #f5e9f0; --ink-2: #d4bccb; --muted: #a2899a; --rule: #3a2636;
+    --accent: #e3a6d4; --accent-soft: #3a1f36; --amber: #ecbba0; --amber-soft: #36231c; --night: #2c1529; }
+  :root[data-theme="ocean"] { --page: #0b1922; --surface: #11232f; --ink: #e6f0f5; --ink-2: #b4c8d3; --muted: #869ca8; --rule: #213a49;
+    --accent: #7fc0e6; --accent-soft: #15324a; --amber: #f2d49b; --amber-soft: #2f2a1d; --night: #0a2738; }
+  :root[data-theme="cosmic"] { --page: #0c0a14; --surface: #15121f; --ink: #efebfa; --ink-2: #c3bbd9; --muted: #948ca9; --rule: #2a2440;
+    --accent: #b9a2ff; --accent-soft: #241c40; --amber: #f0c75e; --amber-soft: #2f2817; --night: #0f0b1a; }
+  :root[data-theme="sage"] { --page: #121614; --surface: #1a201d; --ink: #ecf1ed; --ink-2: #c2ccc5; --muted: #929d96; --rule: #2d3631;
+    --accent: #eeaa7e; --accent-soft: #352419; --amber: #a9c9b5; --amber-soft: #1f2d25; --night: #2b3630; }
+  :root[data-theme="espresso"] { --page: #15100c; --surface: #1f1712; --ink: #f4ede6; --ink-2: #d2c3b5; --muted: #a39282; --rule: #3a2d24;
+    --accent: #eaa548; --accent-soft: #33240f; --amber: #eaa548; --amber-soft: #33240f; --night: #24180f; }
+}
 .themes { flex-wrap: wrap; max-width: calc(100vw - 2rem); }
 .themes { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; display: flex; gap: .4rem; align-items: center; padding: .45rem .55rem .45rem .9rem; border-radius: 99px; background: var(--surface); border: 1px solid var(--rule); box-shadow: 0 10px 30px -12px rgba(0,0,0,.35); font-size: .85rem; color: var(--ink-2); }
 .themes a { width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--rule); }
@@ -502,12 +572,12 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 <footer><div class="wrap"><span class="sig" id="sig">Subhajit Kala</span><span>Theoretical high-energy physics, IIT Guwahati. Updated <span id="updated"></span>. <a href="https://github.com/SubhajitIITG">GitHub</a></span></div></footer>
 
 <nav class="themes" aria-label="Colour scheme preview" hidden>Colours
-  <a href="?theme=wine" style="background:#4a1023" aria-label="Wine"></a><a href="?theme=olive" style="background:#2f3a1c" aria-label="Olive"></a><a href="?theme=navy" style="background:#0b1636" aria-label="Navy"></a><a href="?theme=teal" style="background:#0f3a3c" aria-label="Teal"></a><a href="?theme=charcoal" style="background:#262422" aria-label="Charcoal"></a><a href="?theme=slate" style="background:#2a3442" aria-label="Slate"></a>
+  <a href="?theme=wine" style="background:#4a1023" aria-label="Wine"></a><a href="?theme=olive" style="background:#2f3a1c" aria-label="Olive"></a><a href="?theme=navy" style="background:#0b1636" aria-label="Navy"></a><a href="?theme=teal" style="background:#0f3a3c" aria-label="Teal"></a><a href="?theme=charcoal" style="background:#262422" aria-label="Charcoal"></a><a href="?theme=slate" style="background:#2a3442" aria-label="Slate"></a><a href="?theme=midnight" style="background:#141a3c" aria-label="Midnight"></a><a href="?theme=plum" style="background:#3a1d38" aria-label="Plum and rose gold"></a><a href="?theme=ocean" style="background:#0c2f45" aria-label="Ocean and sand"></a><a href="?theme=cosmic" style="background:#120e1f" aria-label="Cosmic gold"></a><a href="?theme=sage" style="background:#34413a" aria-label="Sage and rust"></a><a href="?theme=espresso" style="background:#2b1d17" aria-label="Espresso and saffron"></a>
 </nav>
 <dialog class="lb" id="lb" aria-label="Photo"><img id="lb-img" alt=""><div class="cap" id="lb-cap"></div><button class="ctl prev" id="lb-prev" aria-label="Previous">‹</button><button class="ctl next" id="lb-next" aria-label="Next">›</button><button class="ctl close" id="lb-close" aria-label="Close">×</button></dialog>
 <div class="draft-note" id="draft-note" hidden>Preview of unpublished changes</div>
 <div class="load-fail" id="load-fail" role="alert" hidden>Part of this page didn't load. <button type="button" onclick="location.replace(location.pathname + '?fresh=' + Date.now() + location.hash)">Reload the page</button></div>
 
-<script src="site.js?v=072beefeed"></script>
+<script src="site.js?v=a5bf778920"></script>
 </body>
 </html>

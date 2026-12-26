@@ -36,6 +36,16 @@ function typeset(el) {
   }
   const root = document.documentElement;
   if (!qs.has("theme") && data.theme) root.dataset.theme = data.theme;
+  // design options from the admin: hero background and light/dark
+  const hero = qs.get("hero") || data.hero; if (["grid", "tracks", "plain"].includes(hero)) root.dataset.hero = hero;
+  const mode = qs.get("mode") || data.mode;
+  if (mode === "light" || mode === "dark") {
+    // turn the "follow the device" dark-mode rules off, or on for everyone
+    for (const sh of document.styleSheets) { let rules; try { rules = sh.cssRules; } catch (e) { continue; }
+      for (let i = rules.length - 1; i >= 0; i--) { const r = rules[i];
+        if (r.media && /prefers-color-scheme:\s*dark/.test(r.media.mediaText)) { if (mode === "light") sh.deleteRule(i); else r.media.mediaText = "all"; } } }
+    root.style.colorScheme = mode;
+  }
   if (draft) document.getElementById("draft-note").hidden = false;
   // typeface pairing chosen in the admin panel (or ?font= to preview)
   const FONTS = {

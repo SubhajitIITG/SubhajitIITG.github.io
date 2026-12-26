@@ -161,7 +161,7 @@ function loadKatex() {
         thumb: (x) => x.src, summary: (x) => `${esc(x.caption) || "Photo"}${x.date ? ` <span style="color:var(--muted)">${esc(x.date)}</span>` : ""}` },
     ] },
     { key: "layout", group: "site", title: "Sections", hint: "Switch parts of the page off without deleting anything. Highlights and Gallery also hide by themselves while they're empty.", base: null, fields: [{ k: "hide", label: "Show these sections on the page", type: "hide" }] },
-    { key: "appearance", group: "site", title: "Colours and fonts", hint: "What every visitor sees. Choose, then press Publish.", base: null, fields: [{ k: "theme", label: "Colour scheme", type: "theme" }, { k: "font", label: "Typefaces", type: "font" }] },
+    { key: "appearance", group: "site", title: "Colours and fonts", hint: "What every visitor sees. Choose, then press Publish.", base: null, fields: [{ k: "theme", label: "Colour scheme", type: "theme" }, { k: "font", label: "Typefaces", type: "font" }, { k: "hero", label: "Background behind your name", type: "choice", options: [["", "Dot grid"], ["grid", "Graph paper"], ["tracks", "Particle tracks"], ["plain", "Plain"]], preview: "hero" }, { k: "mode", label: "Light or dark", type: "choice", options: [["", "Follow each visitor's device"], ["light", "Always light"], ["dark", "Always dark"]], preview: "mode" }] },
     { key: "visitors", group: "site", title: "Visitors", hint: "Count visits with GoatCounter (free, no cookies) and, if you like, Google Analytics.", base: "analytics", fields: [{ type: "visitors" }, { k: "ga", label: "Google Analytics measurement ID", type: "gaid", help: "Starts with G-, from Google Analytics: Admin, Data streams, your website. Leave empty to switch Google Analytics off." }, { k: "goatcounter", label: "GoatCounter code", type: "gccode", help: "The short name shown as Code in GoatCounter's settings, for example subhajitkala. Not an API key: those are secret and must never go on the website." }] },
     { key: "history", group: "site", title: "History", hint: "Every time the website was published. Load an earlier version to look at it or bring it back; nothing changes on the live site until you press Publish.", base: null, fields: [{ type: "history" }] },
   ];
@@ -246,7 +246,7 @@ function loadKatex() {
       };
       rm.onclick = () => { obj[f.k] = ""; show(); changed(); };
     } else if (type === "theme") {
-      const opts = [["wine", "Wine", "#4a1023"], ["olive", "Olive", "#2f3a1c"], ["navy", "Navy", "#0b1636"], ["teal", "Teal", "#0f3a3c"], ["charcoal", "Charcoal and brass", "#262422"], ["slate", "Slate and copper", "#2a3442"]];
+      const opts = [["wine", "Wine", "#4a1023"], ["olive", "Olive", "#2f3a1c"], ["navy", "Navy", "#0b1636"], ["teal", "Teal", "#0f3a3c"], ["charcoal", "Charcoal and brass", "#262422"], ["slate", "Slate and copper", "#2a3442"], ["midnight", "Midnight", "#141a3c"], ["plum", "Plum and rose gold", "#3a1d38"], ["ocean", "Ocean and sand", "#0c2f45"], ["cosmic", "Cosmic gold", "#120e1f"], ["sage", "Sage and rust", "#34413a"], ["espresso", "Espresso and saffron", "#2b1d17"]];
       wrap.innerHTML = `<span class="lab">${f.label}</span><div class="themes">${opts.map(([v, l, c]) => `<label><input type="radio" name="theme" value="${v}"><span class="sw" style="background:${c}"></span>${l}</label>`).join("")}</div>
         <small>Preview each one: ${opts.map(([v, l]) => `<a href="../?theme=${v}" target="_blank" rel="noopener">${l}</a>`).join(", ")}</small>`;
       wrap.querySelectorAll("input").forEach((r) => { r.checked = r.value === (obj.theme || "wine"); r.onchange = () => { obj.theme = r.value; changed(); applyLook(); }; });
@@ -316,6 +316,9 @@ function loadKatex() {
             <li>To see the total on this page too, open GoatCounter's <b>Settings</b> and tick <b>Allow adding visitor counts on your website</b>.</li>
             <li>Type the same code in the box below and press <b>Publish</b>.</li></ol>`;
       if (code) fetch(`https://${encodeURIComponent(code)}.goatcounter.com/counter/TOTAL.json`).then((r) => r.ok ? r.json() : Promise.reject()).then((j) => { wrap.querySelector("#gc-total").innerHTML = `<b style="font:400 2rem var(--serif);color:var(--ink)">${esc(j.count)}</b> visits so far`; }).catch(() => { wrap.querySelector("#gc-total").textContent = "To show the total here, tick “Allow adding visitor counts on your website” in GoatCounter's settings."; });
+    } else if (type === "choice") {
+      wrap.innerHTML = `<span class="lab">${f.label}</span><div class="checks">${f.options.map(([v, l]) => `<label><input type="radio" name="${id}" value="${v}"> ${l}</label>`).join("")}</div>${help}<small>See it: <a href="../?draft=1" target="_blank" rel="noopener">preview the site with your unpublished changes</a></small>`;
+      wrap.querySelectorAll("input").forEach((r) => { r.checked = r.value === (obj[f.k] || ""); r.onchange = () => { if (r.value) obj[f.k] = r.value; else delete obj[f.k]; changed(); }; });
     } else if (type === "showrings") {
       wrap.innerHTML = `<div class="checks"><label><input type="checkbox" id="${id}"${obj[f.k] !== false ? " checked" : ""}> ${f.label}</label></div>${help}`;
       const c = wrap.querySelector("input"); c.onchange = () => { if (c.checked) delete obj[f.k]; else obj[f.k] = false; changed(); };
@@ -505,7 +508,7 @@ function loadKatex() {
       const html = b64ToText(idx.content), theme = out.theme || "wine";
       const html2 = html.replace(/<html lang="en"[^>]*>/, theme === "wine" ? '<html lang="en">' : `<html lang="en" data-theme="${theme}">`);
       // search-engine details and the browser colour follow the published data
-      const NIGHT = { wine: "#4a1023", olive: "#2f3a1c", navy: "#0b1636", teal: "#0f3a3c", charcoal: "#262422", slate: "#2a3442" };
+      const NIGHT = { wine: "#4a1023", olive: "#2f3a1c", navy: "#0b1636", teal: "#0f3a3c", charcoal: "#262422", slate: "#2a3442", midnight: "#141a3c", plum: "#3a1d38", ocean: "#0c2f45", cosmic: "#120e1f", sage: "#34413a", espresso: "#2b1d17" };
       const P = out.profile || {}, edu = (out.education || {}).items || [];
       const person = { "@context": "https://schema.org", "@type": "Person", name: [P.firstName, P.lastName].filter(Boolean).join(" "), url: SITE,
         jobTitle: "PhD researcher in theoretical high-energy physics",
