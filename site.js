@@ -370,6 +370,37 @@ function typeset(el) {
     const sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js";
     sc.dataset.goatcounter = `https://${gc}.goatcounter.com/count`; document.body.append(sc);
   }
+  // live paper, citation and h-index counts from INSPIRE (backup: the copy saved by the daily update)
+  const CI = $("cites"), PUBS = data.publications || {};
+  if (CI && PUBS.showStats !== false) {
+    const aid = ((P.links || []).map((l) => (l.url || "").match(/inspirehep\.net\/authors\/(\d+)/)).find(Boolean) || [])[1];
+    const ring = (val, part, of, key, sub) => {
+      const C = 2 * Math.PI * 42, f = of > 0 ? Math.max(0, Math.min(1, part / of)) : 0;
+      return `<li title="${att(sub)}"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="7"/><circle class="arc" cx="50" cy="50" r="42" fill="none" stroke-width="7" stroke-dasharray="0 ${C}" data-to="${(f * C).toFixed(1)} ${C}"/></svg><b>${val}</b></div><span class="k">${key}</span><span class="sub">${sub}</span></li>`;
+    };
+    const put = (s, live) => {
+      if (!s || !s.papers) return;
+      const pub = s.published != null ? s.published : PUBS.papers ? PUBS.papers.filter((p) => p.status === "published").length : 0;
+      const ul = CI.querySelector(".rings");
+      ul.innerHTML = ring(s.papers, pub, s.papers, "Papers", `${pub} in journals`)
+        + ring(s.citations, 1, 1, "Citations", "across all papers")
+        + ring(s.h, s.h, s.papers, "h-index", `out of ${s.papers} papers`);
+      ul.setAttribute("aria-label", `${s.papers} papers, ${s.citations} citations, h-index ${s.h}`);
+      const when = live ? "Live from" : `From ${new Date(s.asOf + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })},`;
+      CI.querySelector(".cites-src").innerHTML = `${when} <a href="https://inspirehep.net/authors/${aid}?ui-citation-summary=true">INSPIRE-HEP</a>.`;
+      CI.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => ul.querySelectorAll(".arc").forEach((c) => c.setAttribute("stroke-dasharray", c.dataset.to))));
+    };
+    put(PUBS.stats, false);
+    if (aid) {
+      const hIdx = (c) => c.sort((a, b) => b - a).filter((v, i) => v >= i + 1).length;
+      fetch(`https://inspirehep.net/api/literature?q=authors.recid%3A${aid}&size=250&fields=citation_count,publication_info.journal_title`, { headers: { Accept: "application/json" } })
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((j) => { const H = j.hits.hits.map((x) => x.metadata), a = H.map((m) => m.citation_count || 0);
+          put({ papers: j.hits.total, published: H.filter((m) => (m.publication_info || []).some((p) => p.journal_title)).length, citations: a.reduce((x, y) => x + y, 0), h: hIdx(a)}, true); })
+        .catch(() => {}); // keep the saved copy
+    }
+  }
   // Google Analytics, same rule: only on the live site
   const ga = (data.analytics || {}).ga;
   if (ga && /^G-[A-Z0-9]{4,}$/.test(ga) && !draft && /github\.io$/.test(location.hostname)) {

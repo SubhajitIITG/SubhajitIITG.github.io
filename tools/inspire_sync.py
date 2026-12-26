@@ -17,7 +17,7 @@ import json, re, sys, urllib.request, pathlib, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "site.json"
-FIELDS = "arxiv_eprints,document_type,publication_info,titles,dois,authors.full_name,preprint_date,control_number"
+FIELDS = "arxiv_eprints,document_type,publication_info,titles,dois,authors.full_name,preprint_date,control_number,citation_count"
 
 
 def author_id(data):
@@ -99,18 +99,36 @@ def sync(data, records):
     return changes
 
 
+def stats(records):
+    """Paper, citation and h-index counts, kept as a backup for the live numbers on the page."""
+    def h(c):
+        c = sorted(c, reverse=True)
+        return sum(1 for i, v in enumerate(c) if v >= i + 1)
+    all_c = [r.get("citation_count", 0) for r in records]
+    pub = sum(1 for r in records if any(p.get("journal_title") for p in r.get("publication_info", [])))
+    return {"papers": len(records), "published": pub, "citations": sum(all_c), "h": h(all_c),
+            "asOf": datetime.date.today().isoformat()}
+
+
 def main():
     dry = "--dry-run" in sys.argv
     data = json.loads(DATA.read_text())
     if data.get("inspireSync") is False:
         print("INSPIRE sync is switched off in the admin panel."); return
-    changes = sync(data, fetch(author_id(data)))
+    records = fetch(author_id(data))
+    changes = sync(data, records)
     for c in changes:
         print(c)
-    if not changes:
+    st = stats(records); old = dict(data["publications"].get("stats") or {}); old.pop("asOf", None)
+    counts_changed = {k: v for k, v in st.items() if k != "asOf"} != old
+    if counts_changed:
+        print(f"Counts: {st['papers']} papers, {st['citations']} citations, h-index {st['h']}")
+        data["publications"]["stats"] = st
+    if not changes and not counts_changed:
         print("Publications already match INSPIRE."); return
     if not dry:
-        data["updated"] = datetime.date.today().strftime("%B %Y")
+        if changes:
+            data["updated"] = datetime.date.today().strftime("%B %Y")
         DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 

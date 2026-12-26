@@ -190,7 +190,14 @@
         "arxiv": "2309.16895",
         "topics": []
       }
-    ]
+    ],
+    "stats": {
+      "papers": 7,
+      "published": 4,
+      "citations": 36,
+      "h": 4,
+      "asOf": "2026-12-26"
+    }
   },
   "talks": {
     "blurb": "Conferences, seminars and posters, in India and Europe.",

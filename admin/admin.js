@@ -334,11 +334,12 @@ function loadKatex() {
       wrap.className = "card";
       const on = data.inspireSync !== false;
       wrap.innerHTML = `<span class="lab">Automatic updates from INSPIRE</span>
-        <div class="checks" style="margin-bottom:.6rem"><label><input type="checkbox"${on ? " checked" : ""}> Check INSPIRE every day and update this list</label></div>
+        <div class="checks" style="margin-bottom:.6rem"><label><input type="checkbox" data-w="sync"${on ? " checked" : ""}> Check INSPIRE every day and update this list</label><label><input type="checkbox" data-w="stats"${(data.publications || {}).showStats !== false ? " checked" : ""}> Show live paper, citation and h-index counts under the heading</label></div>
         <p class="hint" style="margin:0 0 .6rem">New papers are added at the top. A preprint becomes <b>Published</b> once INSPIRE has its journal reference. Your titles, topics and highlights are never changed, and an <b>Accepted</b> label stays until the journal reference appears. Each update shows in History.</p>
         <p class="hint"><a href="https://github.com/${REPO}/actions/workflows/inspire-sync.yml" target="_blank" rel="noopener">See recent checks, or run one now</a></p>`;
-      const c = wrap.querySelector("input");
+      const c = wrap.querySelector('[data-w="sync"]'), cs = wrap.querySelector('[data-w="stats"]');
       c.onchange = () => { if (c.checked) delete data.inspireSync; else data.inspireSync = false; changed(); };
+      cs.onchange = () => { data.publications = data.publications || {}; if (cs.checked) delete data.publications.showStats; else data.publications.showStats = false; changed(); };
     } else if (type === "hide") {
       wrap.innerHTML = `<span class="lab">${f.label}</span><div class="checks"></div><small>Unticked sections disappear from the page and its top menu.</small>`;
       const box = wrap.querySelector(".checks");

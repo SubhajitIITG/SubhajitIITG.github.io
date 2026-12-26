@@ -120,6 +120,21 @@ section:first-of-type { border-top: 0; }
 @media (max-width: 960px) { .sec { grid-template-columns: minmax(0, 1fr); } .sec > header { position: static; } }
 h2 { font: 300 clamp(2.1rem, 4vw, 2.8rem)/1.05 var(--serif); letter-spacing: -.02em; margin: 0 0 .6rem; }
 .sec > header p { color: var(--muted); font-size: .95rem; margin: 0; max-width: 15rem; }
+/* live INSPIRE counts under the Publications heading: three rings */
+.cites { margin-top: 1.7rem; max-width: 17rem; }
+.rings { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 5.2rem)); gap: .9rem; }
+.rings li { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ring { position: relative; width: 100%; aspect-ratio: 1; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
+.ring .track { stroke: var(--rule); }
+.ring .arc { stroke: var(--accent); stroke-linecap: round; transition: stroke-dasharray 1.1s cubic-bezier(.2,.7,.2,1); }
+.ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 300 1.75rem/1 var(--serif); color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.rings .k { font-size: .82rem; color: var(--ink-2); margin-top: .45rem; font-weight: 500; }
+.rings .sub { font-size: .72rem; color: var(--muted); line-height: 1.3; margin-top: .1rem; }
+.sec > header .cites-src { font-size: .76rem; margin-top: .9rem; line-height: 1.45; }
+.cites-src a { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .ring .arc { transition: none; } }
+@media (max-width: 960px) { .cites { max-width: 21rem; } .rings { grid-template-columns: repeat(3, minmax(0, 6rem)); gap: 1.2rem; } }
 h3 { font: 600 .95rem var(--sans); margin: 2.2rem 0 .8rem; color: var(--ink); }
 p { margin: 0 0 1rem; max-width: 42rem; }
 .body-lg { font: 400 1.3rem/1.55 var(--serif); color: var(--ink); max-width: 40rem; }
@@ -434,7 +449,8 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
   </div></section>
 
   <section id="publications" aria-labelledby="h-pubs"><div class="sec">
-    <header><h2 id="h-pubs">Publications</h2><p data-blurb="publications"></p></header>
+    <header><h2 id="h-pubs">Publications</h2><p data-blurb="publications"></p>
+      <div class="cites" id="cites" hidden><ul class="rings"></ul><p class="cites-src"></p></div></header>
     <div class="papers-wrap" id="papers">
       <div class="filter" id="filter" role="status"><span id="filter-text"></span><button type="button" id="filter-clear">Show all papers</button></div>
       <div id="years"></div>
@@ -488,6 +504,6 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 <div class="draft-note" id="draft-note" hidden>Preview of unpublished changes</div>
 <div class="load-fail" id="load-fail" role="alert" hidden>Part of this page didn't load. <button type="button" onclick="location.replace(location.pathname + '?fresh=' + Date.now() + location.hash)">Reload the page</button></div>
 
-<script src="site.js?v=3d448a502a"></script>
+<script src="site.js?v=95e698e6bf"></script>
 </body>
 </html>
