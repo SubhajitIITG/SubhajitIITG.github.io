@@ -390,7 +390,7 @@ function typeset(el) {
     if (talks.length || schools) {
       const ul = TS.querySelector(".rings");
       ul.innerHTML = ring(talks.length, abroad, talks.length, "Talks", home ? `${abroad} outside ${nameOf(home)}` : "given")
-        + ring(countries.length, countries.length - (home ? 1 : 0), countries.length, "Countries", countries.map(nameOf).join(", "))
+        + ring(countries.length, countries.length - (home ? 1 : 0), countries.length, "Countries", countries.length <= 4 || !home ? countries.map(nameOf).join(", ") : `${countries.length - 1} outside ${nameOf(home)}`)
         + ring(schools, 1, 1, "Schools", "and workshops");
       ul.setAttribute("aria-label", `${talks.length} talks in ${countries.length} countries, ${schools} schools and workshops`);
       TS.hidden = false; fillRings(ul);
