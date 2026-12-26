@@ -372,19 +372,40 @@
     "blurb": "Open to research collaborations in all areas of high-energy physics, from theory to phenomenology.",
     "items": [
       {
-        "label": "Institute email",
+        "box": "Email",
+        "label": "Institute",
         "value": "s.kala@iitg.ac.in",
         "url": "mailto:s.kala@iitg.ac.in"
       },
       {
-        "label": "Personal email",
+        "box": "Email",
+        "label": "Personal",
         "value": "s.kala.physics@gmail.com",
         "url": "mailto:s.kala.physics@gmail.com"
       },
       {
-        "label": "Address",
+        "box": "Social",
+        "label": "LinkedIn",
+        "value": "Subhajit Kala",
+        "url": "https://www.linkedin.com/in/subhajit-kala-6251b8239/"
+      },
+      {
+        "box": "Social",
+        "label": "X (Twitter)",
+        "value": "@subhajitkala",
+        "url": "https://x.com/subhajitkala"
+      },
+      {
+        "box": "Address",
+        "label": "",
         "value": "Department of Physics, IIT Guwahati, Assam 781039, India",
         "url": ""
+      },
+      {
+        "box": "Address",
+        "label": "",
+        "value": "Open in Google Maps",
+        "url": "https://www.google.com/maps/search/?api=1&query=Department+of+Physics%2C+IIT+Guwahati"
       }
     ]
   },

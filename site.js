@@ -241,7 +241,17 @@ function typeset(el) {
   $("earlier-list").innerHTML = data.projects.earlier.map((e) => `<li><div class="when">${e.when}</div><div class="what">${e.title}</div><div class="where">${e.where}</div></li>`).join("");
 
   // ---------- contact ----------
-  $("contact-list").innerHTML = data.contact.items.map((c) => `<div class="cbox"><div class="lab">${c.label}</div>${c.url ? `<a href="${att(c.url)}">${c.value}</a>` : `<div class="v">${c.value}</div>`}</div>`).join("");
+  const boxes = [];
+  (data.contact.items || []).forEach((c) => { const b = c.box && boxes.find((x) => x.name === c.box); if (b) b.items.push(c); else boxes.push({ name: c.box || "", items: [c] }); });
+  const ext = (u) => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : "";
+  const row = (c, solo) => {
+    if (solo) return `<div class="lab">${c.label}</div>${c.url ? `<a href="${att(c.url)}"${ext(c.url)}>${c.value}</a>` : `<div class="v">${c.value}</div>`}`;
+    if (!c.label && c.url) return `<a class="more" href="${att(c.url)}"${ext(c.url)}>${c.value}</a>`;
+    return `<div class="row">${c.label ? `<span class="k">${c.label}</span>` : ""}${c.url ? `<a href="${att(c.url)}"${ext(c.url)}>${c.value}</a>` : `<div class="v">${c.value}</div>`}</div>`;
+  };
+  $("contact-list").innerHTML = boxes.map((b) => b.name
+    ? `<div class="cbox"><div class="lab">${b.name}</div>${b.items.map((c) => row(c)).join("")}</div>`
+    : b.items.map((c) => `<div class="cbox">${row(c, true)}</div>`).join("")).join("");
 
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-paper]"); if (!a) return;

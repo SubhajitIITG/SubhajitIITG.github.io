@@ -151,7 +151,7 @@ function loadKatex() {
     ] },
     { key: "contact", title: "Contact", base: "contact", fields: [
       { k: "blurb", label: "Short line under the heading" },
-      { k: "items", label: "Contact details", type: "list", add: "Add a detail", item: [{ k: "label", label: "Label" }, { k: "value", label: "Shown text" }, { k: "url", label: "Link (mailto:… for email, optional)" }], summary: (x) => `${x.label}: ${x.value}` },
+      { k: "items", label: "Contact details", type: "list", add: "Add a detail", help: "Details with the same box name sit together in one box, for example Email, Social, Address. Leave the label empty and add a link for a small link at the bottom of a box (like Open in Google Maps).", item: [{ k: "box", label: "Box", help: "For example: Email, Social or Address" }, { row: [{ k: "label", label: "Label (optional)" }, { k: "value", label: "Shown text" }] }, { k: "url", label: "Link (mailto:… for email, optional)" }], summary: (x) => `${x.box ? x.box + " · " : ""}${x.label ? x.label + ": " : ""}${x.value}` },
     ] },
     { key: "gallery", title: "Gallery", hint: "All photos (group, conferences, visits) in one slider at the end of the page. They change by themselves, with the caption on the photo. Visitors can click to enlarge. Hidden while empty.", base: "gallery", fields: [
       { k: "blurb", label: "Short line under the heading" },

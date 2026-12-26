@@ -275,6 +275,13 @@ ol.papers { list-style: none; padding: 0; margin: 0; }
 .cbox .lab { font-size: .85rem; color: var(--muted); }
 .cbox a, .cbox div.v { font: 400 1.2rem/1.35 var(--serif); color: var(--ink); text-decoration: none; word-break: break-word; }
 .cbox a:hover { color: var(--accent); }
+.cbox > .lab:has(+ .row, + .v) { margin-bottom: .2rem; color: var(--ink-2); font-weight: 600; letter-spacing: .01em; }
+.cbox > .lab { margin-bottom: .2rem; }
+.cbox .row { padding: .55rem 0; border-top: 1px solid var(--rule); }
+.cbox .lab + .row { border-top: 0; padding-top: .25rem; }
+.cbox .row .k { display: block; font-size: .78rem; color: var(--muted); margin-bottom: .1rem; }
+.cbox .row a, .cbox .row div.v { font-size: 1.12rem; }
+.cbox a.more { display: inline-block; margin-top: .6rem; font: 500 .85rem var(--sans); color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 footer { background: var(--night); color: var(--night-sub); padding: 2.6rem 0; font-size: .9rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; }
 footer .sig { font: 300 1.6rem var(--serif); color: var(--night-ink); }
@@ -602,6 +609,6 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 <div class="draft-note" id="draft-note" hidden>Preview of unpublished changes</div>
 <div class="load-fail" id="load-fail" role="alert" hidden>Part of this page didn't load. <button type="button" onclick="location.replace(location.pathname + '?fresh=' + Date.now() + location.hash)">Reload the page</button></div>
 
-<script src="site.js?v=8ec7cd0101"></script>
+<script src="site.js?v=ab0f5a5b82"></script>
 </body>
 </html>
