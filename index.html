@@ -270,7 +270,7 @@ ol.papers { list-style: none; padding: 0; margin: 0; }
 @media (max-width: 640px) { .proj { grid-template-columns: 1fr; } .proj .badge { text-align: left; } }
 
 /* contact */
-.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); gap: 1rem; }
 .cbox { padding: 1.1rem 1.2rem; border: 1px solid var(--rule); border-radius: 16px; background: var(--surface); }
 .cbox .lab { font-size: .85rem; color: var(--muted); }
 .cbox a, .cbox div.v { font: 400 1.2rem/1.35 var(--serif); color: var(--ink); text-decoration: none; word-break: break-word; }
@@ -512,6 +512,28 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 .slider .dots { display: flex; justify-content: center; gap: .45rem; margin-top: .7rem; }
 .slider .dots button { width: .55rem; height: .55rem; padding: 0; border-radius: 99px; border: 0; background: var(--rule); cursor: pointer; transition: width .25s, background-color .25s; }
 .slider .dots button[aria-current] { width: 1.5rem; background: var(--accent); }
+/* phones and tablets: comfortable reading and tapping */
+.slider { container-type: inline-size; }
+@media (min-width: 600px) and (max-width: 1000px) { .edu { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .rings .sub { font-size: .8rem; }
+  /* gallery: caption under the photo instead of over the people, arrows at the photo's middle */
+  .slider .track figcaption { position: static; padding: .7rem .95rem .8rem; background: var(--photo-bg, #1d1f22); font-size: .9rem; line-height: 1.4; }
+  .slider .nav { top: 31.25cqw; width: 2.2rem; height: 2.2rem; font-size: 1.15rem; }
+  .slider .prev { left: .45rem; } .slider .next { right: .45rem; }
+}
+@media (max-width: 440px) {
+  .sup { flex-direction: column; align-items: flex-start; gap: .9rem; }
+  .sup .nm { font-size: 1.4rem; }
+}
+@media (pointer: coarse) {
+  .chip { padding: .5rem .8rem; }
+  .paper a:not(.chip), .cbox a, .sup a, footer a { display: inline-block; padding-block: .4rem; }
+  .paper a:not(.chip):not(.jr) { padding-inline: .15rem; }
+  #bar-name { padding-block: .45rem; }
+  .rings .sub { font-size: .8rem; }
+  .cbox .row { padding: .35rem 0; }
+}
 </style>
 </head>
 <body>
