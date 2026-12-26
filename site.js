@@ -370,6 +370,13 @@ function typeset(el) {
     const sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js";
     sc.dataset.goatcounter = `https://${gc}.goatcounter.com/count`; document.body.append(sc);
   }
+  // Google Analytics, same rule: only on the live site
+  const ga = (data.analytics || {}).ga;
+  if (ga && /^G-[A-Z0-9]{4,}$/.test(ga) && !draft && /github\.io$/.test(location.hostname)) {
+    const sc = document.createElement("script"); sc.async = true; sc.src = "https://www.googletagmanager.com/gtag/js?id=" + ga; document.head.append(sc);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", ga);
+  }
   // sections switched off in the admin panel
   (data.hide || []).forEach((id) => { const s = $(id); if (s && s.tagName === "SECTION") s.hidden = true; const a = document.querySelector(`.bar nav a[href="#${id}"]`); if (a) a.hidden = true; });
   // mark the section in view in the top bar
