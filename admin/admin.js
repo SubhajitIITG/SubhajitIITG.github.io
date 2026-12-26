@@ -161,7 +161,7 @@ function loadKatex() {
         thumb: (x) => x.src, summary: (x) => `${esc(x.caption) || "Photo"}${x.date ? ` <span style="color:var(--muted)">${esc(x.date)}</span>` : ""}` },
     ] },
     { key: "layout", group: "site", title: "Sections", hint: "Switch parts of the page off without deleting anything. Highlights and Gallery also hide by themselves while they're empty.", base: null, fields: [{ k: "hide", label: "Show these sections on the page", type: "hide" }] },
-    { key: "appearance", group: "site", title: "Colours and fonts", hint: "What every visitor sees. Choose, then press Publish.", base: null, fields: [{ k: "theme", label: "Colour scheme", type: "theme" }, { k: "font", label: "Typefaces", type: "font" }, { k: "hero", label: "Background behind your name", type: "choice", options: [["", "Dot grid"], ["grid", "Graph paper"], ["tracks", "Particle tracks"], ["plain", "Plain"]], preview: "hero" }, { k: "mode", label: "Light or dark", type: "choice", options: [["", "Follow each visitor's device"], ["light", "Always light"], ["dark", "Always dark"]], preview: "mode" }] },
+    { key: "appearance", group: "site", title: "Colours and fonts", hint: "What every visitor sees. Choose, then press Publish.", base: null, fields: [{ k: "theme", label: "Colour scheme", type: "theme" }, { k: "rotate", label: "Change the colour scheme automatically", type: "rotate" }, { k: "font", label: "Typefaces", type: "font" }, { k: "hero", label: "Background behind your name", type: "choice", options: [["", "Dot grid"], ["grid", "Graph paper"], ["tracks", "Particle tracks"], ["plain", "Plain"]], preview: "hero" }, { k: "mode", label: "Light or dark", type: "choice", options: [["", "Follow each visitor's device"], ["light", "Always light"], ["dark", "Always dark"]], preview: "mode" }] },
     { key: "visitors", group: "site", title: "Visitors", hint: "Count visits with GoatCounter (free, no cookies) and, if you like, Google Analytics.", base: "analytics", fields: [{ type: "visitors" }, { k: "ga", label: "Google Analytics measurement ID", type: "gaid", help: "Starts with G-, from Google Analytics: Admin, Data streams, your website. Leave empty to switch Google Analytics off." }, { k: "goatcounter", label: "GoatCounter code", type: "gccode", help: "The short name shown as Code in GoatCounter's settings, for example subhajitkala. Not an API key: those are secret and must never go on the website." }] },
     { key: "history", group: "site", title: "History", hint: "Every time the website was published. Load an earlier version to look at it or bring it back; nothing changes on the live site until you press Publish.", base: null, fields: [{ type: "history" }] },
   ];
@@ -250,6 +250,34 @@ function loadKatex() {
       wrap.innerHTML = `<span class="lab">${f.label}</span><div class="themes">${opts.map(([v, l, c]) => `<label><input type="radio" name="theme" value="${v}"><span class="sw" style="background:${c}"></span>${l}</label>`).join("")}</div>
         <small>Preview each one: ${opts.map(([v, l]) => `<a href="../?theme=${v}" target="_blank" rel="noopener">${l}</a>`).join(", ")}</small>`;
       wrap.querySelectorAll("input").forEach((r) => { r.checked = r.value === (obj.theme || "wine"); r.onchange = () => { obj.theme = r.value; changed(); applyLook(); }; });
+    } else if (type === "rotate") {
+      const opts = [["wine", "Wine", "#4a1023"], ["olive", "Olive", "#2f3a1c"], ["navy", "Navy", "#0b1636"], ["teal", "Teal", "#0f3a3c"], ["charcoal", "Charcoal and brass", "#262422"], ["slate", "Slate and copper", "#2a3442"], ["midnight", "Midnight", "#141a3c"], ["plum", "Plum and rose gold", "#3a1d38"], ["ocean", "Ocean and sand", "#0c2f45"], ["cosmic", "Cosmic gold", "#120e1f"], ["sage", "Sage and rust", "#34413a"], ["espresso", "Espresso and saffron", "#2b1d17"]];
+      const R = obj.rotate = obj.rotate || {}; R.every = R.every || "day"; R.themes = R.themes || opts.map((o) => o[0]);
+      const EV = [["hour", "Every hour"], ["6h", "Every 6 hours"], ["day", "Every day"], ["week", "Every week"]];
+      wrap.className = "card";
+      wrap.innerHTML = `<span class="lab">${f.label}</span>
+        <div class="checks"><label><input type="checkbox" data-r="on"${R.on ? " checked" : ""}> Switch on: the site changes colour scheme by itself</label></div>
+        <div data-r="more">
+          <label for="${id}-ev" style="margin-top:.7rem">How often</label>
+          <select id="${id}-ev" data-r="every">${EV.map(([v, l]) => `<option value="${v}"${R.every === v ? " selected" : ""}>${l}</option>`).join("")}</select>
+          <span class="lab" style="margin-top:.9rem">Schemes to take turns (pick at least two)</span>
+          <div class="themes">${opts.map(([v, l, c]) => `<label><input type="checkbox" data-t="${v}"${R.themes.includes(v) ? " checked" : ""}><span class="sw" style="background:${c}"></span>${l}</label>`).join("")}</div>
+          <p class="hint" data-r="now" style="margin:.7rem 0 0"></p>
+        </div>
+        <small>Changes happen at midnight India time (or on the hour), and every visitor sees the same scheme. Switch it off to keep the scheme chosen above.</small>`;
+      const more = wrap.querySelector('[data-r="more"]'), now = wrap.querySelector('[data-r="now"]');
+      const name = (v) => (opts.find((o) => o[0] === v) || [, v])[1];
+      const show = () => {
+        more.style.opacity = R.on ? "1" : ".45";
+        const P = { hour: 36e5, "6h": 216e5, day: 864e5, week: 6048e5 }[R.every], L = R.themes;
+        if (L.length < 2) { now.textContent = "Pick at least two schemes."; now.style.color = "var(--bad)"; return; }
+        now.style.color = ""; const k = Math.floor((Date.now() + 198e5) / P), t = L[k % L.length], nx = L[(k + 1) % L.length];
+        now.innerHTML = R.on ? `Showing now: <b>${name(t)}</b>. Next: <b>${name(nx)}</b>. <a href="../?theme=${t}" target="_blank" rel="noopener">Preview</a>` : `When switched on, the site would show <b>${name(t)}</b> now.`;
+      };
+      wrap.querySelector('[data-r="on"]').onchange = (e) => { R.on = e.target.checked; changed(); show(); };
+      wrap.querySelector('[data-r="every"]').onchange = (e) => { R.every = e.target.value; changed(); show(); };
+      wrap.querySelectorAll("[data-t]").forEach((c) => c.onchange = () => { R.themes = opts.map((o) => o[0]).filter((v) => wrap.querySelector(`[data-t="${v}"]`).checked); changed(); show(); });
+      show();
     } else if (type === "pdf") {
       wrap.innerHTML = `<span class="lab">${f.label}</span><div class="img"><span class="cvstate"></span><label class="btn small primary" style="color:#fff">Upload new CV (PDF)<input type="file" accept="application/pdf,.pdf" hidden></label></div>${help}
         <details style="margin-top:.5rem"><summary style="cursor:pointer;color:var(--muted);font-size:.85rem">Or use a link instead (Google Drive, etc.)</summary><input type="text" style="margin-top:.4rem" placeholder="https://…"></details>`;
@@ -518,7 +546,8 @@ function loadKatex() {
         sameAs: (P.links || []).map((l) => l.url).filter((u) => /^https?:/.test(u || "") && !/\.pdf$/i.test(u)) };
       if (P.photo) person.image = SITE + P.photo.split("?")[0];
       const html3 = html2.replace(/<script type="application\/ld\+json" id="ld">[\s\S]*?<\/script>/, () => `<script type="application/ld+json" id="ld">${JSON.stringify(person).replace(/</g, "\\u003c")}</script>`)
-        .replace(/<meta name="theme-color" content="[^"]*">/, `<meta name="theme-color" content="${NIGHT[theme] || NIGHT.wine}">`);
+        .replace(/<meta name="theme-color" content="[^"]*">/, `<meta name="theme-color" content="${NIGHT[theme] || NIGHT.wine}">`)
+        .replace(/<meta name="theme-rotate" content="[^"]*">/, () => { const R = out.rotate || {}; const on = R.on && (R.themes || []).length > 1; return `<meta name="theme-rotate" content="${on ? `${R.every || "day"}|${R.themes.join(",")}` : ""}">`; });
       if (html3 !== html) tree.push({ path: "index.html", mode: "100644", type: "blob", content: html3 });
       tree.push({ path: "sitemap.xml", mode: "100644", type: "blob", content: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}</loc><lastmod>${d.toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n` });
       btn.textContent = "Publishing…";

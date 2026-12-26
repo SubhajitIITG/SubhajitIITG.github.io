@@ -35,7 +35,9 @@ function typeset(el) {
     data = await r.json();
   }
   const root = document.documentElement;
-  if (!qs.has("theme") && data.theme) root.dataset.theme = data.theme;
+  const ROT = data.rotate || {}, rotPick = ROT.on ? window.pickTheme(ROT.every || "day", ROT.themes || []) : null;
+  if (!qs.has("theme") && (rotPick || data.theme)) root.dataset.theme = rotPick || data.theme;
+  if (rotPick) { const NIGHTS = { wine: "#4a1023", olive: "#2f3a1c", navy: "#0b1636", teal: "#0f3a3c", charcoal: "#262422", slate: "#2a3442", midnight: "#141a3c", plum: "#3a1d38", ocean: "#0c2f45", cosmic: "#120e1f", sage: "#34413a", espresso: "#2b1d17" }; const tc = document.querySelector('meta[name="theme-color"]'); if (tc && NIGHTS[rotPick]) tc.content = NIGHTS[rotPick]; }
   // design options from the admin: hero background and light/dark
   const hero = qs.get("hero") || data.hero; if (["grid", "tracks", "plain"].includes(hero)) root.dataset.hero = hero;
   const mode = qs.get("mode") || data.mode;
