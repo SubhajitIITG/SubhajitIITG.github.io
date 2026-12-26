@@ -30,7 +30,7 @@
     "mapCaption": "Where my work sits in energy, from low-energy experiments up to the scale of new physics. Choose a topic to see the papers about it.",
     "photoFull": "img/portrait-full.jpg"
   },
-  "theme": "slate",
+  "theme": "sage",
   "updated": "December 2026",
   "research": {
     "blurb": "Effective field theories, from the TeV scale down to precision experiments.",
@@ -392,7 +392,7 @@
     "goatcounter": "subhajitkala",
     "ga": "G-JJGC1RH6VJ"
   },
-  "publishedAt": 1798268463439,
+  "publishedAt": 1798269479955,
   "highlights": {
     "blurb": "Key results from my papers, in pictures.",
     "items": [
@@ -582,5 +582,23 @@
       }
     ],
     "delay": 5
+  },
+  "rotate": {
+    "every": "day",
+    "themes": [
+      "wine",
+      "olive",
+      "navy",
+      "teal",
+      "charcoal",
+      "slate",
+      "midnight",
+      "plum",
+      "ocean",
+      "cosmic",
+      "sage",
+      "espresso"
+    ],
+    "on": true
   }
 }
