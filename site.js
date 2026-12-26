@@ -372,8 +372,10 @@ function typeset(el) {
   }
   // one ring: a number in the middle, an arc for part/of, a label and a short note below
   const ring = (val, part, of, key, sub) => {
+    // big numbers shrink to fit the ring; from 10,000 they read 12.3k
+    const shown = val >= 10000 ? (val / 1000).toFixed(val >= 100000 ? 0 : 1).replace(/\.0$/, "") + "k" : String(val);
     const C = 2 * Math.PI * 42, f = of > 0 ? Math.max(0, Math.min(1, part / of)) : 0;
-    return `<li title="${att(sub)}"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="7"/><circle class="arc" cx="50" cy="50" r="42" fill="none" stroke-width="7" stroke-dasharray="0 ${C}" data-to="${(f * C).toFixed(1)} ${C}"/></svg><b>${val}</b></div><span class="k">${key}</span><span class="sub">${sub}</span></li>`;
+    return `<li title="${att(sub)}"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="7"/><circle class="arc" cx="50" cy="50" r="42" fill="none" stroke-width="7" stroke-dasharray="0 ${C}" data-to="${(f * C).toFixed(1)} ${C}"/></svg><b data-len="${shown.length}">${shown}</b></div><span class="k">${key}</span><span class="sub">${sub}</span></li>`;
   };
   const fillRings = (ul) => requestAnimationFrame(() => requestAnimationFrame(() => ul.querySelectorAll(".arc").forEach((c) => c.setAttribute("stroke-dasharray", c.dataset.to))));
   // talks: how many, in how many countries, and schools, counted from the list itself
