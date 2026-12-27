@@ -650,7 +650,6 @@
     "on": true
   },
   "honours": {
-    "blurb": "Fellowships, teaching and the tools I work with.",
     "awards": [
       {
         "when": "2022",
@@ -695,24 +694,6 @@
         "text": "Journal Club Secretary, High Energy Physics group"
       }
     ],
-    "teachingNote": "Teaching assistant, Department of Physics, IIT Guwahati.",
-    "skills": [
-      {
-        "label": "Loop calculations and RGEs",
-        "items": "FORM, Package-X, FeynCalc, Kira"
-      },
-      {
-        "label": "Models and event simulation",
-        "items": "FeynRules, MadGraph, PYTHIA, Delphes"
-      },
-      {
-        "label": "Flavour phenomenology and fits",
-        "items": "Flavio"
-      },
-      {
-        "label": "Programming",
-        "items": "Mathematica, Python, C, Fortran"
-      }
-    ]
+    "teachingNote": "Teaching assistant, Department of Physics, IIT Guwahati."
   }
 }

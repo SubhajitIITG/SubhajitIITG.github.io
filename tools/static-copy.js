@@ -30,9 +30,8 @@
     const E = (d.education || {}).items || [];
     if (E.length) out.push(`<h2>Education</h2><ul>${E.map((e) => `<li>${esc(e.when)}: ${esc(e.degree)}, ${esc(e.place)}${e.note ? `. ${keep(e.note)}` : ""}</li>`).join("")}</ul>`);
     const H = d.honours || {};
-    if ((H.awards || []).length) out.push(`<h2>Fellowships and awards</h2><ul>${H.awards.map((x) => `<li>${x.when ? esc(x.when) + ": " : ""}${keep(x.text)}</li>`).join("")}</ul>`);
-    if ((H.teaching || []).length) out.push(`<h2>Teaching and service</h2>${H.teachingNote ? `<p>${keep(H.teachingNote)}</p>` : ""}<ul>${H.teaching.map((x) => `<li>${x.when ? esc(x.when) + ": " : ""}${keep(x.text)}</li>`).join("")}</ul>`);
-    if ((H.skills || []).length) out.push(`<h2>Tools</h2><ul>${H.skills.map((x) => `<li>${esc(x.label)}: ${esc(x.items)}</li>`).join("")}</ul>`);
+    if ((H.awards || []).length) out.push(`<h2>Achievements</h2><ul>${H.awards.map((x) => `<li>${x.when ? esc(x.when) + ": " : ""}${keep(x.text)}</li>`).join("")}</ul>`);
+    if ((H.teaching || []).length) out.push(`<h2>Teaching and experience</h2>${H.teachingNote ? `<p>${keep(H.teachingNote)}</p>` : ""}<ul>${H.teaching.map((x) => `<li>${x.when ? esc(x.when) + ": " : ""}${keep(x.text)}</li>`).join("")}</ul>`);
     const S = (d.group || {}).supervisors || [];
     if (S.length) out.push(`<h2>Supervisors</h2><ul>${S.map((s) => `<li>${a(s.inspire, esc(s.name))}, ${esc(s.role)}, ${esc(s.affiliation)}</li>`).join("")}</ul>`);
     return `<div id="static-copy">\n${out.join("\n")}\n</div>`;

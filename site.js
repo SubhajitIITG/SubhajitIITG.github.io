@@ -225,12 +225,11 @@ function typeset(el) {
   const ini = (nm) => nm.replace(/^(Dr|Prof)\.?\s+/, "").split(/[\s,]+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").slice(0, 2);
   $("edu-list").innerHTML = data.education.items.map((e) => `<li>${e.logo ? `<span class="logo"><img src="${att(e.logo)}" alt="${att(e.place)} logo" width="96" height="96"></span>` : `<span class="logo mono" aria-hidden="true">${ini(e.place)}</span>`}<div class="when">${e.when}</div><div class="what">${e.degree}</div><div class="where">${e.place}</div>${e.note ? `<div class="note">${e.note}</div>` : ""}</li>`).join("");
   // ---------- awards, teaching and tools ----------
-  { const Hn = data.honours || {}, a = Hn.awards || [], t = Hn.teaching || [], k = Hn.skills || [];
+  { const Hn = data.honours || {}, a = Hn.awards || [], t = Hn.teaching || [];
     const li = (x) => `<li>${x.when ? `<span class="when">${x.when}</span>` : ""}${x.text}</li>`;
-    if ($("honours") && (a.length || t.length || k.length)) {
+    if ($("honours") && (a.length || t.length)) {
       $("hon-awards").innerHTML = a.map(li).join(""); $("hon-awards").parentElement.hidden = !a.length;
       $("hon-teach").innerHTML = t.map(li).join(""); $("hon-tnote").textContent = Hn.teachingNote || ""; $("hon-tnote").hidden = !Hn.teachingNote; $("hon-teach").parentElement.hidden = !t.length;
-      $("hon-skills").innerHTML = k.map((x) => `<dt>${x.label}</dt><dd>${x.items}</dd>`).join(""); $("hon-skills").parentElement.hidden = !k.length;
       $("honours").hidden = false; } }
 
   // ---------- group ----------

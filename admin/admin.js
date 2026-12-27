@@ -69,7 +69,7 @@ function loadKatex() {
 
   // ---------- form schema ----------
   const POS = [["center", "Middle"], ["top", "Top"], ["bottom", "Bottom"], ["left", "Left side"], ["right", "Right side"], ["left top", "Top left"], ["right top", "Top right"], ["left bottom", "Bottom left"], ["right bottom", "Bottom right"]];
-  const PAGE = [["research", "Research"], ["highlights", "Highlights"], ["publications", "Publications"], ["talks", "Talks"], ["education", "Education"], ["honours", "Awards and teaching"], ["group", "Supervisors"], ["projects", "Projects"], ["contact", "Contact"], ["gallery", "Gallery"]];
+  const PAGE = [["research", "Research"], ["highlights", "Highlights"], ["publications", "Publications"], ["talks", "Talks"], ["education", "Education"], ["group", "Supervisors"], ["projects", "Projects"], ["contact", "Contact"], ["gallery", "Gallery"]];
   const STATUS = [["preprint", "Preprint"], ["accepted", "Accepted"], ["published", "Published in a journal"], ["conference", "Conference proceedings"]];
   const SECTIONS = [
     { key: "profile", title: "Profile", hint: "Your name, introduction, photo and the links at the top of the page.", base: "profile", fields: [
@@ -135,12 +135,10 @@ function loadKatex() {
       { k: "blurb", label: "Short line under the heading" },
       { k: "items", label: "Education", type: "list", add: "Add an entry", addTop: true, item: [{ row: [{ k: "degree", label: "Degree or role" }, { k: "when", label: "Years" }] }, { k: "place", label: "Institution" }, { k: "note", label: "Details (optional)", type: "textarea", help: "For example: Gold Medal (rank 1), CGPA 9.79/10. Shown under the institution." }, { k: "logo", label: "Logo", type: "image", max: 300, square: true }], thumb: (x) => x.logo, summary: (x) => `${x.degree || "New entry"} <span style="color:var(--muted)">${x.when || ""}</span>` },
     ] },
-    { key: "honours", title: "Awards and teaching", hint: "Shown after Education in three boxes. Hidden while all three lists are empty.", base: "honours", fields: [
-      { k: "blurb", label: "Short line under the heading" },
-      { k: "awards", label: "Fellowships and awards", type: "list", add: "Add an award", addTop: true, item: [{ row: [{ k: "text", label: "Award" }, { k: "when", label: "Year" }] }], summary: (x) => `${esc(x.text) || "New award"} <span style="color:var(--muted)">${esc(x.when || "")}</span>` },
+    { key: "honours", title: "Achievements and teaching", hint: "Two boxes under the Education cards, without a heading of their own. Each box hides while its list is empty.", base: "honours", fields: [
+      { k: "awards", label: "Achievements", type: "list", add: "Add an achievement", addTop: true, item: [{ row: [{ k: "text", label: "Award" }, { k: "when", label: "Year" }] }], summary: (x) => `${esc(x.text) || "New award"} <span style="color:var(--muted)">${esc(x.when || "")}</span>` },
       { k: "teachingNote", label: "Line above the teaching list", help: "For example: Teaching assistant, Department of Physics, IIT Guwahati." },
-      { k: "teaching", label: "Teaching and service", type: "list", add: "Add a course or role", addTop: true, item: [{ row: [{ k: "text", label: "Course or role" }, { k: "when", label: "When" }] }], summary: (x) => `${esc(x.text) || "New entry"} <span style="color:var(--muted)">${esc(x.when || "")}</span>` },
-      { k: "skills", label: "Tools", type: "list", add: "Add a group of tools", item: [{ k: "label", label: "Group", help: "For example: Loop calculations" }, { k: "items", label: "Tools", help: "Separated by commas" }], summary: (x) => esc(x.label) || "New group" },
+      { k: "teaching", label: "Teaching and experience", type: "list", add: "Add a course or role", addTop: true, item: [{ row: [{ k: "text", label: "Course or role" }, { k: "when", label: "When" }] }], summary: (x) => `${esc(x.text) || "New entry"} <span style="color:var(--muted)">${esc(x.when || "")}</span>` },
     ] },
     { key: "group", title: "Supervisors", hint: "Your PhD, MSc and later postdoc supervisors, each with their own card.", base: "group", fields: [
       { k: "blurb", label: "Short line under the heading" },
