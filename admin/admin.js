@@ -69,7 +69,7 @@ function loadKatex() {
 
   // ---------- form schema ----------
   const POS = [["center", "Middle"], ["top", "Top"], ["bottom", "Bottom"], ["left", "Left side"], ["right", "Right side"], ["left top", "Top left"], ["right top", "Top right"], ["left bottom", "Bottom left"], ["right bottom", "Bottom right"]];
-  const PAGE = [["research", "Research"], ["highlights", "Highlights"], ["publications", "Publications"], ["talks", "Talks"], ["education", "Education & positions"], ["honours", "Achievements & experience"], ["group", "Supervisors"], ["projects", "Projects"], ["contact", "Contact"], ["gallery", "Gallery"]];
+  const PAGE = [["research", "Research"], ["highlights", "Highlights"], ["publications", "Publications"], ["talks", "Talks"], ["education", "Education"], ["visits", "Research visits"], ["honours", "Achievements & experience"], ["group", "Supervisors"], ["projects", "Projects"], ["contact", "Contact"], ["gallery", "Gallery"]];
   const STATUS = [["preprint", "Preprint"], ["accepted", "Accepted"], ["published", "Published in a journal"], ["conference", "Conference proceedings"]];
   const SECTIONS = [
     { key: "profile", title: "Profile", hint: "Your name, introduction, photo and the links at the top of the page.", base: "profile", fields: [
@@ -131,11 +131,15 @@ function loadKatex() {
         summary: (x) => `${plain(x.title) || "New talk"} <span style="color:var(--muted)">${x.date}</span>` },
       { k: "schools", label: "Schools and workshops", type: "list", add: "Add a school", addTop: true, item: [{ k: "title", label: "Title", type: "textarea" }, { row: [{ k: "date", label: "Date" }, { k: "place", label: "Place" }] }], summary: (x) => `${plain(x.title) || "New school"} <span style="color:var(--muted)">${x.date || ""}</span>` },
     ] },
-    { key: "education", title: "Education & positions", base: "education", fields: [
+    { key: "education", title: "Education", base: "education", fields: [
       { k: "blurb", label: "Short line under the heading" },
       { k: "items", label: "Education", type: "list", add: "Add an entry", addTop: true, item: [{ row: [{ k: "degree", label: "Degree or role" }, { k: "when", label: "Years" }] }, { k: "place", label: "Institution" }, { k: "note", label: "Details (optional)", type: "textarea", help: "For example: Gold Medal (rank 1), CGPA 9.79/10. Shown under the institution." }, { k: "logo", label: "Logo", type: "image", max: 300, square: true }], thumb: (x) => x.logo, summary: (x) => `${x.degree || "New entry"} <span style="color:var(--muted)">${x.when || ""}</span>` },
     ] },
-    { key: "honours", title: "Achievements & experience", hint: "Its own section after Education & positions, with two boxes. Each box hides while its list is empty; the section hides while both are.", base: "honours", fields: [
+    { key: "visits", title: "Research visits", hint: "Its own section after Education, with the same cards. Hidden while empty.", base: "visits", fields: [
+      { k: "blurb", label: "Short line under the heading" },
+      { k: "items", label: "Visits", type: "list", add: "Add a visit", addTop: true, item: [{ row: [{ k: "degree", label: "Role" }, { k: "when", label: "Years" }] }, { k: "place", label: "Institution" }, { k: "note", label: "Details (optional)", type: "textarea", help: "For example: Gold Medal (rank 1), CGPA 9.79/10. Shown under the institution." }, { k: "logo", label: "Logo", type: "image", max: 300, square: true }], thumb: (x) => x.logo, summary: (x) => `${x.degree || "New entry"} <span style="color:var(--muted)">${x.when || ""}</span>` },
+    ] },
+    { key: "honours", title: "Achievements & experience", hint: "Its own section after Research visits; the top bar calls it Experience, with two boxes. Each box hides while its list is empty; the section hides while both are.", base: "honours", fields: [
       { k: "blurb", label: "Short line under the heading" },
       { k: "awards", label: "Achievements", type: "list", add: "Add an achievement", addTop: true, item: [{ row: [{ k: "text", label: "Award" }, { k: "when", label: "Year" }] }], summary: (x) => `${esc(x.text) || "New award"} <span style="color:var(--muted)">${esc(x.when || "")}</span>` },
       { k: "teachingNote", label: "Line above the teaching list", help: "For example: Teaching assistant, Department of Physics, IIT Guwahati." },
@@ -176,8 +180,8 @@ function loadKatex() {
   ];
   // how many entries each section holds, shown in the side menu
   const COUNT = { research: (d) => d.research?.areas?.length, highlights: (d) => d.highlights?.items?.length, publications: (d) => d.publications?.papers?.length, topics: (d) => d.topics?.length,
-    talks: (d) => d.talks?.items?.length, education: (d) => d.education?.items?.length, honours: (d) => (d.honours?.awards?.length || 0) + (d.honours?.teaching?.length || 0), group: (d) => d.group?.supervisors?.length, projects: (d) => d.projects?.earlier?.length, contact: (d) => d.contact?.items?.length, gallery: (d) => d.gallery?.items?.length };
-  const ANCHOR = { profile: "top", topics: "top", research: "research", highlights: "highlights", publications: "publications", talks: "talks", education: "education", honours: "honours", group: "group", projects: "projects", contact: "contact", gallery: "gallery" };
+    talks: (d) => d.talks?.items?.length, education: (d) => d.education?.items?.length, visits: (d) => d.visits?.items?.length, honours: (d) => (d.honours?.awards?.length || 0) + (d.honours?.teaching?.length || 0), group: (d) => d.group?.supervisors?.length, projects: (d) => d.projects?.earlier?.length, contact: (d) => d.contact?.items?.length, gallery: (d) => d.gallery?.items?.length };
+  const ANCHOR = { profile: "top", topics: "top", research: "research", highlights: "highlights", publications: "publications", talks: "talks", education: "education", visits: "visits", honours: "honours", group: "group", projects: "projects", contact: "contact", gallery: "gallery" };
 
   // ---------- image handling: resize in the browser, keep as a data URL until publishing ----------
   function readImage(file, max, square, keepPng) {

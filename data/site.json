@@ -301,19 +301,6 @@
         "note": "Thesis (<b>expected 2027</b>): <span class=\"thesis\">Precision Frontiers in Standard Model Effective Field Theory and Beyond</span>.<br>Supervisor: Prof. Soumitra Nandi."
       },
       {
-        "when": "June 2026",
-        "degree": "Research visit",
-        "place": "IP2I, University of Lyon, France",
-        "note": "Host: Prof. Farvah Mahmoudi.",
-        "logo": "img/ip2i.png"
-      },
-      {
-        "when": "Jul – Dec 2022",
-        "degree": "Visiting student",
-        "place": "Ashoka University",
-        "logo": "img/ashoka.png"
-      },
-      {
         "when": "2020 – 2022",
         "degree": "MSc, Physics",
         "place": "Ramakrishna Mission Vivekananda Educational and Research Institute",
@@ -326,6 +313,24 @@
         "place": "Surendranath College, University of Calcutta",
         "logo": "img/calcutta.png",
         "note": "First Class, 81.63%."
+      }
+    ]
+  },
+  "visits": {
+    "blurb": "",
+    "items": [
+      {
+        "when": "June 2026",
+        "degree": "Research visit",
+        "place": "IP2I, University of Lyon, France",
+        "note": "Host: Prof. Farvah Mahmoudi.",
+        "logo": "img/ip2i.png"
+      },
+      {
+        "when": "Jul – Dec 2022",
+        "degree": "Visiting student",
+        "place": "Ashoka University",
+        "logo": "img/ashoka.png"
       }
     ]
   },

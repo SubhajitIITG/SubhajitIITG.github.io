@@ -223,7 +223,9 @@ function typeset(el) {
 
   // ---------- education ----------
   const ini = (nm) => nm.replace(/^(Dr|Prof)\.?\s+/, "").split(/[\s,]+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").slice(0, 2);
-  $("edu-list").innerHTML = data.education.items.map((e) => `<li>${e.logo ? `<span class="logo"><img src="${att(e.logo)}" alt="${att(e.place)} logo" width="96" height="96"></span>` : `<span class="logo mono" aria-hidden="true">${ini(e.place)}</span>`}<div class="when">${e.when}</div><div class="what">${e.degree}</div><div class="where">${e.place}</div>${e.note ? `<div class="note">${e.note}</div>` : ""}</li>`).join("");
+  const eduCard = (e) => `<li>${e.logo ? `<span class="logo"><img src="${att(e.logo)}" alt="${att(e.place)} logo" width="96" height="96"></span>` : `<span class="logo mono" aria-hidden="true">${ini(e.place)}</span>`}<div class="when">${e.when}</div><div class="what">${e.degree}</div><div class="where">${e.place}</div>${e.note ? `<div class="note">${e.note}</div>` : ""}</li>`;
+  $("edu-list").innerHTML = data.education.items.map(eduCard).join("");
+  { const V = (data.visits || {}).items || []; if ($("visits") && V.length) { $("visit-list").innerHTML = V.map(eduCard).join(""); $("visits").hidden = false; } }
   // ---------- awards, teaching and tools ----------
   { const Hn = data.honours || {}, a = Hn.awards || [], t = Hn.teaching || [];
     const li = (x) => `<li>${x.when ? `<span class="when">${x.when}</span>` : ""}${x.text}</li>`;
