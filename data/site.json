@@ -298,7 +298,7 @@
         "degree": "PhD, Physics",
         "place": "Indian Institute of Technology Guwahati",
         "logo": "img/iitg.png",
-        "note": "Thesis (expected 2027): <i>Precision Frontiers in Standard Model Effective Field Theory and Beyond</i>. Supervisor: Prof. Soumitra Nandi."
+        "note": "Thesis (<b>expected 2027</b>): <span class=\"thesis\">Precision Frontiers in Standard Model Effective Field Theory and Beyond</span>. Supervisor: Prof. Soumitra Nandi."
       },
       {
         "when": "June 2026",
@@ -682,6 +682,10 @@
         "text": "PH 103 Quantum Mechanics"
       },
       {
+        "when": "2025 – 2026",
+        "text": "Journal Club Secretary, High Energy Physics group"
+      },
+      {
         "when": "2025",
         "text": "PH 102 Electrodynamics"
       },
@@ -692,10 +696,6 @@
       {
         "when": "2023 – 2024",
         "text": "PH 110 Physics Laboratory"
-      },
-      {
-        "when": "Jul 2025 – Jul 2026",
-        "text": "Journal Club Secretary, High Energy Physics group"
       }
     ],
     "teachingNote": "Teaching assistant, Department of Physics, IIT Guwahati."
