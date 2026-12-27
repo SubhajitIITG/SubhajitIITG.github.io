@@ -39,7 +39,7 @@ window.pickTheme = (every, list) => { const P = { hour: 36e5, "6h": 216e5, day: 
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 :root {
   --page: #fbfaf8; --surface: #ffffff; --ink: #2a1219; --ink-2: #5b4148; --muted: #806a74; --rule: #ece2e4;
@@ -248,13 +248,17 @@ ol.papers { list-style: none; padding: 0; margin: 0; }
 /* availability line in the hero */
 .hero .avail { display: inline-flex; align-items: center; gap: .55rem; margin: -.6rem 0 1.3rem; padding: .45rem .9rem; border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--night-ink) 35%, transparent); color: var(--night-ink); font-size: .95rem; line-height: 1.35; }
+.hero .avail { flex-wrap: wrap; column-gap: .45rem; row-gap: .1rem; }
+.hero .avail span { white-space: nowrap; }
+.hero .avail .sep { opacity: .55; }
 .hero .avail::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px color-mix(in srgb, #4ade80 30%, transparent); flex: none; }
 /* education notes */
 .edu .note b { font-weight: 600; color: var(--ink); }
-.edu .note .thesis { font-family: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", Calibri, var(--sans, sans-serif); font-style: italic; font-size: 1.04em; color: var(--ink); }
+.edu .note .thesis { font-family: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", var(--sans); font-style: italic; font-size: 1.04em; color: var(--ink); }
 .edu .note { color: var(--ink-2); font-size: .88rem; line-height: 1.45; margin-top: .5rem; padding-top: .5rem; border-top: 1px dashed var(--rule); }
 /* awards, teaching and tools */
-.hon { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.hon { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; align-items: start; }
+button { font-family: inherit; }
 .hon-col { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 1.1rem 1.2rem 1.2rem; }
 .hon-col h3 { font: 500 1.2rem var(--serif); margin: 0 0 .7rem; }
 .hon-note { color: var(--ink-2); font-size: .9rem; margin: -.3rem 0 .6rem; }
@@ -266,7 +270,7 @@ ol.papers { list-style: none; padding: 0; margin: 0; }
 .hon-col h3 + .hon-tl { margin-top: .4rem; }
 .hon-tl li { padding-bottom: 1.1rem; }
 .hon-tl .what { font-size: 1.02rem; }
-.hon-tl .what b { font-weight: 600; }
+.hon-tl .what b { font-weight: 500; }
 .hon-skills { margin: 0; }
 .hon-skills dt { font-size: .8rem; color: var(--accent); font-weight: 600; margin-top: .65rem; }
 .hon-skills dt:first-child { margin-top: 0; }
@@ -612,7 +616,7 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 <h2>Research</h2><p>Heavy, unseen dynamics leave small but measurable footprints at the energies we can probe. I work out how those footprints run from one scale to another, and what precise data from low-energy experiments, the LHC and future colliders tell us about them.</p><ul><li><b>SMEFT and LEFT</b>: Matching, renormalisation-group running, operator mixing and global fits of Wilson coefficients.</li><li><b>Top-quark physics</b>: Anomalous $Wtb$ couplings, top FCNCs and CP violation in top interactions.</li><li><b>Electric dipole moments</b>: Precision probes of CP-violating new physics.</li><li><b>Dark matter EFTs</b>: Anomalous dimensions, matching and phenomenology of fermionic dark matter.</li><li><b>Future colliders</b>: Heavy-flavour FCNCs at the FCC-ee.</li><li><b>Gravitational waves and quantum systems</b>: How gravitational waves can entangle the oscillator modes of a LIGO-like detector, with collapse–revival and memory effects; and entangled Schrödinger-cat states in a dipole system in a strong magnetic field.</li></ul>
 <h2>Publications</h2><ol reversed><li>S. Kala, S. Nandi, S. Saha, “Electric Dipole Moments as Precision Probes of CP-Violating Top-Quark Interactions in SMEFT”, Preprint (2026), <a href="https://arxiv.org/abs/2609.36019">arXiv:2609.36019</a>.</li><li>S. Kala, L. Kolay, S. Nandi, “Anomalous Dimensions, Matching, and Phenomenology of Dirac Fermionic Dark Matter Effective Interactions”, Preprint (2026), <a href="https://arxiv.org/abs/2609.11914">arXiv:2609.11914</a>.</li><li>A. Sarkar, S. Kala, A. Subba, Y. Shi, “Exploring $Z/\gamma$-mediated heavy FCNCs at the FCC-ee”, Accepted in PRD (2026), <a href="https://arxiv.org/abs/2608.27183">arXiv:2608.27183</a>.</li><li>S. Kala, S. Nandi, “A study on top quark FCNC interactions in SMEFT framework”, <i>JHEP</i> 11 (2026) 106 (2026), <a href="https://arxiv.org/abs/2602.10201">arXiv:2602.10201</a>, <a href="https://doi.org/10.1007/JHEP11(2026)106">doi</a>.</li><li>S. Kala, L. Kolay, L. Mukherjee, S. Nandi, “Constraining anomalous $Wtb$ and related SMEFT couplings using low-energy and electroweak precision observables”, <i>JHEP</i> 11 (2025) 071 (2025), <a href="https://arxiv.org/abs/2505.07926">arXiv:2505.07926</a>, <a href="https://doi.org/10.1007/JHEP11(2025)071">doi</a>.</li><li>P. Nandi, B. R. Majhi, N. Debnath, S. Kala, “Quantum ballet by gravitational waves: Generating entanglement's dance of revival-collapse and memory within the quantum system”, <i>Phys. Lett. B</i> 853 (2024) 138706 (2024), <a href="https://arxiv.org/abs/2401.02778">arXiv:2401.02778</a>, <a href="https://doi.org/10.1016/j.physletb.2024.138706">doi</a>.</li><li>P. Nandi, N. Debnath, S. Kala, A. S. Majumdar, “Magnetically induced Schrödinger cat states: The shadow of a quantum space”, <i>Phys. Rev. A</i> 110 (2024) 032204 (2024), <a href="https://arxiv.org/abs/2309.16895">arXiv:2309.16895</a>, <a href="https://doi.org/10.1103/PhysRevA.110.032204">doi</a>.</li></ol>
 <h2>Talks</h2><ul><li>16–20 December 2026: <a href="https://indico.global/event/18666/contributions/170791/">From Dark Sector to Precision Data: Running, mixing, and constraints on singlet Dirac fermionic interactions</a>, XXVII DAE-BRNS HEP Symposium, IIT Hyderabad (Parallel talk)</li><li>18–20 November 2026: <a href="https://indico.global/event/18425/contributions/172117/">The Top Quark Under SMEFT Precision Lens</a>, PANE 2026, Bodoland University, Kokrajhar, Assam (Parallel talk)</li><li>June 2026: <a href="https://indico.in2p3.fr/event/40075/attachments/102057/158657/Top_SK_IP2I.pdf">Probing Top Quark Anomalous Effective Couplings Through Precision Studies in the SMEFT Framework</a>, Research visit, IP2I, University of Lyon (Colloquium seminar)</li><li>8–12 June 2026: <a href="https://indico.cern.ch/event/1609241/contributions/7048033/">A Comprehensive Study of Top-Quark Effective Interactions in the SMEFT Framework</a>, Higgs and Effective Field Theory (HEFT 2026), University of Valencia (Talk)</li><li>1–5 June 2026: <a href="https://indico.cern.ch/event/1619305/contributions/7039559/">Operator Mixing and Anomalous Dimensions in a Scalar-Extended Standard Model Effective Field Theory</a>, Extended Scalar Sector From All Angles, CERN, Geneva (Talk)</li><li>3–8 March 2025: Constraining Effective $Wtb$ Couplings and SMEFT Correspondence, IITGN Flavour Physics Week: Exploring Quark and Lepton Frontiers, IIT Gandhinagar (Poster)</li></ul>
-<h2>Education and positions</h2><ul><li>2023 – present: PhD, Physics, Indian Institute of Technology Guwahati. Thesis (<b>expected 2027</b>): Precision Frontiers in Standard Model Effective Field Theory and Beyond. Supervisor: Prof. Soumitra Nandi.</li><li>June 2026: Research visit, IP2I, University of Lyon, France. Host: Prof. Farvah Mahmoudi.</li><li>Jul – Dec 2022: Visiting student, Ashoka University</li><li>2020 – 2022: MSc, Physics, Ramakrishna Mission Vivekananda Educational and Research Institute. Gold Medal (rank 1), CGPA 9.79/10. Project: renormalization of $\phi^4$ theory at one loop and vacuum stability.</li><li>2017 – 2020: BSc, Physics, Surendranath College, University of Calcutta. First Class, 81.63%.</li></ul>
+<h2>Education and positions</h2><ul><li>2023 – present: PhD, Physics, Indian Institute of Technology Guwahati. Thesis (<b>expected 2027</b>): Precision Frontiers in Standard Model Effective Field Theory and Beyond.Supervisor: Prof. Soumitra Nandi.</li><li>June 2026: Research visit, IP2I, University of Lyon, France. Host: Prof. Farvah Mahmoudi.</li><li>Jul – Dec 2022: Visiting student, Ashoka University</li><li>2020 – 2022: MSc, Physics, Ramakrishna Mission Vivekananda Educational and Research Institute. Gold Medal (rank 1), CGPA 9.79/10. Project: renormalisation of $\phi^4$ theory at one loop and vacuum stability.</li><li>2017 – 2020: BSc, Physics, Surendranath College, University of Calcutta. First Class, 81.63%.</li></ul>
 <h2>Achievements</h2><ul><li>2022: INSPIRE Fellowship (Junior Research Fellowship)</li><li>2022: Gold Medal, rank 1 in M.Sc. Physics, RKMVERI</li><li>2020 – 2022: Qualified GATE, JEST and IIT-JAM</li><li>2017 – 2020: Swami Vivekananda Merit-cum-Means Scholarship (state level), awarded twice</li></ul>
 <h2>Teaching and experience</h2><p>Teaching assistant, Department of Physics, IIT Guwahati.</p><ul><li>2027: Statistical Mechanics</li><li>2025, 2026: PH 707 Advanced Computational Methods</li><li>2026: PH 103 Quantum Mechanics</li><li>2025 – 2026: <b>Journal Club Secretary</b>, High Energy Physics group, IIT Guwahati</li><li>2025: PH 102 Electrodynamics</li><li>2024: PH 101 Introductory Physics</li><li>2023 – 2024: PH 110 Physics Laboratory</li></ul>
 <h2>Supervisors</h2><ul><li><a href="https://inspirehep.net/authors/1041328?ui-citation-summary=true">Prof. Soumitra Nandi</a>, PhD supervisor, Indian Institute of Technology Guwahati, Assam 781039</li><li><a href="https://inspirehep.net/authors/1057245">Dr. Sanjoy Biswas</a>, MSc supervisor, Ramakrishna Mission Vivekananda Educational and Research Institute</li></ul>
@@ -693,6 +697,6 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 <div class="draft-note" id="draft-note" hidden>Preview of unpublished changes</div>
 <div class="load-fail" id="load-fail" role="alert" hidden>Part of this page didn't load. <button type="button" onclick="location.replace(location.pathname + '?fresh=' + Date.now() + location.hash)">Reload the page</button></div>
 
-<script src="site.js?v=e5056dfd72"></script>
+<script src="site.js?v=b276a493f9"></script>
 </body>
 </html>

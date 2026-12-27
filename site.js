@@ -75,7 +75,7 @@ function typeset(el) {
   $("bar-name").textContent = $("sig").textContent = fullName;
   document.getElementById("static-copy")?.remove();
   $("lead").innerHTML = P.lead;
-  { const av = $("avail"); if (av) { av.innerHTML = P.availability || ""; av.hidden = !P.availability; } }
+  { const av = $("avail"); if (av) { av.innerHTML = String(P.availability || "").split(/\s+·\s+/).map((x) => `<span>${x}</span>`).join('<span class="sep">·</span>'); av.hidden = !P.availability; } }
   if (P.photo) { const im = $("portrait"); im.src = P.photo; im.alt = fullName; im.style.objectPosition = P.photoPos || ""; im.hidden = false; }
   $("links").innerHTML = (P.cv ? `<li><a class="cv" href="${att(P.cv)}" target="_blank" rel="noopener">Curriculum vitae</a></li>` : "") +
     P.links.map((l) => `<li><a href="${att(l.url)}">${l.label}</a></li>`).join("");

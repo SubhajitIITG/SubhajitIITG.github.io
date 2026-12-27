@@ -298,7 +298,7 @@
         "degree": "PhD, Physics",
         "place": "Indian Institute of Technology Guwahati",
         "logo": "img/iitg.png",
-        "note": "Thesis (<b>expected 2027</b>): <span class=\"thesis\">Precision Frontiers in Standard Model Effective Field Theory and Beyond</span>. Supervisor: Prof. Soumitra Nandi."
+        "note": "Thesis (<b>expected 2027</b>): <span class=\"thesis\">Precision Frontiers in Standard Model Effective Field Theory and Beyond</span>.<br>Supervisor: Prof. Soumitra Nandi."
       },
       {
         "when": "June 2026",
@@ -318,7 +318,7 @@
         "degree": "MSc, Physics",
         "place": "Ramakrishna Mission Vivekananda Educational and Research Institute",
         "logo": "img/rkmveri.png",
-        "note": "Gold Medal (rank 1), CGPA 9.79/10. Project: renormalization of $\\phi^4$ theory at one loop and vacuum stability."
+        "note": "Gold Medal (rank 1), CGPA 9.79/10. Project: renormalisation of $\\phi^4$ theory at one loop and vacuum stability."
       },
       {
         "when": "2017 – 2020",
