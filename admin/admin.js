@@ -69,12 +69,13 @@ function loadKatex() {
 
   // ---------- form schema ----------
   const POS = [["center", "Middle"], ["top", "Top"], ["bottom", "Bottom"], ["left", "Left side"], ["right", "Right side"], ["left top", "Top left"], ["right top", "Top right"], ["left bottom", "Bottom left"], ["right bottom", "Bottom right"]];
-  const PAGE = [["research", "Research"], ["highlights", "Highlights"], ["publications", "Publications"], ["talks", "Talks"], ["education", "Education"], ["group", "Supervisors"], ["projects", "Projects"], ["contact", "Contact"], ["gallery", "Gallery"]];
+  const PAGE = [["research", "Research"], ["highlights", "Highlights"], ["publications", "Publications"], ["talks", "Talks"], ["education", "Education"], ["honours", "Awards and teaching"], ["group", "Supervisors"], ["projects", "Projects"], ["contact", "Contact"], ["gallery", "Gallery"]];
   const STATUS = [["preprint", "Preprint"], ["accepted", "Accepted"], ["published", "Published in a journal"], ["conference", "Conference proceedings"]];
   const SECTIONS = [
     { key: "profile", title: "Profile", hint: "Your name, introduction, photo and the links at the top of the page.", base: "profile", fields: [
       { row: [{ k: "firstName", label: "First name" }, { k: "lastName", label: "Last name" }] },
       { k: "lead", label: "Introduction", type: "textarea", help: "Shown beside your name. Use <b>…</b> for bold." },
+      { k: "availability", label: "Availability line", help: "Shown under the introduction with a green dot, for example: PhD expected 2027 · Seeking postdoctoral positions from Fall 2027. Leave empty to hide." },
       { k: "photo", label: "Portrait photo (shown in a circle)", type: "image", max: 900, round: true, pos: "photoPos", help: "Optional. A well-lit photo with your face near the middle works best." },
       { k: "photoPos", label: "Which part of the photo shows in the circle", type: "select", options: POS, help: "Move the circle up, down or sideways if your face is cut off." },
       { k: "photoFull", label: "Full photo (opens when visitors click the round photo)", type: "image", max: 1600, help: "Optional. If empty, the round photo itself is shown larger." },
@@ -87,8 +88,9 @@ function loadKatex() {
       { k: "intro", label: "Introduction", type: "textarea" },
       { k: "areas", label: "Research areas", type: "list", add: "Add an area", item: [{ k: "title", label: "Title" }, { k: "text", label: "Description", type: "textarea" }], summary: (x) => x.title },
     ] },
-    { key: "highlights", title: "Highlights", hint: "One card per paper, shown in a single row that moves along by itself; the newest card comes first. Inside a card the plots change by themselves, each with its own title and explanation. Shown after Research; hidden while empty.", base: "highlights", fields: [
+    { key: "highlights", title: "Highlights", hint: "One card per paper in a single row, newest first. Each card holds one or more plots, each with its own title and explanation; visitors switch with the arrows (or they move by themselves if you choose so below). Shown after Research; hidden while empty.", base: "highlights", fields: [
       { k: "blurb", label: "Short line under the heading" },
+      { k: "auto", label: "Plots and cards move by themselves", type: "select", bool: true, options: [["false", "No, visitors use the arrows (recommended)"], ["true", "Yes, every few seconds"]] },
       { row: [{ k: "delay", label: "Each plot stays for (seconds)", type: "number", help: "Default 10" }, { k: "rowDelay", label: "Row moves to the next card every (seconds)", type: "number", help: "Default 12" },
         { k: "perRow", label: "Cards side by side on a large screen", type: "select", num: true, options: [["3", "3 (default)"], ["2", "2"], ["4", "4"]], help: "Smaller screens show fewer." }] },
       { k: "items", label: "Highlights (one card per paper)", type: "list", add: "Add a paper card", addTop: true, blank: () => ({ arxiv: "", slides: [{ image: "", title: "", text: "" }] }),
@@ -117,7 +119,8 @@ function loadKatex() {
     { key: "topics", title: "Energy map", hint: "The topics drawn on the energy scale. Tick a topic on each paper in Publications to link them. Labels place themselves so they don't overlap.", base: null, fields: [
       { k: "topics", label: "Topics", type: "list", add: "Add a topic", blank: () => ({ id: "t" + Date.now().toString(36), label: "", chip: "", energy: 100 }),
         item: [{ row: [{ k: "label", label: "Label on the map" }, { k: "chip", label: "Short name on papers" }] },
-          { row: [{ k: "energy", label: "Energy (GeV)", type: "number" }, { k: "energyTo", label: "Up to (GeV), for a range", type: "number", help: "Leave empty for a single point" }] }],
+          { row: [{ k: "energy", label: "Energy (GeV)", type: "number" }, { k: "energyTo", label: "Up to (GeV), for a range", type: "number", help: "Leave empty for a single point" }] },
+          { k: "map", label: "Draw on the energy map", type: "select", bool: true, options: [["true", "Yes"], ["false", "No, only tag papers (e.g. work that has no place on the energy scale)"]] }],
         summary: (x) => `${x.label || "New topic"} <span style="color:var(--muted)">(${x.energy}${x.energyTo ? "–" + x.energyTo : ""} GeV)</span>` },
     ] },
     { key: "talks", title: "Talks", base: "talks", fields: [{ k: "showStats", type: "showrings", label: "Show the Talks, Countries and Schools rings under the heading", help: "Counted from the lists below. Posters are not counted as talks; countries come from the flags." },
@@ -130,7 +133,14 @@ function loadKatex() {
     ] },
     { key: "education", title: "Education", base: "education", fields: [
       { k: "blurb", label: "Short line under the heading" },
-      { k: "items", label: "Education", type: "list", add: "Add an entry", addTop: true, item: [{ row: [{ k: "degree", label: "Degree or role" }, { k: "when", label: "Years" }] }, { k: "place", label: "Institution" }, { k: "logo", label: "Logo", type: "image", max: 300, square: true }], thumb: (x) => x.logo, summary: (x) => `${x.degree || "New entry"} <span style="color:var(--muted)">${x.when || ""}</span>` },
+      { k: "items", label: "Education", type: "list", add: "Add an entry", addTop: true, item: [{ row: [{ k: "degree", label: "Degree or role" }, { k: "when", label: "Years" }] }, { k: "place", label: "Institution" }, { k: "note", label: "Details (optional)", type: "textarea", help: "For example: Gold Medal (rank 1), CGPA 9.79/10. Shown under the institution." }, { k: "logo", label: "Logo", type: "image", max: 300, square: true }], thumb: (x) => x.logo, summary: (x) => `${x.degree || "New entry"} <span style="color:var(--muted)">${x.when || ""}</span>` },
+    ] },
+    { key: "honours", title: "Awards and teaching", hint: "Shown after Education in three boxes. Hidden while all three lists are empty.", base: "honours", fields: [
+      { k: "blurb", label: "Short line under the heading" },
+      { k: "awards", label: "Fellowships and awards", type: "list", add: "Add an award", addTop: true, item: [{ row: [{ k: "text", label: "Award" }, { k: "when", label: "Year" }] }], summary: (x) => `${esc(x.text) || "New award"} <span style="color:var(--muted)">${esc(x.when || "")}</span>` },
+      { k: "teachingNote", label: "Line above the teaching list", help: "For example: Teaching assistant, Department of Physics, IIT Guwahati." },
+      { k: "teaching", label: "Teaching and service", type: "list", add: "Add a course or role", addTop: true, item: [{ row: [{ k: "text", label: "Course or role" }, { k: "when", label: "When" }] }], summary: (x) => `${esc(x.text) || "New entry"} <span style="color:var(--muted)">${esc(x.when || "")}</span>` },
+      { k: "skills", label: "Tools", type: "list", add: "Add a group of tools", item: [{ k: "label", label: "Group", help: "For example: Loop calculations" }, { k: "items", label: "Tools", help: "Separated by commas" }], summary: (x) => esc(x.label) || "New group" },
     ] },
     { key: "group", title: "Supervisors", hint: "Your PhD, MSc and later postdoc supervisors, each with their own card.", base: "group", fields: [
       { k: "blurb", label: "Short line under the heading" },
@@ -167,8 +177,8 @@ function loadKatex() {
   ];
   // how many entries each section holds, shown in the side menu
   const COUNT = { research: (d) => d.research?.areas?.length, highlights: (d) => d.highlights?.items?.length, publications: (d) => d.publications?.papers?.length, topics: (d) => d.topics?.length,
-    talks: (d) => d.talks?.items?.length, education: (d) => d.education?.items?.length, group: (d) => d.group?.supervisors?.length, projects: (d) => d.projects?.earlier?.length, contact: (d) => d.contact?.items?.length, gallery: (d) => d.gallery?.items?.length };
-  const ANCHOR = { profile: "top", topics: "top", research: "research", highlights: "highlights", publications: "publications", talks: "talks", education: "education", group: "group", projects: "projects", contact: "contact", gallery: "gallery" };
+    talks: (d) => d.talks?.items?.length, education: (d) => d.education?.items?.length, honours: (d) => (d.honours?.awards?.length || 0) + (d.honours?.teaching?.length || 0), group: (d) => d.group?.supervisors?.length, projects: (d) => d.projects?.earlier?.length, contact: (d) => d.contact?.items?.length, gallery: (d) => d.gallery?.items?.length };
+  const ANCHOR = { profile: "top", topics: "top", research: "research", highlights: "highlights", publications: "publications", talks: "talks", education: "education", honours: "honours", group: "group", projects: "projects", contact: "contact", gallery: "gallery" };
 
   // ---------- image handling: resize in the browser, keep as a data URL until publishing ----------
   function readImage(file, max, square, keepPng) {
@@ -221,7 +231,7 @@ function loadKatex() {
     } else if (type === "select") {
       wrap.innerHTML = `<label for="${id}">${f.label}</label><select id="${id}">${f.options.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select>${help}`;
       const sel = wrap.querySelector("select"); sel.value = String(obj[f.k] ?? f.options[0][0]);
-      sel.onchange = () => { obj[f.k] = f.num ? +sel.value : sel.value; changed(); wrap.parentElement?.querySelectorAll(".pic.round img").forEach((im) => { im.style.objectPosition = obj.photoPos || "center"; }); };
+      sel.onchange = () => { obj[f.k] = f.num ? +sel.value : f.bool ? sel.value === "true" : sel.value; changed(); wrap.parentElement?.querySelectorAll(".pic.round img").forEach((im) => { im.style.objectPosition = obj.photoPos || "center"; }); };
     } else if (type === "topics") {
       wrap.innerHTML = `<span class="lab">${f.label}</span><div class="checks"></div>${help}`;
       const box = wrap.querySelector(".checks");
@@ -549,7 +559,8 @@ function loadKatex() {
       const html3 = html2.replace(/<script type="application\/ld\+json" id="ld">[\s\S]*?<\/script>/, () => `<script type="application/ld+json" id="ld">${JSON.stringify(person).replace(/</g, "\\u003c")}</script>`)
         .replace(/<meta name="theme-color" content="[^"]*">/, `<meta name="theme-color" content="${NIGHT[theme] || NIGHT.wine}">`)
         .replace(/<meta name="theme-rotate" content="[^"]*">/, () => { const R = out.rotate || {}; const on = R.on && (R.themes || []).length > 1; return `<meta name="theme-rotate" content="${on ? `${R.every || "day"}|${R.themes.join(",")}` : ""}">`; });
-      if (html3 !== html) tree.push({ path: "index.html", mode: "100644", type: "blob", content: html3 });
+      const html4 = window.withStaticCopy ? window.withStaticCopy(html3, out) : html3;  // plain copy for search engines and link previews
+      if (html4 !== html) tree.push({ path: "index.html", mode: "100644", type: "blob", content: html4 });
       tree.push({ path: "sitemap.xml", mode: "100644", type: "blob", content: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}</loc><lastmod>${d.toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n` });
       btn.textContent = "Publishing…";
       const t = await gh(`/repos/${REPO}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: head.tree.sha, tree }) });

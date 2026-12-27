@@ -28,7 +28,8 @@
       }
     ],
     "mapCaption": "Where my work sits in energy, from low-energy experiments up to the scale of new physics. Choose a topic to see the papers about it.",
-    "photoFull": "img/portrait-full.jpg"
+    "photoFull": "img/portrait-full.jpg",
+    "availability": "PhD expected 2027 · Seeking postdoctoral positions from Fall 2027"
   },
   "theme": "sage",
   "updated": "December 2026",
@@ -55,6 +56,10 @@
       {
         "title": "Future colliders",
         "text": "Heavy-flavour FCNCs at the FCC-ee."
+      },
+      {
+        "title": "Gravitational waves and quantum systems",
+        "text": "How gravitational waves can entangle the oscillator modes of a LIGO-like detector, with collapse–revival and memory effects; and entangled Schrödinger-cat states in a dipole system in a strong magnetic field."
       }
     ]
   },
@@ -95,6 +100,13 @@
       "label": "New physics Λ, dark sector",
       "chip": "Dark sector",
       "energy": 8000
+    },
+    {
+      "id": "grav",
+      "label": "Gravity and quantum entanglement",
+      "chip": "Gravity & quantum",
+      "energy": 1,
+      "map": false
     }
   ],
   "publications": {
@@ -177,7 +189,9 @@
         "journal": "<i>Phys. Lett. B</i> 853 (2024) 138706",
         "doi": "10.1016/j.physletb.2024.138706",
         "arxiv": "2401.02778",
-        "topics": []
+        "topics": [
+          "grav"
+        ]
       },
       {
         "year": 2024,
@@ -188,7 +202,9 @@
         "journal": "<i>Phys. Rev. A</i> 110 (2024) 032204",
         "doi": "10.1103/PhysRevA.110.032204",
         "arxiv": "2309.16895",
-        "topics": []
+        "topics": [
+          "grav"
+        ]
       }
     ],
     "stats": {
@@ -215,7 +231,7 @@
         "title": "The Top Quark Under SMEFT Precision Lens",
         "url": "https://indico.global/event/18425/contributions/172117/",
         "flag": "🇮🇳",
-        "place": "PANE 2026, University of Bodoland, Kokrajhar, Assam",
+        "place": "PANE 2026, Bodoland University, Kokrajhar, Assam",
         "kind": "Parallel talk"
       },
       {
@@ -281,7 +297,15 @@
         "when": "2023 – present",
         "degree": "PhD, Physics",
         "place": "Indian Institute of Technology Guwahati",
-        "logo": "img/iitg.png"
+        "logo": "img/iitg.png",
+        "note": "Thesis (expected 2027): <i>Precision Frontiers in Standard Model Effective Field Theory and Beyond</i>. Supervisor: Prof. Soumitra Nandi."
+      },
+      {
+        "when": "June 2026",
+        "degree": "Research visit",
+        "place": "IP2I, University of Lyon, France",
+        "note": "Host: Prof. Farvah Mahmoudi.",
+        "logo": ""
       },
       {
         "when": "Jul – Dec 2022",
@@ -293,13 +317,15 @@
         "when": "2020 – 2022",
         "degree": "MSc, Physics",
         "place": "Ramakrishna Mission Vivekananda Educational and Research Institute",
-        "logo": "img/rkmveri.png"
+        "logo": "img/rkmveri.png",
+        "note": "Gold Medal (rank 1), CGPA 9.79/10. Project: renormalization of φ<sup>4</sup> theory at one loop and vacuum stability."
       },
       {
         "when": "2017 – 2020",
         "degree": "BSc, Physics",
         "place": "Surendranath College, University of Calcutta",
-        "logo": "img/calcutta.png"
+        "logo": "img/calcutta.png",
+        "note": "First Class, 81.63%."
       }
     ]
   },
@@ -446,12 +472,12 @@
             "text": "A map from the dark matter EFT operators to the observables that constrain them. Electroweak precision data, rare B decays, top FCNCs and meson mixing set individual bounds, while lepton-flavour-violating decays constrain products of couplings. Electric dipole moments and invisible decays are marked as an outlook."
           },
           {
-            "image": "img/highlights/dmeft-rge-anatomy.png",
+            "image": "img/highlights/dmeft-rge-anatomy.png?v=2",
             "title": "Anatomy of an RGE: the Higgs current operator",
             "text": "The running of the dark matter Higgs-current coupling $C_{\\chi DH}$ has four parts: gauge mixing, where every $\\chi$–fermion current feeds it; Yukawa mixing, dominated by the top quark; its own running; and a dipole × Higgs-portal term with $\\chi$ in the loop."
           },
           {
-            "image": "img/highlights/dmeft-rg-estimate.png",
+            "image": "img/highlights/dmeft-rg-estimate.png?v=2",
             "title": "How big is the mixing? A numerical estimate",
             "text": "Running from $\\Lambda = 10$ TeV down to $m_\\chi \\approx M_W$ at one loop: gauge-only mixing is at the per-mille level, but for third-generation quarks the top Yukawa drives $C_{\\chi q,33}$ and $C_{\\chi u,33}$ into $C_{\\chi DH}$ at about 12%."
           },
@@ -471,9 +497,9 @@
         "arxiv": "2608.27183",
         "slides": [
           {
-            "image": "img/highlights/fccee-scale.png?v=2",
+            "image": "img/highlights/fccee-scale.png?v=3",
             "title": "What the FCC-ee could see in flavour-changing Z and photon couplings",
-            "text": "Lower limits on the new-physics scale for flavour-violating operators at the four FCC-ee stages. For Higgs-current operators the Z-pole run probes $\\Lambda \\sim 15$ TeV in $\\tau\\mu/\\tau e$ and $\\sim 10$ TeV in $bs/bd$ transitions; loop-suppressed dipole operators reach $\\Lambda \\sim 0.2$–$1$ TeV."
+            "text": "Lower limits on the new-physics scale for flavour-violating operators at the four FCC-ee stages. For Higgs-current operators the Z-pole run probes $\\Lambda \\sim 15$ TeV in $\\tau\\mu/\\tau e$ and $\\sim 10$ TeV in $bs/bd$ transitions; loop-suppressed dipole operators reach $\\Lambda \\sim 0.2$–$1$ TeV. Shown for the $\\tau e$, $bd$ and $tu$ transitions; $\\tau\\mu$, $bs$ and $tc$ look almost the same."
           },
           {
             "image": "img/highlights/fccee-sensitivity.png?v=2",
@@ -524,32 +550,33 @@
       }
     ],
     "delay": 10,
-    "rowDelay": 12
+    "rowDelay": 12,
+    "auto": false
   },
   "gallery": {
     "blurb": "Group photos, conferences and visits.",
     "items": [
       {
         "src": "img/group/group-1.jpg",
-        "caption": "Group photo",
+        "caption": "With fellow members of the high-energy physics group, IIT Guwahati",
         "place": "",
         "date": ""
       },
       {
         "src": "img/group/group-2.jpg",
-        "caption": "Group photo",
+        "caption": "With Prof. Soumitra Nandi and his research group",
         "place": "",
         "date": ""
       },
       {
         "src": "img/group/group-3.jpg",
-        "caption": "Group photo",
+        "caption": "With Prof. Soumitra Nandi and his research group",
         "place": "",
         "date": ""
       },
       {
         "src": "img/group/group-4.jpg",
-        "caption": "Group photo",
+        "caption": "Research group dinner with Prof. Soumitra Nandi",
         "place": "",
         "date": ""
       },
@@ -621,5 +648,71 @@
       "espresso"
     ],
     "on": true
+  },
+  "honours": {
+    "blurb": "Fellowships, teaching and the tools I work with.",
+    "awards": [
+      {
+        "when": "2022",
+        "text": "INSPIRE Fellowship (Junior Research Fellowship)"
+      },
+      {
+        "when": "2022",
+        "text": "Gold Medal, rank 1 in M.Sc. Physics, RKMVERI"
+      },
+      {
+        "when": "2020 – 2022",
+        "text": "Qualified GATE, JEST and IIT-JAM"
+      },
+      {
+        "when": "2017 – 2020",
+        "text": "Swami Vivekananda Merit-cum-Means Scholarship (state level), awarded twice"
+      }
+    ],
+    "teaching": [
+      {
+        "when": "2025, 2026",
+        "text": "PH 707 Advanced Computational Methods"
+      },
+      {
+        "when": "2026",
+        "text": "PH 103 Quantum Mechanics"
+      },
+      {
+        "when": "2025",
+        "text": "PH 102 Electrodynamics"
+      },
+      {
+        "when": "2024",
+        "text": "PH 101 Introductory Physics"
+      },
+      {
+        "when": "2023 – 2024",
+        "text": "PH 110 Physics Laboratory"
+      },
+      {
+        "when": "Jul 2025 – Jul 2026",
+        "text": "Journal Club Secretary, High Energy Physics group"
+      }
+    ],
+    "teachingNote": "Teaching assistant, Department of Physics, IIT Guwahati.",
+    "skills": [
+      {
+        "label": "Loop calculations and RGEs",
+        "items": "FORM, Package-X, FeynCalc, Kira"
+      },
+      {
+        "label": "Models and event simulation",
+        "items": "FeynRules, MadGraph, PYTHIA, Delphes"
+      },
+      {
+        "label": "Flavour phenomenology and fits",
+        "items": "Flavio"
+      },
+      {
+        "label": "Programming",
+        "items": "Mathematica, Python, C, Fortran"
+      }
+    ]
   }
 }

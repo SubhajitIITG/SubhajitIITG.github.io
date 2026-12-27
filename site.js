@@ -73,7 +73,9 @@ function typeset(el) {
   document.title = fullName;
   $("name").innerHTML = `${P.firstName} <span>${P.lastName}</span>`;
   $("bar-name").textContent = $("sig").textContent = fullName;
+  document.getElementById("static-copy")?.remove();
   $("lead").innerHTML = P.lead;
+  { const av = $("avail"); if (av) { av.innerHTML = P.availability || ""; av.hidden = !P.availability; } }
   if (P.photo) { const im = $("portrait"); im.src = P.photo; im.alt = fullName; im.style.objectPosition = P.photoPos || ""; im.hidden = false; }
   $("links").innerHTML = (P.cv ? `<li><a class="cv" href="${att(P.cv)}" target="_blank" rel="noopener">Curriculum vitae</a></li>` : "") +
     P.links.map((l) => `<li><a href="${att(l.url)}">${l.label}</a></li>`).join("");
@@ -139,7 +141,7 @@ function typeset(el) {
         ${p ? `<a class="from" href="#publications" data-paper="${p.n}">From paper [${p.n}]: ${short(p.title, 70)}</a>` : ""}</div></li>`;
     }).join("");
     // everything here moves on its own (no manual sliding); it waits while the mouse is over the section
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches, sec = $("highlights");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches || HD.auto === false, sec = $("highlights");
     // pause only while the mouse is on a card (to read it), not anywhere over the section
     let hover = null; document.querySelectorAll(".hl-card").forEach((c) => { c.addEventListener("mouseenter", () => hover = c); c.addEventListener("mouseleave", () => { if (hover === c) hover = null; }); });
     const onScreen = () => { const r = sec.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
@@ -221,7 +223,15 @@ function typeset(el) {
 
   // ---------- education ----------
   const ini = (nm) => nm.replace(/^(Dr|Prof)\.?\s+/, "").split(/[\s,]+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("").slice(0, 2);
-  $("edu-list").innerHTML = data.education.items.map((e) => `<li>${e.logo ? `<span class="logo"><img src="${att(e.logo)}" alt="${att(e.place)} logo" width="96" height="96"></span>` : `<span class="logo mono" aria-hidden="true">${ini(e.place)}</span>`}<div class="when">${e.when}</div><div class="what">${e.degree}</div><div class="where">${e.place}</div></li>`).join("");
+  $("edu-list").innerHTML = data.education.items.map((e) => `<li>${e.logo ? `<span class="logo"><img src="${att(e.logo)}" alt="${att(e.place)} logo" width="96" height="96"></span>` : `<span class="logo mono" aria-hidden="true">${ini(e.place)}</span>`}<div class="when">${e.when}</div><div class="what">${e.degree}</div><div class="where">${e.place}</div>${e.note ? `<div class="note">${e.note}</div>` : ""}</li>`).join("");
+  // ---------- awards, teaching and tools ----------
+  { const Hn = data.honours || {}, a = Hn.awards || [], t = Hn.teaching || [], k = Hn.skills || [];
+    const li = (x) => `<li>${x.when ? `<span class="when">${x.when}</span>` : ""}${x.text}</li>`;
+    if ($("honours") && (a.length || t.length || k.length)) {
+      $("hon-awards").innerHTML = a.map(li).join(""); $("hon-awards").parentElement.hidden = !a.length;
+      $("hon-teach").innerHTML = t.map(li).join(""); $("hon-tnote").textContent = Hn.teachingNote || ""; $("hon-tnote").hidden = !Hn.teachingNote; $("hon-teach").parentElement.hidden = !t.length;
+      $("hon-skills").innerHTML = k.map((x) => `<dt>${x.label}</dt><dd>${x.items}</dd>`).join(""); $("hon-skills").parentElement.hidden = !k.length;
+      $("honours").hidden = false; } }
 
   // ---------- group ----------
   const SUPS = data.group.supervisors || (data.group.supervisor ? [data.group.supervisor] : []);
@@ -267,7 +277,8 @@ function typeset(el) {
   const defs = `<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
   const ticks = [[1, "1 GeV"], [10, "10 GeV"], [100, "100 GeV"], [1000, "1 TeV"], [10000, "10 TeV"]];
   const topicAttrs = (tp) => `class="topic" data-id="${tp.id}" tabindex="0" role="button" aria-pressed="false" aria-label="${att(tp.label)}, papers${refs(tp.papers)}"`;
-  const points = TOPICS.filter((x) => !x.energyTo), ranges = TOPICS.filter((x) => x.energyTo);
+  const ONMAP = TOPICS.filter((x) => x.map !== false);
+  const points = ONMAP.filter((x) => !x.energyTo), ranges = ONMAP.filter((x) => x.energyTo);
 
   function horizontal() {
     const X = (E) => 80 + t(E) * 1040, xw = X(MW), ax = 280, ROWS = [240, 205, 170];
@@ -364,7 +375,7 @@ function typeset(el) {
     wrap.classList.toggle("filtered", !!tp);
     wrap.querySelectorAll(".paper").forEach((li) => li.classList.toggle("hit", !!tp && tp.papers.includes(+li.dataset.n)));
     filter.classList.toggle("on", !!tp);
-    $("filter-text").textContent = tp ? `Showing ${tp.papers.length === 1 ? "the paper" : "papers"} on ${tp.chip.toLowerCase().replace("fcc-ee", "the FCC-ee").replace("edms", "electric dipole moments")}.` : "";
+    $("filter-text").textContent = tp ? `Showing ${tp.papers.length === 1 ? "the paper" : "papers"} on ${tp.chip.toLowerCase().replace("fcc-ee", "the FCC-ee").replace("edms", "electric dipole moments").replace("gravity & quantum", "gravity and quantum entanglement")}.` : "";
     if (tp && scroll) filter.scrollIntoView({ block: "start" });
   }
   function wire(el, scroll) {
