@@ -252,7 +252,7 @@ ol.papers { list-style: none; padding: 0; margin: 0; }
 /* education notes */
 .edu .note { color: var(--ink-2); font-size: .88rem; line-height: 1.45; margin-top: .5rem; padding-top: .5rem; border-top: 1px dashed var(--rule); }
 /* awards, teaching and tools */
-.hon { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+.hon { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
 .hon-col { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 1.1rem 1.2rem 1.2rem; }
 .hon-col h3 { font: 500 1.2rem var(--serif); margin: 0 0 .7rem; }
 .hon-note { color: var(--ink-2); font-size: .9rem; margin: -.3rem 0 .6rem; }
@@ -641,12 +641,14 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 
   <section id="education" aria-labelledby="h-edu"><div class="sec">
     <header><h2 id="h-edu">Education and positions</h2><p data-blurb="education"></p></header>
-    <div>
-      <ol class="edu" id="edu-list"></ol>
-      <div class="hon" id="honours" hidden>
-        <div class="hon-col"><h3>Achievements</h3><ul class="hon-list" id="hon-awards"></ul></div>
-        <div class="hon-col"><h3>Teaching and experience</h3><p class="hon-note" id="hon-tnote"></p><ul class="hon-list" id="hon-teach"></ul></div>
-      </div>
+    <ol class="edu" id="edu-list"></ol>
+  </div></section>
+
+  <section id="honours" aria-labelledby="h-hon" hidden><div class="sec">
+    <header><h2 id="h-hon">Achievements and experience</h2><p data-blurb="honours"></p></header>
+    <div class="hon">
+      <div class="hon-col"><h3>Achievements</h3><ul class="hon-list" id="hon-awards"></ul></div>
+      <div class="hon-col"><h3>Teaching and experience</h3><p class="hon-note" id="hon-tnote"></p><ul class="hon-list" id="hon-teach"></ul></div>
     </div>
   </div></section>
 
