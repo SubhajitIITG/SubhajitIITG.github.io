@@ -670,6 +670,10 @@
     ],
     "teaching": [
       {
+        "when": "2027",
+        "text": "Statistical Mechanics"
+      },
+      {
         "when": "2025, 2026",
         "text": "PH 707 Advanced Computational Methods"
       },
