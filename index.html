@@ -260,6 +260,10 @@ ol.papers { list-style: none; padding: 0; margin: 0; }
 .hon-list li { padding: .5rem 0; border-top: 1px solid var(--rule); font-size: .95rem; line-height: 1.4; }
 .hon-list li:first-child { border-top: 0; padding-top: 0; }
 .hon-list .when { display: block; font-size: .8rem; color: var(--accent); font-weight: 600; }
+.hon-tl { margin-top: .9rem; }
+.hon-col h3 + .hon-tl { margin-top: .4rem; }
+.hon-tl li { padding-bottom: 1.1rem; }
+.hon-tl .what { font-size: 1.02rem; }
 .hon-skills { margin: 0; }
 .hon-skills dt { font-size: .8rem; color: var(--accent); font-weight: 600; margin-top: .65rem; }
 .hon-skills dt:first-child { margin-top: 0; }
@@ -647,8 +651,8 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
   <section id="honours" aria-labelledby="h-hon" hidden><div class="sec">
     <header><h2 id="h-hon">Achievements and experience</h2><p data-blurb="honours"></p></header>
     <div class="hon">
-      <div class="hon-col"><h3>Achievements</h3><ul class="hon-list" id="hon-awards"></ul></div>
-      <div class="hon-col"><h3>Teaching and experience</h3><p class="hon-note" id="hon-tnote"></p><ul class="hon-list" id="hon-teach"></ul></div>
+      <div class="hon-col"><h3>Achievements</h3><ol class="tl small-tl hon-tl" id="hon-awards"></ol></div>
+      <div class="hon-col"><h3>Teaching and experience</h3><p class="hon-note" id="hon-tnote"></p><ol class="tl small-tl hon-tl" id="hon-teach"></ol></div>
     </div>
   </div></section>
 
@@ -686,6 +690,6 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 <div class="draft-note" id="draft-note" hidden>Preview of unpublished changes</div>
 <div class="load-fail" id="load-fail" role="alert" hidden>Part of this page didn't load. <button type="button" onclick="location.replace(location.pathname + '?fresh=' + Date.now() + location.hash)">Reload the page</button></div>
 
-<script src="site.js?v=4da08a3d3a"></script>
+<script src="site.js?v=e5056dfd72"></script>
 </body>
 </html>

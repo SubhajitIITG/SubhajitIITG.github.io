@@ -228,8 +228,8 @@ function typeset(el) {
   { const Hn = data.honours || {}, a = Hn.awards || [], t = Hn.teaching || [];
     const li = (x) => `<li>${x.when ? `<span class="when">${x.when}</span>` : ""}${x.text}</li>`;
     if ($("honours") && (a.length || t.length)) {
-      $("hon-awards").innerHTML = a.map(li).join(""); $("hon-awards").parentElement.hidden = !a.length;
-      $("hon-teach").innerHTML = t.map(li).join(""); $("hon-tnote").textContent = Hn.teachingNote || ""; $("hon-tnote").hidden = !Hn.teachingNote; $("hon-teach").parentElement.hidden = !t.length;
+      $("hon-awards").innerHTML = a.map((x) => `<li>${x.when ? `<div class="when">${x.when}</div>` : ""}<div class="what">${x.text}</div></li>`).join(""); $("hon-awards").parentElement.hidden = !a.length;
+      $("hon-teach").innerHTML = t.map((x, i) => `<li${i === 0 ? ' class="now"' : ""}>${x.when ? `<div class="when">${x.when}</div>` : ""}<div class="what">${x.text}</div></li>`).join(""); $("hon-tnote").textContent = Hn.teachingNote || ""; $("hon-tnote").hidden = !Hn.teachingNote; $("hon-teach").parentElement.hidden = !t.length;
       $("honours").hidden = false; } }
 
   // ---------- group ----------
