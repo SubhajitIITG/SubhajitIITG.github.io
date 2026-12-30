@@ -74,10 +74,7 @@ a:hover { text-decoration-thickness: 2px; }
 .bar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--night) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--night-rule); }
 .bar .wrap { display: flex; align-items: center; gap: 2rem; height: 3.6rem; }
 .bar .me { font: 400 1.25rem var(--serif); color: var(--night-ink); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: .6rem; flex: none; }
-.bar .me .brand { width: 40px; height: 40px; display: block; flex: none; border-radius: var(--r-logo, 50%); overflow: hidden; }
-/* the SK monogram: square in Journal, IBM and SpaceX; softened to suit the rounder designs */
-:root[data-theme="journal"], :root[data-theme="ibm"], :root[data-theme="spacex"] { --r-logo: 0; }
-:root[data-theme="apple"] { --r-logo: 10px; } :root[data-theme="notion"], :root[data-theme="vercel"] { --r-logo: 8px; } :root[data-theme="spotify"] { --r-logo: 50%; }
+.bar .me .brand { width: 40px; height: 40px; display: block; flex: none; border-radius: 0; }  /* the SK monogram is square in every design */
 .bar nav { display: flex; gap: 1.4rem; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
 .bar nav::-webkit-scrollbar { display: none; }
 .bar nav a { color: var(--night-sub); text-decoration: none; font-size: .93rem; white-space: nowrap; padding: .25rem 0; }
