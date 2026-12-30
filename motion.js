@@ -1,9 +1,9 @@
-// Motion for the "journal" theme (see DESIGN.md): one opening sequence, a "Latest" ticker band,
+// Motion for the full designs (Journal, Apple, ...; see DESIGN.md): one opening sequence, a "Latest" ticker band,
 // heading rules drawn like pen strokes, and counting citation numbers. Nothing moves when the
 // visitor asks for reduced motion, and other themes are left alone.
 (() => {
   const root = document.documentElement;
-  if (root.dataset.theme !== "journal") return;
+  if (!("design" in root.dataset)) return;  // the full designs only; the colour schemes stay still
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
