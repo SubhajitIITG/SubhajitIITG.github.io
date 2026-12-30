@@ -91,6 +91,20 @@ function typeset(el) {
     $("aff").onclick = (e) => { e.stopPropagation(); set(!pf.classList.contains("open")); };
     document.addEventListener("click", (e) => { if (!pf.contains(e.target)) set(false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+    // first visit only: once the opening animation is over, the strip opens by itself for a moment and closes again,
+    // so visitors see that the badge opens; after that it is theirs to tap (admin: Profile)
+    let touched = false; $("aff").addEventListener("click", () => { touched = true; });
+    const seen = (() => { try { return localStorage.getItem("skAffDemo"); } catch (e) { return "1"; } })();
+    if (P.affDemo !== false && !seen && !draft) {
+      const start = "design" in document.documentElement.dataset && document.documentElement.dataset.intro !== "off" ? 3600 : 2400;
+      setTimeout(() => {
+        const r = pf.getBoundingClientRect();
+        if (touched || document.hidden || r.bottom < 0 || r.top > innerHeight) return;
+        try { localStorage.setItem("skAffDemo", "1"); } catch (e) { /* private mode: it may show again */ }
+        set(true);
+        setTimeout(() => { if (!touched && !pf.matches(":hover")) set(false); }, 3000);
+      }, start);
+    }
   }
   // light haptics on phones (admin: Animations): a short tick on Android; on iPhone (iOS 18+) the tick a settings
   // switch gives, by tapping a hidden switch. Touch screens only; desktops never vibrate.
