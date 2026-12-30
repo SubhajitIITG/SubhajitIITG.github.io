@@ -79,7 +79,9 @@ function loadKatex() {
       { k: "availability", label: "Availability line", help: "Shown under the introduction with a green dot, for example: PhD expected 2027 · Seeking postdoctoral positions from Fall 2027. Leave empty to hide." },
       { k: "photo", label: "Portrait photo (shown in a circle)", type: "image", max: 900, round: true, pos: "photoPos", help: "Optional. A well-lit photo with your face near the middle works best." },
       { k: "photoPos", label: "Which part of the photo shows in the circle", type: "select", options: POS, help: "Move the circle up, down or sideways if your face is cut off." },
-      { k: "affBadge", type: "showrings", label: "Show the IIT Guwahati emblem as a badge on the photo", help: "It pops in once when the page opens." },
+      { k: "affBadge", type: "showrings", label: "Show the IIT Guwahati emblem as a badge on the photo", help: "It pops in once when the page opens. Tapping it slides out the three lines below." },
+      { row: [{ k: "affSince", label: "Badge strip: first line", help: "Default: Since January 2023" }, { k: "affRole", label: "Second line (bold)", help: "Default: PhD research scholar" }] },
+      { k: "affPlace", label: "Third line", help: "Default: Indian Institute of Technology Guwahati" },
       { k: "photoFull", label: "Full photo (opens when visitors click the round photo)", type: "image", max: 1600, help: "Optional. If empty, the round photo itself is shown larger." },
       { k: "cv", label: "Curriculum vitae", type: "pdf", help: "Upload your latest CV as a PDF. It replaces the old one when you publish." },
       { k: "links", label: "Profile links", type: "list", add: "Add a link", item: [{ row: [{ k: "label", label: "Label" }, { k: "url", label: "Address", type: "url" }] }], summary: (x) => x.label },
@@ -177,10 +179,11 @@ function loadKatex() {
     ] },
     { key: "layout", group: "site", title: "Sections", hint: "Switch parts of the page off without deleting anything. Highlights and Gallery also hide by themselves while they're empty.", base: null, fields: [{ k: "hide", label: "Show these sections on the page", type: "hide" }] },
     { key: "appearance", group: "site", title: "Colours and fonts", hint: "What every visitor sees. Choose, then press Publish.", base: null, fields: [{ k: "theme", label: "Theme", type: "theme" }, { k: "brand", label: "Logo in the menu bar", type: "select", options: [["monogram", "SK monogram (square)"], ["iitg", "IIT Guwahati emblem"], ["none", "No logo, name only"]] }, { k: "rotate", label: "Change the colour scheme automatically", type: "rotate" }, { k: "font", label: "Typefaces", type: "font" }, { k: "hero", label: "Background behind your name", type: "choice", options: [["", "Dot grid"], ["grid", "Graph paper"], ["tracks", "Particle tracks"], ["plain", "Plain"]], preview: "hero" }, { k: "mode", label: "Light or dark", type: "choice", options: [["", "Follow each visitor's device"], ["light", "Always light"], ["dark", "Always dark"]], preview: "mode" }] },
-    { key: "motion", group: "site", title: "Animations", hint: "Movement on the page in the full designs (Journal, Apple, Spotify, IBM, Vercel, Notion, SpaceX). Visitors whose device asks for less motion always get a still page.", base: "motion", fields: [
+    { key: "motion", group: "site", title: "Animations", hint: "Movement on the page in the full designs (Journal, Apple, Spotify, IBM, Vercel, Notion, SpaceX), and light taps on phones. Visitors whose device asks for less motion always get a still page.", base: "motion", fields: [
       { k: "intro", type: "showrings", label: "Opening animation: the name rises, the text fades in and the energy map is drawn across", help: "Plays once when the page opens." },
       { k: "rules", type: "showrings", label: "Section lines draw themselves as each section scrolls into view" },
       { k: "counters", type: "showrings", label: "The numbers in the rings (papers, citations, talks) count up when they come into view" },
+      { k: "haptics", type: "showrings", label: "A light tap on phones when visitors press the badge, arrows, dots or topic buttons", help: "Android phones and iPhones with iOS 18 or later. Works in every theme." },
     ] },
     { key: "latest", group: "site", title: "Latest bar", hint: "The moving strip of news under the top of the page. It is built from your newest papers and talks, plus any items you add here (shown first).", base: "latest", fields: [
       { k: "on", type: "showrings", label: "Show the Latest bar" },

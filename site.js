@@ -82,7 +82,30 @@ function typeset(el) {
   document.getElementById("static-copy")?.remove();
   $("lead").innerHTML = P.lead;
   { const av = $("avail"); if (av) { av.innerHTML = String(P.availability || "").split(/\s+·\s+/).map((x) => `<span>${x}</span>`).join('<span class="sep">·</span>'); av.hidden = !P.availability; } }
-  if (P.affBadge === false) document.querySelector(".pf .aff")?.remove();
+  if (P.affBadge === false) document.querySelectorAll(".pf .aff, .pf .aff-strip").forEach((e) => e.remove());
+  else if ($("aff")) {  // the badge opens a strip with the affiliation; a second tap (or Esc, or a tap elsewhere) closes it
+    if (P.affSince) $("aff-since").textContent = P.affSince;
+    if (P.affRole) $("aff-role").textContent = P.affRole;
+    if (P.affPlace) $("aff-place").textContent = P.affPlace;
+    const pf = $("aff").parentElement, set = (on) => { pf.classList.toggle("open", on); $("aff").setAttribute("aria-expanded", on); };
+    $("aff").onclick = (e) => { e.stopPropagation(); set(!pf.classList.contains("open")); };
+    document.addEventListener("click", (e) => { if (!pf.contains(e.target)) set(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+  }
+  // light haptics on phones (admin: Animations): a short tick on Android; on iPhone (iOS 18+) the tick a settings
+  // switch gives, by tapping a hidden switch. Touch screens only; desktops never vibrate.
+  if ((data.motion || {}).haptics !== false && matchMedia("(pointer: coarse)").matches) {
+    let ios = null;
+    if (!("vibrate" in navigator)) {
+      ios = document.createElement("label"); ios.setAttribute("aria-hidden", "true");
+      ios.style.cssText = "position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none";
+      ios.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.append(ios);
+      ios.addEventListener("click", (e) => e.stopPropagation());
+    }
+    const tick = () => { if (ios) ios.click(); else navigator.vibrate(8); };
+    const TAPPABLE = "#aff, .nav, .dots button, #hl-pages button, #lb-prev, #lb-next, #lb-close, .chip, .topic, #filter-clear, .themes button";
+    document.addEventListener("click", (e) => { if (e.isTrusted && e.target.closest(TAPPABLE)) tick(); }, true);
+  }
   if (P.photo) { const im = $("portrait"); im.src = P.photo; im.alt = fullName; im.style.objectPosition = P.photoPos || ""; im.hidden = false; }
   $("links").innerHTML = (P.cv ? `<li><a class="cv" href="${att(P.cv)}" target="_blank" rel="noopener">Curriculum vitae</a></li>` : "") +
     P.links.map((l) => `<li><a href="${att(l.url)}">${l.label}</a></li>`).join("");
