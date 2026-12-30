@@ -31,7 +31,7 @@
     "photoFull": "img/portrait-full.jpg",
     "availability": ""
   },
-  "theme": "journal",
+  "theme": "spotify",
   "updated": "December 2026",
   "research": {
     "blurb": "Effective field theories, from the TeV scale down to precision experiments.",
@@ -444,7 +444,7 @@
     "goatcounter": "subhajitkala",
     "ga": "G-JJGC1RH6VJ"
   },
-  "publishedAt": 1798620850594,
+  "publishedAt": 1798622136437,
   "highlights": {
     "blurb": "Key results from my papers, in pictures.",
     "items": [
