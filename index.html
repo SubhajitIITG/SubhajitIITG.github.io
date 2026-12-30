@@ -39,10 +39,10 @@ window.pickTheme = (every, list) => { const P = { hour: 36e5, "6h": 216e5, day: 
   const m = (document.querySelector('meta[name="theme-rotate"]') || {}).content || "", [every, l] = m.split("|"), pick = window.pickTheme(every, (l || "").split(",").filter((x) => T.includes(x)));
   if (pick) { root.dataset.theme = pick; root.dataset.rotated = ""; } })();
 </script>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-96.png" sizes="96x96" type="image/png">
-<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg?v=sk" type="image/svg+xml">
+<link rel="icon" href="favicon-96.png?v=sk" sizes="96x96" type="image/png">
+<link rel="icon" href="favicon-48.png?v=sk" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=sk">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
@@ -74,7 +74,10 @@ a:hover { text-decoration-thickness: 2px; }
 .bar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--night) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--night-rule); }
 .bar .wrap { display: flex; align-items: center; gap: 2rem; height: 3.6rem; }
 .bar .me { font: 400 1.25rem var(--serif); color: var(--night-ink); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: .6rem; flex: none; }
-.bar .me .brand { width: 40px; height: 40px; display: block; flex: none; border-radius: 50%; }
+.bar .me .brand { width: 40px; height: 40px; display: block; flex: none; border-radius: var(--r-logo, 50%); overflow: hidden; }
+/* the SK monogram: square in Journal, IBM and SpaceX; softened to suit the rounder designs */
+:root[data-theme="journal"], :root[data-theme="ibm"], :root[data-theme="spacex"] { --r-logo: 0; }
+:root[data-theme="apple"] { --r-logo: 10px; } :root[data-theme="notion"], :root[data-theme="vercel"] { --r-logo: 8px; } :root[data-theme="spotify"] { --r-logo: 50%; }
 .bar nav { display: flex; gap: 1.4rem; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
 .bar nav::-webkit-scrollbar { display: none; }
 .bar nav a { color: var(--night-sub); text-decoration: none; font-size: .93rem; white-space: nowrap; padding: .25rem 0; }
@@ -1037,7 +1040,7 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 <body>
 <header class="bar">
   <div class="wrap">
-    <a class="me" href="#top" aria-label="Subhajit Kala, back to top"><img class="brand" src="img/iitg-logo-round.png" width="40" height="40" alt="IIT Guwahati logo" title="IIT Guwahati"><span id="bar-name">Subhajit Kala</span></a>
+    <a class="me" href="#top" aria-label="Subhajit Kala, back to top"><svg class="brand" viewBox="0 0 64 64" width="40" height="40" role="img" aria-label="SK"><path fill="currentColor" fill-rule="evenodd" d="M0 0H64V64H0Z M20.64 44.0Q18.95 44.0 17.41 43.55Q15.87 43.10 14.62 42.32Q13.38 41.54 12.59 40.56Q11.79 39.59 11.59 38.46L16.86 36.97Q17.23 37.93 18.14 38.64Q19.05 39.35 20.44 39.39Q21.80 39.42 22.71 38.76Q23.62 38.09 23.62 37.03Q23.62 36.20 22.98 35.58Q22.33 34.95 21.14 34.61L17.86 33.79Q16.13 33.35 14.86 32.43Q13.58 31.50 12.87 30.16Q12.16 28.81 12.16 27.09Q12.16 23.74 14.38 21.87Q16.60 20.0 20.64 20.0Q22.86 20.0 24.52 20.61Q26.18 21.22 27.35 22.41Q28.53 23.61 29.23 25.40L23.99 26.96Q23.72 26.06 22.85 25.33Q21.97 24.60 20.58 24.60Q19.18 24.60 18.40 25.23Q17.62 25.86 17.62 27.06Q17.62 27.88 18.25 28.43Q18.88 28.98 19.98 29.24L23.26 30.07Q26.08 30.77 27.65 32.67Q29.23 34.58 29.23 37.00Q29.23 39.19 28.22 40.75Q27.20 42.30 25.28 43.15Q23.36 44.0 20.64 44.0ZM32.01 43.60V20.39H37.32V28.85L45.11 20.39H52.07L42.35 30.87L52.40 43.60H45.80L38.84 34.65L37.32 36.27V43.60Z"/></svg><span id="bar-name">Subhajit Kala</span></a>
     <nav aria-label="Sections">
       <a href="#research">Research</a><a href="#highlights" data-opt hidden>Highlights</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#education">Education</a><a href="#honours">Experience</a><a href="#group">Supervisors</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="#gallery" data-opt hidden>Gallery</a>
     </nav>
