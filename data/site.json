@@ -556,7 +556,7 @@
     ],
     "delay": 10,
     "rowDelay": 12,
-    "auto": false
+    "auto": true
   },
   "gallery": {
     "blurb": "Group photos, conferences and visits.",

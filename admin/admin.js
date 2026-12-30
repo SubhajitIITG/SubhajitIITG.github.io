@@ -91,7 +91,7 @@ function loadKatex() {
     ] },
     { key: "highlights", title: "Highlights", hint: "One card per paper in a single row, newest first. Each card holds one or more plots, each with its own title and explanation; visitors switch with the arrows (or they move by themselves if you choose so below). Shown after Research; hidden while empty.", base: "highlights", fields: [
       { k: "blurb", label: "Short line under the heading" },
-      { k: "auto", label: "Plots and cards move by themselves", type: "select", bool: true, options: [["false", "No, visitors use the arrows (recommended)"], ["true", "Yes, every few seconds"]] },
+      { k: "auto", label: "Plots and cards move by themselves", type: "select", bool: true, options: [["true", "Yes, every few seconds"], ["false", "No, visitors use the arrows"]] },
       { row: [{ k: "delay", label: "Each plot stays for (seconds)", type: "number", help: "Default 10" }, { k: "rowDelay", label: "Row moves to the next card every (seconds)", type: "number", help: "Default 12" },
         { k: "perRow", label: "Cards side by side on a large screen", type: "select", num: true, options: [["3", "3 (default)"], ["2", "2"], ["4", "4"]], help: "Smaller screens show fewer." }] },
       { k: "items", label: "Highlights (one card per paper)", type: "list", add: "Add a paper card", addTop: true, blank: () => ({ arxiv: "", slides: [{ image: "", title: "", text: "" }] }),
