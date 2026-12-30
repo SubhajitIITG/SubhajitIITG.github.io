@@ -57,6 +57,7 @@ function loadKatex() {
   };
   function applyLook() {
     const root = document.documentElement, t = data.theme || "wine";
+    if (root.dataset.ui) return;  // the admin keeps its own look (Spotify-style dark); the theme applies to the website
     if (t === "wine") delete root.dataset.theme; else root.dataset.theme = t;
     const F = FONTS[data.font];
     if (F) {

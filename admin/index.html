@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ui="spotify">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=sk">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 /* colour palettes copied from the site (index.html) */
 :root {
@@ -274,6 +274,96 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent); outline
 .login ol { padding-left: 1.2rem; color: var(--ink-2); }
 .login li { margin: .3rem 0; }
 .login summary { cursor: pointer; color: var(--accent); font-size: .9rem; }
+
+/* ===== Admin look: Spotify-style dark (stays the same whatever theme the website uses) =====
+   charcoal layers, white type in Figtree, green kept for the actions that matter (Publish, Sign in, Add) */
+:root:root[data-ui="spotify"] {
+  --page: #121212; --surface: #181818; --raise: #242424; --raise-2: #2a2a2a; --ink: #ffffff; --ink-2: #d9d9d9; --muted: #a7a7a7; --rule: #2e2e2e;
+  --accent: #ffffff; --accent-soft: rgba(255,255,255,.08); --green: #1ed760; --green-hi: #3be477;
+  --night: #000000; --night-2: #121212; --night-ink: #ffffff; --night-sub: #a7a7a7; --night-rule: #3a3a3a;
+  --glow: #1ed760; --glow-amber: #f59b23; --pill-hover: rgba(255,255,255,.07);
+  --ok: #1ed760; --ok-soft: rgba(30,215,96,.1); --warn: #f59b23; --warn-soft: rgba(245,155,35,.1); --bad: #f3727f; --bad-soft: rgba(243,114,127,.1);
+  --serif: "Figtree", -apple-system, "Segoe UI", sans-serif; --sans: "Figtree", -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+[data-ui="spotify"] body { font: 400 15px/1.55 var(--sans); letter-spacing: -.003em; }
+[data-ui="spotify"] a { color: var(--ink); }
+[data-ui="spotify"] a:hover { color: var(--green); }
+[data-ui="spotify"] :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* top bar: black, the name in heavy Figtree with the SK mark */
+[data-ui="spotify"] .top { background: rgba(0,0,0,.92); border-bottom: 1px solid #1f1f1f; padding-block: .7rem; }
+[data-ui="spotify"] .brand { align-items: center; }
+[data-ui="spotify"] .brand::before { content: "SK"; display: grid; place-items: center; width: 32px; height: 32px; background: #fff; color: #000; font: 800 .82rem var(--sans); letter-spacing: -.02em; }
+[data-ui="spotify"] .brand .nm { font: 800 1.12rem var(--sans); letter-spacing: -.02em; }
+[data-ui="spotify"] .brand .sub { color: var(--muted); font-weight: 500; }
+[data-ui="spotify"] .state { border-color: #2e2e2e; background: #181818; }
+[data-ui="spotify"] .state i { background: var(--green); }
+
+/* buttons: pills; Publish and Sign in are the green ones */
+[data-ui="spotify"] .btn { background: transparent; border: 1px solid #727272; color: #fff; font-weight: 700; letter-spacing: .01em; transition: transform .12s, border-color .12s, background .12s; }
+[data-ui="spotify"] .btn:hover { border-color: #fff; color: #fff; transform: scale(1.03); }
+[data-ui="spotify"] .btn.light { border-color: #3e3e3e; }
+[data-ui="spotify"] .btn.light:hover { border-color: #fff; background: transparent; }
+[data-ui="spotify"] .btn.go, [data-ui="spotify"] .btn.primary { background: var(--green); border-color: var(--green); color: #000; font-weight: 700; padding-inline: 1.3rem; }
+[data-ui="spotify"] .btn.go:hover, [data-ui="spotify"] .btn.primary:hover { background: var(--green-hi); border-color: var(--green-hi); color: #000; filter: none; }
+[data-ui="spotify"] .btn.go:disabled { background: transparent; border-color: #3e3e3e; color: var(--muted); }
+[data-ui="spotify"] .btn.small { font-weight: 600; }
+[data-ui="spotify"] .btn.danger:hover { border-color: var(--bad); color: var(--bad); }
+[data-ui="spotify"] .add { border-style: dashed; border-color: #535353; }
+
+/* side menu: like a library list */
+[data-ui="spotify"] .side { background: var(--surface); border-radius: 10px; padding: .9rem .5rem; }
+[data-ui="spotify"] .side .grp { color: var(--muted); font-weight: 700; font-size: .74rem; letter-spacing: .04em; margin-left: .8rem; }
+[data-ui="spotify"] .side a { color: var(--muted); font-weight: 600; border-radius: 6px; }
+[data-ui="spotify"] .side a:hover { background: var(--raise); color: #fff; }
+[data-ui="spotify"] .side a[aria-current] { background: var(--raise-2); color: #fff; box-shadow: inset 3px 0 var(--green); }
+[data-ui="spotify"] .side a[aria-current] small { color: var(--muted); }
+
+/* headings and text */
+[data-ui="spotify"] h2 { font: 800 clamp(2rem, 4vw, 2.8rem)/1.05 var(--sans); letter-spacing: -.035em; }
+[data-ui="spotify"] .head { border-bottom-color: var(--rule); }
+[data-ui="spotify"] .hint { color: var(--muted); }
+[data-ui="spotify"] .field > label, [data-ui="spotify"] .field > .lab { font-weight: 700; color: #fff; }
+[data-ui="spotify"] .field small { color: var(--muted); }
+
+/* inputs: filled dark, white ring on focus */
+[data-ui="spotify"] input[type=text], [data-ui="spotify"] input[type=url], [data-ui="spotify"] input[type=number], [data-ui="spotify"] input[type=password], [data-ui="spotify"] textarea, [data-ui="spotify"] select {
+  background: var(--raise); border: 1px solid transparent; color: #fff; border-radius: 6px; }
+[data-ui="spotify"] input:hover, [data-ui="spotify"] textarea:hover, [data-ui="spotify"] select:hover { border-color: #535353; }
+[data-ui="spotify"] input:focus, [data-ui="spotify"] textarea:focus, [data-ui="spotify"] select:focus { border-color: #fff; box-shadow: none; }
+[data-ui="spotify"] input::placeholder, [data-ui="spotify"] textarea::placeholder { color: #6a6a6a; }
+[data-ui="spotify"] input[type=checkbox], [data-ui="spotify"] input[type=radio] { accent-color: var(--green); }
+
+/* cards and list entries: lifted charcoal tiles */
+[data-ui="spotify"] .card, [data-ui="spotify"] .item, [data-ui="spotify"] .hist .h { background: var(--surface); border: 1px solid transparent; border-radius: 10px; }
+[data-ui="spotify"] .item:hover, [data-ui="spotify"] .hist .h:hover { background: #1f1f1f; border-color: transparent; }
+[data-ui="spotify"] .item[open] { background: #1c1c1c; box-shadow: 0 12px 32px -18px rgba(0,0,0,.8); }
+[data-ui="spotify"] .item .item { background: var(--raise); }
+[data-ui="spotify"] .item[open] > summary { border-bottom-color: var(--rule); }
+[data-ui="spotify"] .item > summary .t { font-weight: 600; }
+[data-ui="spotify"] .item > summary .th, [data-ui="spotify"] .img .pic img { border-color: #2e2e2e; border-radius: 4px; }
+[data-ui="spotify"] .card > .lab { font: 800 1.2rem var(--sans); letter-spacing: -.02em; }
+[data-ui="spotify"] .img .pic.round img, [data-ui="spotify"] .img .pic.round .none { box-shadow: 0 8px 24px rgba(0,0,0,.6); }
+[data-ui="spotify"] .tex-prev { background: var(--raise); border-color: #3e3e3e; }
+
+/* chips and theme choices */
+[data-ui="spotify"] .checks label, [data-ui="spotify"] .themes label { background: var(--raise); border-color: transparent; color: #fff; }
+[data-ui="spotify"] .checks label:hover, [data-ui="spotify"] .themes label:hover { background: #2f2f2f; }
+[data-ui="spotify"] .checks label:has(input:checked) { background: #fff; color: #000; border-color: #fff; }
+[data-ui="spotify"] .themes label:has(input:checked) { border-color: #fff; box-shadow: none; background: #2f2f2f; }
+[data-ui="spotify"] .themes .dsc, [data-ui="spotify"] .sub-lab small { color: var(--muted); }
+[data-ui="spotify"] .sub-lab { font-weight: 700; }
+
+/* messages and sign in */
+[data-ui="spotify"] .msg { background: #fff; color: #000; border-radius: 8px; font-weight: 600; }
+[data-ui="spotify"] .msg.ok, [data-ui="spotify"] .msg.bad { box-shadow: 0 16px 40px -14px rgba(0,0,0,.7); }
+[data-ui="spotify"] .msg.bad { background: #f3727f; }
+[data-ui="spotify"] .msg button { color: #000; border-color: rgba(0,0,0,.35); }
+[data-ui="spotify"] .login .card { background: var(--surface); }
+[data-ui="spotify"] .login .band { background: #000; padding: 2rem 1.8rem 1.5rem; }
+[data-ui="spotify"] .login .band h2 { font-size: 2.4rem; }
+[data-ui="spotify"] .login summary { color: #fff; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -315,6 +405,6 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent); outline
 <div class="msg" id="msg" hidden role="status"></div>
 
 <script src="../tools/static-copy.js?v=6"></script>
-<script src="admin.js?v=bb8f2e7b39"></script>
+<script src="admin.js?v=313adb5d5a"></script>
 </body>
 </html>
