@@ -37,7 +37,8 @@ function typeset(el) {
   const root = document.documentElement;
   const ROT = data.rotate || {}, rotPick = ROT.on ? window.pickTheme(ROT.every || "day", ROT.themes || []) : null;
   if (!qs.has("theme") && (rotPick || data.theme)) root.dataset.theme = rotPick || data.theme;
-  if (rotPick) { const NIGHTS = { wine: "#4a1023", olive: "#2f3a1c", navy: "#0b1636", teal: "#0f3a3c", charcoal: "#262422", slate: "#2a3442", midnight: "#141a3c", plum: "#3a1d38", ocean: "#0c2f45", cosmic: "#120e1f", sage: "#34413a", espresso: "#2b1d17", journal: "#ffffff" }; const tc = document.querySelector('meta[name="theme-color"]'); if (tc && NIGHTS[rotPick]) tc.content = NIGHTS[rotPick]; }
+  if (window.applyDesign) window.applyDesign();
+  if (rotPick) { const NIGHTS = { wine: "#4a1023", olive: "#2f3a1c", navy: "#0b1636", teal: "#0f3a3c", charcoal: "#262422", slate: "#2a3442", midnight: "#141a3c", plum: "#3a1d38", ocean: "#0c2f45", cosmic: "#120e1f", sage: "#34413a", espresso: "#2b1d17", journal: "#ffffff", apple: "#ffffff", spotify: "#121212", ibm: "#ffffff", vercel: "#ffffff", notion: "#0a1530", spacex: "#000000" }; const tc = document.querySelector('meta[name="theme-color"]'); if (tc && NIGHTS[rotPick]) tc.content = NIGHTS[rotPick]; }
   // design options from the admin: hero background and light/dark
   const hero = qs.get("hero") || data.hero; if (["grid", "tracks", "plain"].includes(hero)) root.dataset.hero = hero;
   const mode = qs.get("mode") || data.mode;
@@ -57,7 +58,8 @@ function typeset(el) {
     cormorant: ["Cormorant:ital,wght@0,400;0,500;1,400", "Mulish:wght@400;500;600", '"Cormorant"', '"Mulish"'],
   };
   const fontKey = qs.get("font") || data.font || "classic", F2 = FONTS[fontKey];
-  if (F2) {
+  // the full designs (Journal, Apple, ...) bring their own typefaces, so the pairing applies only to colour schemes
+  if (F2 && !("design" in root.dataset)) {
     const l = document.createElement("link"); l.rel = "stylesheet";
     l.href = `https://fonts.googleapis.com/css2?family=${F2[0]}&family=${F2[1]}&display=swap`; document.head.append(l);
     root.style.setProperty("--serif", `${F2[2]}, Georgia, serif`); root.style.setProperty("--sans", `${F2[3]}, -apple-system, "Segoe UI", sans-serif`);
