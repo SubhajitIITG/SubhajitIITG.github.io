@@ -130,6 +130,8 @@ a:hover { text-decoration-thickness: 2px; }
 /* the energy map */
 .map-fig { margin: clamp(2.5rem, 5vw, 4rem) 0 0; }
 .map { border: 1px solid var(--night-rule); border-radius: 22px; background: linear-gradient(180deg, var(--map-a), var(--map-b)); padding: clamp(.4rem, 1vw, .9rem); box-shadow: 0 30px 80px -40px rgba(0,0,0,.6), inset 0 1px rgba(255,255,255,.05); }
+/* keep the energy map's space while it is being drawn, so the caption and the page below don't jump */
+.map:empty { aspect-ratio: 3 / 1; } @media (max-width: 700px) { .map:empty { aspect-ratio: auto; min-height: 600px; } }
 .map svg { display: block; width: 100%; height: auto; overflow: visible; }
 .map text { font-family: var(--sans); }
 .map .t-band { font-family: var(--serif); font-size: 26px; font-weight: 300; fill: var(--night-ink); }
@@ -1077,15 +1079,15 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
     <div class="hero-top">
       <h1 id="name">Subhajit <span>Kala</span></h1>
       <div class="hero-side">
-        <span class="pf"><img class="portrait" id="portrait" alt="" hidden><button type="button" class="aff" id="aff" aria-expanded="false" aria-controls="aff-strip" aria-label="IIT Guwahati: show my affiliation"><img src="img/iitg-logo-round.png" width="96" height="96" alt=""></button><span class="aff-strip" id="aff-strip" role="note"><small id="aff-since">Since January 2023</small><b id="aff-role">PhD research scholar</b><span id="aff-place">Indian Institute of Technology Guwahati</span></span></span>
-        <p class="lead" id="lead"></p>
+        <span class="pf"><img class="portrait" id="portrait" src="img/portrait.jpg" alt="Subhajit Kala" width="288" height="288"><button type="button" class="aff" id="aff" aria-expanded="false" aria-controls="aff-strip" aria-label="IIT Guwahati: show my affiliation"><img src="img/iitg-logo-round.png" width="96" height="96" alt=""></button><span class="aff-strip" id="aff-strip" role="note"><small id="aff-since">Since January 2023</small><b id="aff-role">PhD research scholar</b><span id="aff-place">Indian Institute of Technology Guwahati</span></span></span>
+        <p class="lead" id="lead">PhD researcher in <b>theoretical high-energy physics</b> at IIT Guwahati, with Prof. Soumitra Nandi. I look for physics beyond the Standard Model through precision studies using effective field theories.</p>
         <p class="avail" id="avail" hidden></p>
-        <ul class="links" id="links"></ul>
+        <ul class="links" id="links"><li><a class="cv" href="files/Subhajit_Kala_CV.pdf?v=my2xctqc" target="_blank" rel="noopener">Curriculum vitae</a></li><li><a href="https://inspirehep.net/authors/2704894?ui-citation-summary=true">INSPIRE-HEP</a></li><li><a href="https://scholar.google.com/citations?user=iNGt4c4AAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://orcid.org/0000-0001-5915-0212">ORCID</a></li><li><a href="https://www.researchgate.net/profile/Subhajit-Kala-2">ResearchGate</a></li><li><a href="https://github.com/SubhajitIITG">GitHub</a></li></ul>
       </div>
     </div>
     <figure class="map-fig">
       <div class="map" id="map" role="group" aria-label="Research topics on an energy scale. Choose a topic to highlight its papers."></div>
-      <figcaption id="map-caption"></figcaption>
+      <figcaption id="map-caption">Where my work sits in energy, from low-energy experiments up to the scale of new physics. Choose a topic to see the papers about it.</figcaption>
     </figure>
   </div>
 </div>
@@ -1184,7 +1186,7 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 <div class="draft-note" id="draft-note" hidden>Preview of unpublished changes</div>
 <div class="load-fail" id="load-fail" role="alert" hidden>Part of this page didn't load. <button type="button" onclick="location.replace(location.pathname + '?fresh=' + Date.now() + location.hash)">Reload the page</button></div>
 
-<script src="site.js?v=dc1bc66d79"></script>
+<script src="site.js?v=11047c12f7"></script>
 <script src="motion.js?v=4" defer></script>
 </body>
 </html>

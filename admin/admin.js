@@ -77,7 +77,7 @@ function loadKatex() {
       { row: [{ k: "firstName", label: "First name" }, { k: "lastName", label: "Last name" }] },
       { k: "lead", label: "Introduction", type: "textarea", help: "Shown beside your name. Use <b>…</b> for bold." },
       { k: "availability", label: "Availability line", help: "Shown under the introduction with a green dot, for example: PhD expected 2027 · Seeking postdoctoral positions from Fall 2027. Leave empty to hide." },
-      { k: "photo", label: "Portrait photo (shown in a circle)", type: "image", max: 900, round: true, pos: "photoPos", help: "Optional. A well-lit photo with your face near the middle works best." },
+      { k: "photo", label: "Portrait photo (shown in a circle)", type: "image", max: 480, round: true, pos: "photoPos", help: "Optional. A well-lit photo with your face near the middle works best." },
       { k: "photoPos", label: "Which part of the photo shows in the circle", type: "select", options: POS, help: "Move the circle up, down or sideways if your face is cut off." },
       { k: "affBadge", type: "showrings", label: "Show the IIT Guwahati emblem as a badge on the photo", help: "It pops in once when the page opens. Tapping it slides out the three lines below." },
       { row: [{ k: "affSince", label: "Badge strip: first line", help: "Default: Since January 2023" }, { k: "affRole", label: "Second line (bold)", help: "Default: PhD research scholar" }] },

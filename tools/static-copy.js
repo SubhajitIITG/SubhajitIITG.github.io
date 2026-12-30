@@ -39,8 +39,22 @@
     if (S.length) out.push(`<h2>Supervisors</h2><ul>${S.map((s) => `<li>${a(s.inspire, esc(s.name))}, ${esc(s.role)}, ${esc(s.affiliation)}</li>`).join("")}</ul>`);
     return `<div id="static-copy">\n${out.join("\n")}\n</div>`;
   }
+  // the top of the page (intro, availability, photo, links, map caption) written in exactly as site.js builds it,
+  // so the page is complete when it first appears and nothing below it jumps down a moment later
+  function withHero(html, d) {
+    const P = d.profile || {}, name = [P.firstName, P.lastName].filter(Boolean).join(" ");
+    const links = (P.cv ? `<li><a class="cv" href="${esc(P.cv)}" target="_blank" rel="noopener">Curriculum vitae</a></li>` : "") + (P.links || []).map((l) => `<li><a href="${esc(l.url)}">${l.label}</a></li>`).join("");
+    const avail = String(P.availability || "").split(/\s+·\s+/).map((x) => `<span>${x}</span>`).join('<span class="sep">·</span>');
+    return html
+      .replace(/<p class="lead" id="lead">[\s\S]*?<\/p>/, () => `<p class="lead" id="lead">${P.lead || ""}</p>`)
+      .replace(/<p class="avail" id="avail"( hidden)?>[\s\S]*?<\/p>/, () => `<p class="avail" id="avail"${P.availability ? "" : " hidden"}>${P.availability ? avail : ""}</p>`)
+      .replace(/<img class="portrait" id="portrait"[^>]*>/, () => P.photo ? `<img class="portrait" id="portrait" src="${esc(P.photo)}" alt="${esc(name)}" width="288" height="288"${P.photoPos ? ` style="object-position:${esc(P.photoPos)}"` : ""}>` : `<img class="portrait" id="portrait" alt="" hidden>`)
+      .replace(/<ul class="links" id="links">[\s\S]*?<\/ul>/, () => `<ul class="links" id="links">${links}</ul>`)
+      .replace(/<figcaption id="map-caption">[\s\S]*?<\/figcaption>/, () => `<figcaption id="map-caption">${P.mapCaption || ""}</figcaption>`);
+  }
   // put the copy into the page source
   function withStaticCopy(html, d) {
+    html = withHero(html, d);
     const block = `<!--static:start-->${staticCopy(d)}<!--static:end-->`;
     return /<!--static:start-->[\s\S]*?<!--static:end-->/.test(html)
       ? html.replace(/<!--static:start-->[\s\S]*?<!--static:end-->/, () => block)
