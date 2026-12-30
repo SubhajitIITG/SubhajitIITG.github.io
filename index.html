@@ -462,6 +462,15 @@ footer a { color: var(--night-sub); }
 
 /* portrait and talk photos (shown when set in the admin panel) */
 .hero-side { display: flex; flex-direction: column; }
+/* IIT Guwahati emblem as a badge on the photo: says the affiliation at first glance */
+.pf { position: relative; align-self: flex-start; display: block; margin-bottom: 1.4rem; }
+.pf .portrait { margin-bottom: 0; }
+.pf .aff { position: absolute; right: -2%; bottom: -2%; width: 36%; height: auto; aspect-ratio: 1; border-radius: 50%; background: #fff; padding: 2px;
+  box-shadow: 0 0 0 3px var(--night, #000), 0 4px 12px rgba(0,0,0,.25); animation: aff-in .6s cubic-bezier(.2,.9,.3,1.25) 1.1s both; }
+.pf:has(.portrait[hidden]) .aff { display: none; }
+:root[data-theme="journal"] .pf .aff, :root[data-design] .pf .aff { box-shadow: 0 0 0 3px var(--hero-bg, var(--page, #fff)), 0 4px 12px rgba(0,0,0,.18); }
+@keyframes aff-in { from { opacity: 0; transform: scale(.4) rotate(-25deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pf .aff { animation: none; } }
 .portrait { width: clamp(6.5rem, 12vw, 9rem); aspect-ratio: 1; border-radius: 50%; object-fit: cover; margin-bottom: 1.4rem; border: 3px solid var(--night-ink); box-shadow: 0 0 0 6px color-mix(in srgb, var(--glow) 35%, transparent), 0 20px 40px -18px rgba(0,0,0,.6); }
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .8rem; margin: 0 0 2.2rem; padding: 0; list-style: none; }
 .photos figure { margin: 0; }
@@ -1057,7 +1066,7 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
     <div class="hero-top">
       <h1 id="name">Subhajit <span>Kala</span></h1>
       <div class="hero-side">
-        <img class="portrait" id="portrait" alt="" hidden>
+        <span class="pf"><img class="portrait" id="portrait" alt="" hidden><img class="aff" src="img/iitg-logo-round.png" width="96" height="96" alt="IIT Guwahati" title="PhD researcher at IIT Guwahati"></span>
         <p class="lead" id="lead"></p>
         <p class="avail" id="avail" hidden></p>
         <ul class="links" id="links"></ul>

@@ -79,6 +79,7 @@ function loadKatex() {
       { k: "availability", label: "Availability line", help: "Shown under the introduction with a green dot, for example: PhD expected 2027 · Seeking postdoctoral positions from Fall 2027. Leave empty to hide." },
       { k: "photo", label: "Portrait photo (shown in a circle)", type: "image", max: 900, round: true, pos: "photoPos", help: "Optional. A well-lit photo with your face near the middle works best." },
       { k: "photoPos", label: "Which part of the photo shows in the circle", type: "select", options: POS, help: "Move the circle up, down or sideways if your face is cut off." },
+      { k: "affBadge", type: "showrings", label: "Show the IIT Guwahati emblem as a badge on the photo", help: "It pops in once when the page opens." },
       { k: "photoFull", label: "Full photo (opens when visitors click the round photo)", type: "image", max: 1600, help: "Optional. If empty, the round photo itself is shown larger." },
       { k: "cv", label: "Curriculum vitae", type: "pdf", help: "Upload your latest CV as a PDF. It replaces the old one when you publish." },
       { k: "links", label: "Profile links", type: "list", add: "Add a link", item: [{ row: [{ k: "label", label: "Label" }, { k: "url", label: "Address", type: "url" }] }], summary: (x) => x.label },
