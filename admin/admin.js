@@ -82,7 +82,7 @@ function loadKatex() {
       { k: "affBadge", type: "showrings", label: "Show the IIT Guwahati emblem as a badge on the photo", help: "It pops in once when the page opens. Tapping it slides out the three lines below." },
       { row: [{ k: "affSince", label: "Badge strip: first line", help: "Default: Since January 2023" }, { k: "affRole", label: "Second line (bold)", help: "Default: PhD research scholar" }] },
       { k: "affPlace", label: "Third line", help: "Default: Indian Institute of Technology Guwahati" },
-      { k: "affDemo", type: "showrings", label: "On a visitor's first visit, open the strip by itself once (for 3 seconds) after the opening animation", help: "Shows people that the badge can be tapped." },
+      { k: "affDemo", type: "showrings", label: "Each time the page opens, open the strip by itself once (for 3 seconds) after the opening animation", help: "Shows people that the badge can be tapped." },
       { k: "photoFull", label: "Full photo (opens when visitors click the round photo)", type: "image", max: 1600, help: "Optional. If empty, the round photo itself is shown larger." },
       { k: "cv", label: "Curriculum vitae", type: "pdf", help: "Upload your latest CV as a PDF. It replaces the old one when you publish." },
       { k: "links", label: "Profile links", type: "list", add: "Add a link", item: [{ row: [{ k: "label", label: "Label" }, { k: "url", label: "Address", type: "url" }] }], summary: (x) => x.label },
