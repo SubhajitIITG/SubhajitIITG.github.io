@@ -174,7 +174,21 @@ function loadKatex() {
         thumb: (x) => x.src, summary: (x) => `${esc(x.caption) || "Photo"}${x.date ? ` <span style="color:var(--muted)">${esc(x.date)}</span>` : ""}` },
     ] },
     { key: "layout", group: "site", title: "Sections", hint: "Switch parts of the page off without deleting anything. Highlights and Gallery also hide by themselves while they're empty.", base: null, fields: [{ k: "hide", label: "Show these sections on the page", type: "hide" }] },
-    { key: "appearance", group: "site", title: "Colours and fonts", hint: "What every visitor sees. Choose, then press Publish.", base: null, fields: [{ k: "theme", label: "Theme", type: "theme" }, { k: "rotate", label: "Change the colour scheme automatically", type: "rotate" }, { k: "font", label: "Typefaces", type: "font" }, { k: "hero", label: "Background behind your name", type: "choice", options: [["", "Dot grid"], ["grid", "Graph paper"], ["tracks", "Particle tracks"], ["plain", "Plain"]], preview: "hero" }, { k: "mode", label: "Light or dark", type: "choice", options: [["", "Follow each visitor's device"], ["light", "Always light"], ["dark", "Always dark"]], preview: "mode" }] },
+    { key: "appearance", group: "site", title: "Colours and fonts", hint: "What every visitor sees. Choose, then press Publish.", base: null, fields: [{ k: "theme", label: "Theme", type: "theme" }, { k: "brand", label: "Logo in the menu bar", type: "select", options: [["monogram", "SK monogram (square)"], ["iitg", "IIT Guwahati emblem"], ["none", "No logo, name only"]] }, { k: "rotate", label: "Change the colour scheme automatically", type: "rotate" }, { k: "font", label: "Typefaces", type: "font" }, { k: "hero", label: "Background behind your name", type: "choice", options: [["", "Dot grid"], ["grid", "Graph paper"], ["tracks", "Particle tracks"], ["plain", "Plain"]], preview: "hero" }, { k: "mode", label: "Light or dark", type: "choice", options: [["", "Follow each visitor's device"], ["light", "Always light"], ["dark", "Always dark"]], preview: "mode" }] },
+    { key: "motion", group: "site", title: "Animations", hint: "Movement on the page in the full designs (Journal, Apple, Spotify, IBM, Vercel, Notion, SpaceX). Visitors whose device asks for less motion always get a still page.", base: "motion", fields: [
+      { k: "intro", type: "showrings", label: "Opening animation: the name rises, the text fades in and the energy map is drawn across", help: "Plays once when the page opens." },
+      { k: "rules", type: "showrings", label: "Section lines draw themselves as each section scrolls into view" },
+      { k: "counters", type: "showrings", label: "The numbers in the rings (papers, citations, talks) count up when they come into view" },
+    ] },
+    { key: "latest", group: "site", title: "Latest bar", hint: "The moving strip of news under the top of the page. It is built from your newest papers and talks, plus any items you add here (shown first).", base: "latest", fields: [
+      { k: "on", type: "showrings", label: "Show the Latest bar" },
+      { k: "pin", type: "showrings", label: "Pin it under the menu bar while the rest of the page scrolls" },
+      { row: [{ k: "label", label: "Label", help: "Default: Latest" }, { k: "speed", label: "Speed", type: "select", options: [["normal", "Normal"], ["slow", "Slow"], ["fast", "Fast"]] }] },
+      { row: [{ k: "papers", label: "Newest papers to include", type: "number", help: "Default 3; 0 for none" }, { k: "talks", label: "Newest talks to include", type: "number", help: "Default 2; 0 for none" }] },
+      { k: "items", label: "Your own items", type: "list", add: "Add an item", addTop: true, blank: () => ({ tag: "", text: "", url: "" }),
+        item: [{ row: [{ k: "tag", label: "Bold word first", help: "For example: News, Award, Visiting" }, { k: "url", label: "Link (optional)", type: "url" }] }, { k: "text", label: "Text", help: "For example: Visiting CERN from 5 to 20 March 2027" }],
+        summary: (x) => `${x.tag ? `<b>${esc(x.tag)}</b> ` : ""}${esc(x.text) || "New item"}` },
+    ] },
     { key: "visitors", group: "site", title: "Visitors", hint: "Count visits with GoatCounter (free, no cookies) and, if you like, Google Analytics.", base: "analytics", fields: [{ type: "visitors" }, { k: "ga", label: "Google Analytics measurement ID", type: "gaid", help: "Starts with G-, from Google Analytics: Admin, Data streams, your website. Leave empty to switch Google Analytics off." }, { k: "goatcounter", label: "GoatCounter code", type: "gccode", help: "The short name shown as Code in GoatCounter's settings, for example subhajitkala. Not an API key: those are secret and must never go on the website." }] },
     { key: "history", group: "site", title: "History", hint: "Every time the website was published. Load an earlier version to look at it or bring it back; nothing changes on the live site until you press Publish.", base: null, fields: [{ type: "history" }] },
   ];
@@ -553,7 +567,8 @@ function loadKatex() {
       // keep the default colour in the page itself so it shows without a flash
       const idx = await gh(`/repos/${REPO}/contents/index.html?ref=${ref.object.sha}`);
       const html = b64ToText(idx.content), theme = out.theme || "wine";
-      const html2 = html.replace(/<html lang="en"[^>]*>/, theme === "wine" ? '<html lang="en">' : `<html lang="en" data-theme="${theme}">`);
+      const introOff = (out.motion || {}).intro === false;
+      const html2 = html.replace(/<html lang="en"[^>]*>/, `<html lang="en"${theme === "wine" ? "" : ` data-theme="${theme}"`}${introOff ? ' data-intro="off"' : ""}>`);
       // search-engine details and the browser colour follow the published data
       const NIGHT = { wine: "#4a1023", olive: "#2f3a1c", navy: "#0b1636", teal: "#0f3a3c", charcoal: "#262422", slate: "#2a3442", midnight: "#141a3c", plum: "#3a1d38", ocean: "#0c2f45", cosmic: "#120e1f", sage: "#34413a", espresso: "#2b1d17", journal: "#ffffff", apple: "#ffffff", spotify: "#121212", ibm: "#ffffff", vercel: "#ffffff", notion: "#0a1530", spacex: "#000000" };
       const P = out.profile || {}, edu = (out.education || {}).items || [];

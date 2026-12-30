@@ -38,6 +38,10 @@ function typeset(el) {
   const ROT = data.rotate || {}, rotPick = ROT.on ? window.pickTheme(ROT.every || "day", ROT.themes || []) : null;
   if (!qs.has("theme") && (rotPick || data.theme)) root.dataset.theme = rotPick || data.theme;
   if (window.applyDesign) window.applyDesign();
+  // logo in the menu bar, chosen in the admin (Colours and fonts): the SK monogram is in the page already
+  { const b = document.querySelector(".bar .brand");
+    if (b && data.brand === "iitg") b.outerHTML = '<img class="brand round" src="img/iitg-logo-round.png" width="40" height="40" alt="IIT Guwahati logo" title="IIT Guwahati">';
+    else if (b && data.brand === "none") b.remove(); }
   if (rotPick) { const NIGHTS = { wine: "#4a1023", olive: "#2f3a1c", navy: "#0b1636", teal: "#0f3a3c", charcoal: "#262422", slate: "#2a3442", midnight: "#141a3c", plum: "#3a1d38", ocean: "#0c2f45", cosmic: "#120e1f", sage: "#34413a", espresso: "#2b1d17", journal: "#ffffff", apple: "#ffffff", spotify: "#121212", ibm: "#ffffff", vercel: "#ffffff", notion: "#0a1530", spacex: "#000000" }; const tc = document.querySelector('meta[name="theme-color"]'); if (tc && NIGHTS[rotPick]) tc.content = NIGHTS[rotPick]; }
   // design options from the admin: hero background and light/dark
   const hero = qs.get("hero") || data.hero; if (["grid", "tracks", "plain"].includes(hero)) root.dataset.hero = hero;
