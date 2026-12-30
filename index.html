@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="charcoal">
+<html lang="en" data-theme="journal">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="Subhajit Kala">
 <meta name="twitter:description" content="PhD researcher in theoretical high-energy physics at IIT Guwahati: SMEFT, top-quark physics, electric dipole moments, flavour and dark matter EFTs.">
 <meta name="twitter:image" content="https://subhajitiitg.github.io/img/og-card.jpg">
-<meta name="theme-color" content="#262422">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:site_name" content="Subhajit Kala">
 <script type="application/ld+json" id="ld-site">{"@context":"https://schema.org","@type":"WebSite","name":"Subhajit Kala","alternateName":["Subhajit Kala, IIT Guwahati","S. Kala"],"url":"https://subhajitiitg.github.io/"}</script>
 <script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"Person","name":"Subhajit Kala","url":"https://subhajitiitg.github.io/","jobTitle":"PhD researcher in theoretical high-energy physics","affiliation":{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Guwahati"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Ramakrishna Mission Vivekananda Educational and Research Institute"},{"@type":"CollegeOrUniversity","name":"Surendranath College, University of Calcutta"}],"knowsAbout":["SMEFT and LEFT","Top-quark physics","Electric dipole moments","Dark matter EFTs","Future colliders","Gravitational waves and quantum systems"],"sameAs":["https://inspirehep.net/authors/2704894?ui-citation-summary=true","https://scholar.google.com/citations?user=iNGt4c4AAAAJ&hl=en","https://orcid.org/0000-0001-5915-0212","https://www.researchgate.net/profile/Subhajit-Kala-2","https://github.com/SubhajitIITG"],"image":"https://subhajitiitg.github.io/img/portrait.jpg"}</script>
@@ -28,7 +28,7 @@
 <script>
 // colour scheme: a ?theme= preview link wins; otherwise the automatic daily (or hourly/weekly) change set in the admin
 window.pickTheme = (every, list) => { const P = { hour: 36e5, "6h": 216e5, day: 864e5, week: 6048e5 }[every]; if (!P || !list || list.length < 2) return null; const n = Math.floor((Date.now() + 198e5) / P); return list[((n % list.length) + list.length) % list.length]; };
-(() => { const T = ["wine", "olive", "navy", "teal", "charcoal", "slate", "midnight", "plum", "ocean", "cosmic", "sage", "espresso"], root = document.documentElement, t = new URLSearchParams(location.search).get("theme");
+(() => { const T = ["wine", "olive", "navy", "teal", "charcoal", "slate", "midnight", "plum", "ocean", "cosmic", "sage", "espresso", "journal"], root = document.documentElement, t = new URLSearchParams(location.search).get("theme");
   if (T.includes(t)) { root.dataset.theme = t; root.dataset.preview = ""; return; }
   const m = (document.querySelector('meta[name="theme-rotate"]') || {}).content || "", [every, l] = m.split("|"), pick = window.pickTheme(every, (l || "").split(",").filter((x) => T.includes(x)));
   if (pick) { root.dataset.theme = pick; root.dataset.rotated = ""; } })();
@@ -39,7 +39,7 @@ window.pickTheme = (every, list) => { const P = { hour: 36e5, "6h": 216e5, day: 
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 :root {
   --page: #fbfaf8; --surface: #ffffff; --ink: #2a1219; --ink-2: #5b4148; --muted: #806a74; --rule: #ece2e4;
@@ -578,6 +578,154 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
   .rings .sub { font-size: .8rem; }
   .cbox .row { padding: .35rem 0; }
 }
+/* ---------- "journal" theme: an editorial black-on-white system (see DESIGN.md) ----------
+   serif for reading, sans for structure; square corners; hairlines instead of shadows; black plates for figures */
+:root[data-theme="journal"] {
+  --page: #ffffff; --surface: #ffffff; --ink: #000000; --ink-2: #333333; --muted: #6b6b6b; --rule: #e0e0e0;
+  --accent: #057dbc; --accent-soft: #f5f5f5; --amber: #000000; --amber-soft: #f5f5f5;
+  --night: #000000; --night-2: #111111; --night-ink: #ffffff; --night-sub: #b8b8b8; --night-rule: #3a3a3a;
+  --glow: #ffffff; --glow-amber: #ffffff;
+  --halo: transparent; --halo-2: transparent; --dots: transparent; --pill-hover: rgba(255,255,255,.1);
+  --map-a: #000000; --map-b: #000000; --band-1: rgba(255,255,255,.035); --band-2: rgba(255,255,255,.07); --band-line: rgba(255,255,255,.22); --track: rgba(255,255,255,.4);
+  --display: "Instrument Serif", "Times New Roman", Georgia, serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="journal"] { --page: #121212; --surface: #121212; --ink: #f2f2f2; --ink-2: #c8c8c8; --muted: #9a9a9a; --rule: #2e2e2e;
+    --accent: #6cc0ee; --accent-soft: #1d1d1d; --amber: #f2f2f2; --amber-soft: #1d1d1d; --night: #000000; --night-rule: #333333; }
+}
+:root[data-theme="journal"] body { font-family: var(--sans); }
+:root[data-theme="journal"] :focus-visible { outline: 2px solid var(--ink); border-radius: 0; }
+/* square geometry everywhere; circles only for photos, avatars and the citation rings */
+:root[data-theme="journal"] :is(.map, .links a, .pill, .chip, .paper, .edu li, .hon-col, .sup, .proj, .group li, .cbox, .filter, .hl-card, .photos img,
+  .gallery button, dialog.lb img, dialog.lb.rich .cap, .load-fail, .load-fail button, .draft-note, .themes) { border-radius: 0; }
+:root[data-theme="journal"] :is(.hl-card, .edu li, .cbox, .paper, .group li, .map, .sup, .proj, .links a, .hon-col):hover { box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="journal"] :is(.hl-card, .edu li, .cbox, .group li, .hon-col):hover { border-color: var(--ink); }
+  :root[data-theme="journal"] .paper:hover { box-shadow: inset 3px 0 var(--ink); }
+  :root[data-theme="journal"] .tl li:hover::before, :root[data-theme="journal"] .tl li.now:hover::before { box-shadow: none; }
+  :root[data-theme="journal"] .rings li:hover .ring svg { filter: none; }
+  :root[data-theme="journal"] .edu li:first-child:hover { box-shadow: inset 0 3px var(--ink); }
+}
+
+/* masthead: white band, bold sans links, hairline under it */
+:root[data-theme="journal"] .bar { background: color-mix(in srgb, var(--page) 94%, transparent); border-bottom: 1px solid var(--rule); }
+:root[data-theme="journal"] .bar .me { color: var(--ink); font: 400 1.45rem var(--display); }
+:root[data-theme="journal"] .bar nav a { color: var(--ink); font: 600 .875rem var(--sans); letter-spacing: .02em; }
+:root[data-theme="journal"] .bar nav a:hover, :root[data-theme="journal"] .bar nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px var(--ink); }
+
+/* hero: the name set large like a cover line, on the page colour */
+:root[data-theme="journal"] .hero { --night-ink: var(--ink); --night-sub: var(--ink-2); --night-rule: var(--ink); background: var(--page); color: var(--ink);
+  border-bottom: 1px solid var(--rule); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+:root[data-theme="journal"] .hero::before, :root[data-theme="journal"] .hero::after { display: none; }
+:root[data-theme="journal"] .hero h1 { font: 400 clamp(4rem, 12.5vw, 9.5rem)/.86 var(--display); letter-spacing: -.02em; }
+:root[data-theme="journal"] .hero h1 span { color: var(--ink); padding-left: clamp(1.8rem, 8vw, 7.5rem); }
+:root[data-theme="journal"] .hero .lead { font: 400 clamp(1.15rem, 2vw, 1.32rem)/1.55 var(--serif); color: var(--ink-2); }
+:root[data-theme="journal"] .hero .lead b { font-weight: 600; color: var(--ink); }
+:root[data-theme="journal"] .portrait { border: 1px solid var(--rule); box-shadow: none; }
+:root[data-theme="journal"] .links a { font: 600 .875rem var(--sans); letter-spacing: .02em; padding: .6rem 1rem; color: var(--ink); background: var(--page); border: 1px solid var(--ink); }
+:root[data-theme="journal"] .links a:hover { background: var(--ink); color: var(--page); border-color: var(--ink); }
+:root[data-theme="journal"] .links a.cv { background: var(--ink); color: var(--page); border-color: var(--ink); }
+:root[data-theme="journal"] .links a.cv:hover { background: var(--page); color: var(--ink); }
+:root[data-theme="journal"] .hero .avail { border-radius: 0; border-color: var(--ink); }
+
+/* the energy map is printed as a black plate */
+:root[data-theme="journal"] .map { --night: #000; --night-ink: #fff; --night-sub: #b8b8b8; --night-rule: #3a3a3a; background: #000; border: 0; box-shadow: none; }
+:root[data-theme="journal"] .map .t-band { font-family: var(--display); font-weight: 400; font-size: 30px; }
+:root[data-theme="journal"] .map .flow { filter: none; stroke-width: 2.5; }
+:root[data-theme="journal"] .map .topic.on .dot { fill: #fff; stroke: #fff; }
+:root[data-theme="journal"] .map .topic.on text { fill: #fff; text-decoration: underline; }
+:root[data-theme="journal"] .map .topic.on .bracket { stroke: #fff; }
+:root[data-theme="journal"] .map-fig figcaption { color: var(--muted); font-family: var(--serif); font-style: italic; }
+
+/* sections: display headings, serif reading text, sans labels */
+:root[data-theme="journal"] section { border-top: 1px solid var(--rule); }
+:root[data-theme="journal"] h2 { font: 400 clamp(2.6rem, 5vw, 3.6rem)/1 var(--display); letter-spacing: -.01em; }
+:root[data-theme="journal"] .sec > header { border-top: 3px solid var(--ink); padding-top: .9rem; }
+:root[data-theme="journal"] .sec > header p { font-family: var(--serif); font-style: italic; }
+:root[data-theme="journal"] p, :root[data-theme="journal"] .body-lg { font-family: var(--serif); }
+:root[data-theme="journal"] .body-lg { font-size: 1.25rem; line-height: 1.6; }
+:root[data-theme="journal"] .areas { border-top: 1px solid var(--ink); }
+:root[data-theme="journal"] .areas b { font: 600 1.02rem var(--sans); letter-spacing: -.005em; }
+:root[data-theme="journal"] .areas span { font-family: var(--serif); }
+:root[data-theme="journal"] h3 { font: 700 .8rem var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+:root[data-theme="journal"] :is(.hon-col h3, .proj h3) { text-transform: none; letter-spacing: 0; }
+
+/* publications as a table of contents */
+:root[data-theme="journal"] .year > .y { font: 400 3rem/1 var(--display); color: var(--ink); }
+:root[data-theme="journal"] .paper { margin: 0; padding: 1rem 0 1.05rem 2.6rem; border-bottom: 1px solid var(--rule); }
+:root[data-theme="journal"] ol.papers > .paper:last-child { border-bottom: 0; }
+:root[data-theme="journal"] .paper .n { left: 0; top: 1.15rem; border-radius: 0; border: 0; background: none; font: 700 .85rem var(--sans); color: var(--muted); }
+:root[data-theme="journal"] .paper .n::after { content: "."; }
+:root[data-theme="journal"] .paper .ti { font: 400 1.32rem/1.3 var(--serif); }
+:root[data-theme="journal"] .paper .au { font-family: var(--serif); }
+:root[data-theme="journal"] .paper .jr { color: var(--ink); text-decoration-color: var(--ink); }
+:root[data-theme="journal"] .paper a.jr:hover { color: var(--accent); }
+:root[data-theme="journal"] .pill { font: 700 .72rem var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: .16rem .5rem; }
+:root[data-theme="journal"] .pill.pre { background: none; color: var(--ink); border: 1px solid var(--ink); }
+:root[data-theme="journal"] .pill.acc { background: var(--ink); color: var(--page); }
+:root[data-theme="journal"] :is(.pill.conf, .pill.k) { border-color: var(--rule); color: var(--ink-2); }
+:root[data-theme="journal"] .chip { font: 600 .76rem var(--sans); }
+:root[data-theme="journal"] .chip:hover { border-color: var(--ink); color: var(--ink); }
+:root[data-theme="journal"] .chip.on { background: var(--ink); border-color: var(--ink); color: var(--page); }
+:root[data-theme="journal"] .papers-wrap.filtered .paper.hit { background: var(--accent-soft); }
+:root[data-theme="journal"] .filter { border-left-color: var(--ink); }
+:root[data-theme="journal"] .filter button { color: var(--ink); }
+:root[data-theme="journal"] .ring .arc { stroke: var(--ink); stroke-linecap: butt; }
+:root[data-theme="journal"] .ring b { font: 400 2rem/1 var(--display); }
+:root[data-theme="journal"] .rings .k { font-weight: 700; color: var(--ink); }
+
+/* timelines: dates in small bold sans, square markers */
+:root[data-theme="journal"] .tl::before { background: var(--ink); }
+:root[data-theme="journal"] .tl li::before { border-radius: 0; width: .6rem; height: .6rem; top: .5rem; left: -1.53rem; border: 1px solid var(--ink); background: var(--page); }
+:root[data-theme="journal"] .tl li.now::before { background: var(--ink); box-shadow: none; }
+:root[data-theme="journal"] :is(.tl .when, .edu .when, .hon-list .when, .hon-skills dt) { color: var(--ink); font: 700 .78rem var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+:root[data-theme="journal"] .tl .what { font-family: var(--serif); }
+:root[data-theme="journal"] .tl .what a { color: var(--ink); text-decoration-color: var(--rule); }
+:root[data-theme="journal"] .tl .what a:hover { text-decoration-color: var(--ink); color: var(--ink); }
+:root[data-theme="journal"] .tl .where { font-family: var(--serif); font-style: italic; }
+
+/* education, awards, contact: hairline boxes */
+:root[data-theme="journal"] .edu li:first-child { border-color: var(--ink); box-shadow: inset 0 3px var(--ink); }
+:root[data-theme="journal"] .edu .what { font: 400 1.7rem/1.1 var(--display); }
+:root[data-theme="journal"] .edu .where { font-family: var(--serif); }
+:root[data-theme="journal"] .edu .logo.mono { background: var(--accent-soft); color: var(--ink); }
+:root[data-theme="journal"] .hon-col h3 { font: 400 1.6rem var(--display); }
+:root[data-theme="journal"] .hon-list li { font-family: var(--serif); }
+:root[data-theme="journal"] .cbox { border-top: 3px solid var(--ink); }
+:root[data-theme="journal"] .cbox a, :root[data-theme="journal"] .cbox div.v { font-family: var(--serif); }
+:root[data-theme="journal"] .cbox a:hover { color: var(--accent); }
+:root[data-theme="journal"] .cbox a.more { color: var(--ink); }
+
+/* supervisors and the project: black plates */
+:root[data-theme="journal"] .sup .nm { font: 400 1.9rem/1.1 var(--display); }
+:root[data-theme="journal"] .sup .ph { box-shadow: 0 0 0 1px #3a3a3a; }
+:root[data-theme="journal"] .sup a { color: #fff; }
+:root[data-theme="journal"] .proj::after { display: none; }
+:root[data-theme="journal"] .proj h3 { font: 400 2.5rem/1.05 var(--display); }
+:root[data-theme="journal"] .proj .badge { font: 400 5rem/1 var(--display); color: #fff; }
+:root[data-theme="journal"] .proj p, :root[data-theme="journal"] .proj ul { font-family: var(--serif); }
+:root[data-theme="journal"] .proj .links a { background: #000; color: #fff; border-color: #fff; }
+:root[data-theme="journal"] .proj .links a:hover, :root[data-theme="journal"] .proj .links a.cv { background: #fff; color: #000; }
+:root[data-theme="journal"] .group .av { color: var(--ink); }
+
+/* highlights and gallery */
+:root[data-theme="journal"] .hl-card h3, :root[data-theme="journal"] .hl-card .t { text-transform: none; letter-spacing: 0; }
+:root[data-theme="journal"] .hl-pages .pg, :root[data-theme="journal"] .hl-card .dots button, :root[data-theme="journal"] .slider .dots button { border-radius: 0; height: .3rem; }
+:root[data-theme="journal"] .hl-pages .pg[aria-current], :root[data-theme="journal"] .hl-card .dots button[aria-current], :root[data-theme="journal"] .slider .dots button[aria-current] { background: var(--ink); }
+
+:root[data-theme="journal"] section { border-top: 0; }
+:root[data-theme="journal"] .map rect { rx: 0; ry: 0; }
+:root[data-theme="journal"] .slider .track { border-radius: 0; }
+:root[data-theme="journal"] .slider .track img { --photo-bg: #000; }
+:root[data-theme="journal"] .paper .n { display: block; width: auto; height: auto; text-align: right; width: 1.6rem; }
+:root[data-theme="journal"] .edu .note { font-family: var(--serif); font-size: .92rem; }
+:root[data-theme="journal"] .hon-note { font-family: var(--serif); font-style: italic; }
+/* footer: the black band */
+:root[data-theme="journal"] footer { background: #000; color: #b8b8b8; }
+:root[data-theme="journal"] footer .sig { font: 400 2rem var(--display); color: #fff; }
+:root[data-theme="journal"] footer a { color: #fff; }
 </style>
 </head>
 <body>
@@ -696,7 +844,7 @@ dialog.lb .close { position: fixed; top: 1rem; right: 1rem; transform: none; }
 <footer><div class="wrap"><span class="sig" id="sig">Subhajit Kala</span><span>Theoretical high-energy physics, IIT Guwahati. Updated <span id="updated"></span>. <a href="https://github.com/SubhajitIITG">GitHub</a></span></div></footer>
 
 <nav class="themes" aria-label="Colour scheme preview" hidden>Colours
-  <a href="?theme=wine" style="background:#4a1023" aria-label="Wine"></a><a href="?theme=olive" style="background:#2f3a1c" aria-label="Olive"></a><a href="?theme=navy" style="background:#0b1636" aria-label="Navy"></a><a href="?theme=teal" style="background:#0f3a3c" aria-label="Teal"></a><a href="?theme=charcoal" style="background:#262422" aria-label="Charcoal"></a><a href="?theme=slate" style="background:#2a3442" aria-label="Slate"></a><a href="?theme=midnight" style="background:#141a3c" aria-label="Midnight"></a><a href="?theme=plum" style="background:#3a1d38" aria-label="Plum and rose gold"></a><a href="?theme=ocean" style="background:#0c2f45" aria-label="Ocean and sand"></a><a href="?theme=cosmic" style="background:#120e1f" aria-label="Cosmic gold"></a><a href="?theme=sage" style="background:#34413a" aria-label="Sage and rust"></a><a href="?theme=espresso" style="background:#2b1d17" aria-label="Espresso and saffron"></a>
+  <a href="?theme=wine" style="background:#4a1023" aria-label="Wine"></a><a href="?theme=olive" style="background:#2f3a1c" aria-label="Olive"></a><a href="?theme=navy" style="background:#0b1636" aria-label="Navy"></a><a href="?theme=teal" style="background:#0f3a3c" aria-label="Teal"></a><a href="?theme=charcoal" style="background:#262422" aria-label="Charcoal"></a><a href="?theme=slate" style="background:#2a3442" aria-label="Slate"></a><a href="?theme=midnight" style="background:#141a3c" aria-label="Midnight"></a><a href="?theme=plum" style="background:#3a1d38" aria-label="Plum and rose gold"></a><a href="?theme=ocean" style="background:#0c2f45" aria-label="Ocean and sand"></a><a href="?theme=cosmic" style="background:#120e1f" aria-label="Cosmic gold"></a><a href="?theme=sage" style="background:#34413a" aria-label="Sage and rust"></a><a href="?theme=espresso" style="background:#2b1d17" aria-label="Espresso and saffron"></a><a href="?theme=journal" style="background:#000" aria-label="Journal (black and white)"></a>
 </nav>
 <dialog class="lb" id="lb" aria-label="Photo"><img id="lb-img" alt=""><div class="cap" id="lb-cap"></div><button class="ctl prev" id="lb-prev" aria-label="Previous">‹</button><button class="ctl next" id="lb-next" aria-label="Next">›</button><button class="ctl close" id="lb-close" aria-label="Close">×</button></dialog>
 <div class="draft-note" id="draft-note" hidden>Preview of unpublished changes</div>

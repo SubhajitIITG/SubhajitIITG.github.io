@@ -259,13 +259,13 @@ function loadKatex() {
       };
       rm.onclick = () => { obj[f.k] = ""; show(); changed(); };
     } else if (type === "theme") {
-      const opts = [["wine", "Wine", "#4a1023"], ["olive", "Olive", "#2f3a1c"], ["navy", "Navy", "#0b1636"], ["teal", "Teal", "#0f3a3c"], ["charcoal", "Charcoal and brass", "#262422"], ["slate", "Slate and copper", "#2a3442"], ["midnight", "Midnight", "#141a3c"], ["plum", "Plum and rose gold", "#3a1d38"], ["ocean", "Ocean and sand", "#0c2f45"], ["cosmic", "Cosmic gold", "#120e1f"], ["sage", "Sage and rust", "#34413a"], ["espresso", "Espresso and saffron", "#2b1d17"]];
+      const opts = [["wine", "Wine", "#4a1023"], ["olive", "Olive", "#2f3a1c"], ["navy", "Navy", "#0b1636"], ["teal", "Teal", "#0f3a3c"], ["charcoal", "Charcoal and brass", "#262422"], ["slate", "Slate and copper", "#2a3442"], ["midnight", "Midnight", "#141a3c"], ["plum", "Plum and rose gold", "#3a1d38"], ["ocean", "Ocean and sand", "#0c2f45"], ["cosmic", "Cosmic gold", "#120e1f"], ["sage", "Sage and rust", "#34413a"], ["espresso", "Espresso and saffron", "#2b1d17"], ["journal", "Journal (black and white)", "#000000"]];
       wrap.innerHTML = `<span class="lab">${f.label}</span><div class="themes">${opts.map(([v, l, c]) => `<label><input type="radio" name="theme" value="${v}"><span class="sw" style="background:${c}"></span>${l}</label>`).join("")}</div>
         <small><a data-pv target="_blank" rel="noopener">Preview the selected scheme on the site</a>. Nothing changes for visitors until you publish.</small>`;
       const pv = wrap.querySelector("[data-pv]"), setPv = () => { pv.href = "../?theme=" + (obj.theme || "wine"); }; setPv();
       wrap.querySelectorAll("input").forEach((r) => { r.checked = r.value === (obj.theme || "wine"); r.onchange = () => { obj.theme = r.value; changed(); applyLook(); setPv(); }; });
     } else if (type === "rotate") {
-      const opts = [["wine", "Wine", "#4a1023"], ["olive", "Olive", "#2f3a1c"], ["navy", "Navy", "#0b1636"], ["teal", "Teal", "#0f3a3c"], ["charcoal", "Charcoal and brass", "#262422"], ["slate", "Slate and copper", "#2a3442"], ["midnight", "Midnight", "#141a3c"], ["plum", "Plum and rose gold", "#3a1d38"], ["ocean", "Ocean and sand", "#0c2f45"], ["cosmic", "Cosmic gold", "#120e1f"], ["sage", "Sage and rust", "#34413a"], ["espresso", "Espresso and saffron", "#2b1d17"]];
+      const opts = [["wine", "Wine", "#4a1023"], ["olive", "Olive", "#2f3a1c"], ["navy", "Navy", "#0b1636"], ["teal", "Teal", "#0f3a3c"], ["charcoal", "Charcoal and brass", "#262422"], ["slate", "Slate and copper", "#2a3442"], ["midnight", "Midnight", "#141a3c"], ["plum", "Plum and rose gold", "#3a1d38"], ["ocean", "Ocean and sand", "#0c2f45"], ["cosmic", "Cosmic gold", "#120e1f"], ["sage", "Sage and rust", "#34413a"], ["espresso", "Espresso and saffron", "#2b1d17"], ["journal", "Journal (black and white)", "#000000"]];
       const R = obj.rotate = obj.rotate || {}; R.every = R.every || "day"; R.themes = R.themes || opts.map((o) => o[0]);
       const EV = [["hour", "Every hour"], ["6h", "Every 6 hours"], ["day", "Every day"], ["week", "Every week"]];
       wrap.className = "card";
@@ -550,7 +550,7 @@ function loadKatex() {
       const html = b64ToText(idx.content), theme = out.theme || "wine";
       const html2 = html.replace(/<html lang="en"[^>]*>/, theme === "wine" ? '<html lang="en">' : `<html lang="en" data-theme="${theme}">`);
       // search-engine details and the browser colour follow the published data
-      const NIGHT = { wine: "#4a1023", olive: "#2f3a1c", navy: "#0b1636", teal: "#0f3a3c", charcoal: "#262422", slate: "#2a3442", midnight: "#141a3c", plum: "#3a1d38", ocean: "#0c2f45", cosmic: "#120e1f", sage: "#34413a", espresso: "#2b1d17" };
+      const NIGHT = { wine: "#4a1023", olive: "#2f3a1c", navy: "#0b1636", teal: "#0f3a3c", charcoal: "#262422", slate: "#2a3442", midnight: "#141a3c", plum: "#3a1d38", ocean: "#0c2f45", cosmic: "#120e1f", sage: "#34413a", espresso: "#2b1d17", journal: "#ffffff" };
       const P = out.profile || {}, edu = (out.education || {}).items || [];
       const person = { "@context": "https://schema.org", "@type": "Person", name: [P.firstName, P.lastName].filter(Boolean).join(" "), url: SITE,
         jobTitle: "PhD researcher in theoretical high-energy physics",
